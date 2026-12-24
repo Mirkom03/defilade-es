@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        modelo: ["translategemma:12b", "gemma4:12b", "gemma4:e4b"]
+        modelo: ["translategemma:4b", "gemma3:4b", "qwen3:4b"]
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
