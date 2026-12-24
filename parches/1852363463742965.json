@@ -1,0 +1,11 @@
+{
+ "gid": "1852363463742965",
+ "titulo": "Patch Fixes + Saved Games: v0.1.256",
+ "fecha": "2026-12-20T00:02:32+00:00",
+ "texto": "Finally we have saves! (Please report any issues you have with it, it was a lot harder than it sounds)\n\nnew\n- SAVED GAMES are now in the game. save a match from the pause menu with SAVE GAME and carry on with it later with LOAD GAME, right where you left it. it works in skirmish, the sandbox, FRONTLINES and DEFEND\n- your saves are on the SAVED GAMES page under SINGLE PLAYER on the main menu, each with its mode. you can load or delete them there, and when you save in a match you can save over an old one\n- saving is for single player matches. it is off while you host or join a match\n- if the newest copy of a save is ever damaged, RECOVER PREVIOUS SAVE brings back the one before it\n- saved games are new. if a match does not come back the way you left it, please tell us",
+ "url": "https://store.steampowered.com/news/app/5246700/view/1852363463742965",
+ "titulo_es": "Parche v0.1.256 · Partidas guardadas",
+ "texto_es": "¡Por fin se puede guardar! (Si algo falla, avisad: ha sido mucho más difícil de lo que parece)\n\n## Novedades\n- SAVED GAMES ya está en el juego. Guarda desde el menú de pausa con SAVE GAME y sigue luego con LOAD GAME, justo donde lo dejaste. Vale en Skirmish, SANDBOX, FRONTLINES y DEFEND\n- Tus partidas están en SAVED GAMES, dentro de SINGLE PLAYER, cada una con su modo. Ahí se cargan o se borran, y al guardar puedes pisar una vieja\n- Solo vale para un jugador: se desactiva si hospedas una partida o entras en una\n- Si la última copia se daña, RECOVER PREVIOUS SAVE recupera la anterior\n- Es nuevo: si una partida no vuelve como la dejaste, decidlo",
+ "modelo": "claude",
+ "publicado": false
+}

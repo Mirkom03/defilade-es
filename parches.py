@@ -13,20 +13,15 @@ DESDE = datetime.date(2026, 12, 15)  # salida del acceso anticipado
 RAIZ = pathlib.Path(__file__).parent
 DIR = RAIZ / "parches"
 MODELO = os.environ.get("MODELO", "gemma4:12b")
-GLOSARIO = {
-    # Los modos se dejan como salen en pantalla: el juego no está en español.
-    "FRONTLINES": "Frontlines", "SKIRMISH": "Skirmish", "SANDBOX": "Sandbox",
-    "forward base": "base avanzada", "helipad": "helipuerto", "squad": "escuadra",
-    "trench": "trinchera", "medic tent": "tienda médica", "barracks": "cuartel",
-    "drill": "táctica de escuadra", "wave": "oleada", "the East": "el Este",
-    "the West": "el Oeste", "Rebels": "Rebeldes", "bridge tank": "tanque lanzapuentes",
-    "pop smoke": "lanzar humo", "supply": "suministros", "host": "anfitrión",
-    "quick match": "partida rápida", "lobby": "sala", "hotkeys": "atajos de teclado",
-}
-SECCIONES = {"new": "Novedades", "fixes": "Correcciones", "balance": "Equilibrio",
-             "performance": "Rendimiento", "multiplayer": "Multijugador", "defend": "Modo Defend",
-             "crash fixes": "Cierres inesperados", "quick match": "Partida rápida", "lobby": "Sala",
-             "the ambulance": "La ambulancia", "pop smoke": "Lanzar humo"}
+# Los nombres de las cosas se quedan como salen en pantalla (petición de la comunidad: el juego se juega en inglés).
+NOMBRES = ["squad", "trench", "tunnel", "bunker", "barracks", "factory", "research", "helipad", "medic tent", "outpost",
+           "forward base", "FOB", "HQ", "wire", "tank traps", "blast wall", "camo net", "digger", "supply", "lorry",
+           "ammo truck", "bridge tank", "one-way drone", "ATGM team", "rocket", "mortar", "engineer", "medevac",
+           "pop smoke", "direct fire", "drill", "hotkeys", "lobby", "host", "quick match", "skirmish", "frontlines",
+           "defend", "sandbox", "conquest", "ticket", "co-op", "REDFOR", "BLUFOR", "REBELS"]
+SECCIONES = {"new": "Novedades", "fixes": "Arreglos", "balance": "Balance", "performance": "Rendimiento",
+             "multiplayer": "Multijugador", "defend": "DEFEND", "crash fixes": "Cierres del juego",
+             "quick match": "Quick Match", "lobby": "Lobbies", "the ambulance": "La ambulancia", "pop smoke": "Pop smoke"}
 
 
 def http(url, datos=None, espera=60):
@@ -65,14 +60,14 @@ def cifras(t):
 
 
 def preguntar(linea, contexto=True):
-    usados = {k: v for k, v in GLOSARIO.items() if re.search(rf"\b{re.escape(k)}", linea, re.I)}
-    glos = "; ".join(f"{k} = {v}" for k, v in usados.items())
+    usados = [n for n in NOMBRES if re.search(rf"\b{re.escape(n)}(s|es)?\b", linea, re.I)]
+    glos = ", ".join(usados)
     p = ("You are a professional English (en) to Spanish (es) translator. "
          + ("Translate one single sentence taken from the changelog of a modern military real-time strategy video "
             "game. The reader is a player in Spain or Latin America. " if contexto else "")
          + "Keep every number and vehicle name (KA-52, Bradley, BMP-3, ATGM...). Use normal Spanish "
          "capitalisation and accents."
-         + (f" Glossary: {glos}." if glos else "")
+         + (f" These are names from the game's screen, keep them in English and do not translate them: {glos}." if glos else "")
          + " Produce only the Spanish translation of that sentence, with nothing added, no lists and no headings."
          "\n\n\n" + linea)
     r = http("http://127.0.0.1:11434/api/generate",
@@ -89,6 +84,8 @@ def preparar(s):
     """Las notas vienen en minúsculas y con un «before» suelto que el modelo lee como «antes de que»."""
     s = re.sub(r"(^|[.!?] )before,? (?=(it|he|she|they|the|a|an|you|this|that|there|nobody)\b)", r"\1previously, ", s)
     s = re.sub(r"\b(the|down|still) men\b", r"\1 soldiers", s)
+    for bando, nombre in (("east", "REDFOR"), ("west", "BLUFOR"), ("rebels", "REBELS")):
+        s = re.sub(rf"\bthe {bando}\b", nombre, s, flags=re.I)
     return re.sub(r"(^|[.!?] )([a-z])", lambda m: m[1] + m[2].upper(), s)
 
 
@@ -110,16 +107,13 @@ def linea_es(linea):
     return vi + t[0].upper() + t[1:]
 
 
-TITULOS = {"Balance": "equilibrio", "Map Edge": "bordes del mapa", "Performance": "rendimiento",
-           "Multiplayer": "multijugador", "Quick Match": "partida rápida", "Defend": "modo Defend"}
-
-
 def titulo_es(t):
+    """«Patch Fixes + Quick Match: v0.1.247» -> «Parche v0.1.247 · Quick Match»."""
     m = re.match(r"Patch Fixes(?: \+ (.*?))?: (v[\d.]+)$", t)
-    if m:
-        partes = [TITULOS.get(x.strip()) or linea_es(x.strip()) for x in (m[1] or "").split(" + ") if x.strip()]
-        return f"Parche {m[2]}: " + " + ".join(["correcciones"] + partes)
-    return linea_es(t)
+    if not m:
+        return linea_es(t)
+    partes = [SECCIONES.get(x.strip().lower()) or linea_es(x.strip()) for x in (m[1] or "").split(" + ") if x.strip()]
+    return f"Parche {m[2]} · " + (", ".join(partes) or "Arreglos")
 
 
 def traducir(n):
@@ -148,7 +142,7 @@ def publicar(n, hook):
             e |= {"title": n["titulo_es"][:250], "url": n["url"]}
         if i == len(partes) - 1:
             e |= {"timestamp": n["fecha"],
-                  "footer": {"text": "Traducción automática · original en Steam (pulsa el título)"}}
+                  "footer": {"text": "Traducción no oficial · el original, en Steam (pulsa el título)"}}
         http(hook + "?wait=true", {"username": "Parches de Defilade", "embeds": [e], "allowed_mentions": {"parse": []}})
         time.sleep(1.5)
 

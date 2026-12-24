@@ -4,8 +4,8 @@
  "fecha": "2026-12-15T19:14:31+00:00",
  "texto": "fixes\n- a fix for a crash to desktop in frontlines. it mostly hit about half a minute after an army broke and gave up. a man who was let go could be left with no squad for a moment and that took the game down\n- a fix for a crash while an autumn map loads\n\nmultiplayer\n- the multiplayer page has a search box under HOST A GAME. type the start of the hosts steam name and you get their games from anywhere, not only the nearest 50 that steam sends to the list. a lobby made on an older update wont show up in a search, only in the list",
  "url": "https://store.steampowered.com/news/app/5246700/view/1851729137134983",
- "titulo_es": "Parche v0.1.240: correcciones + Búsqueda de sala",
- "texto_es": "## Correcciones\n- Se corrigió un error que provocaba el cierre del juego en Frontlines. Ocurría principalmente unos treinta segundos después de que un ejército se desintegrara y se rindiera. Un soldado que fuera retirado podía quedarse sin escuadra por un momento y eso causaba que el juego se cerrara.\n- Se ha corregido un error que causaba el cierre del juego al cargar un mapa de otoño.\n\n## Multijugador\n- La página de multijugador tiene un cuadro de búsqueda debajo de ANFITRIONAR UNA PARTIDA. Escribe el inicio del nombre de Steam del anfitrión y obtendrás sus partidas de cualquier lugar, no solo las 50 más cercanas que Steam envía a la lista. Una sala creada en una actualización anterior no aparecerá en una búsqueda, solo en la lista.",
- "modelo": "gemma4:12b",
+ "titulo_es": "Parche v0.1.240 · Buscador de lobbies",
+ "texto_es": "## Arreglos\n- Cierre del juego en FRONTLINES. Pasaba casi siempre medio minuto después de que un ejército se rompiera y se rindiera: un hombre al que soltaban podía quedarse un momento sin squad, y eso tumbaba el juego\n- Cierre al cargar un mapa de otoño\n\n## Multijugador\n- Hay un buscador debajo de HOST A GAME. Escribe el principio del nombre de Steam del host y salen sus partidas estén donde estén, no solo las 50 más cercanas que manda Steam. Un lobby creado con una versión anterior no sale en la búsqueda, solo en la lista",
+ "modelo": "claude",
  "publicado": false
 }

@@ -4,8 +4,8 @@
  "fecha": "2026-12-15T16:53:42+00:00",
  "texto": "fixes\n- a fix for the long freeze as a match starts. the picture stood still for many seconds under the loading card and windows could say the game was not responding, on amd cards most of all. the thermal scope and the drone goggles were building their shaders one at a time in a single frame there. they are built ahead with the rest now",
  "url": "https://store.steampowered.com/news/app/5246700/view/1851729137134350",
- "titulo_es": "Parche v0.1.239: correcciones",
- "texto_es": "## Correcciones\n- Se ha corregido el congelamiento prolongado al inicio de una partida. La imagen permanecía estática durante muchos segundos bajo la tarjeta de carga y las ventanas podían indicar que el juego no respondía, especialmente en tarjetas AMD. La mira térmica y las gafas del dron estaban construyendo sus sombreadores uno a uno en un solo fotograma allí; ahora se construyen por adelantado con el resto.",
- "modelo": "gemma4:12b",
+ "titulo_es": "Parche v0.1.239 · Arreglos",
+ "texto_es": "## Arreglos\n- El congelón al empezar la partida. La imagen se quedaba quieta muchos segundos bajo la pantalla de carga y Windows podía decir que el juego no respondía, sobre todo con tarjetas AMD. El visor térmico y las gafas del dron montaban ahí sus shaders de golpe; ahora se preparan antes, con los demás",
+ "modelo": "claude",
  "publicado": false
 }

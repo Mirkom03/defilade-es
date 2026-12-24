@@ -4,8 +4,8 @@
  "fecha": "2026-12-16T19:32:35+00:00",
  "texto": "new\n- the KA-52 attack helicopter joins the east, bought at the helipad\n- the one way drone has its own card for the east and the rebels",
  "url": "https://store.steampowered.com/news/app/5246700/view/1852363463726218",
- "titulo_es": "Parche v0.1.246: correcciones + KA-52",
- "texto_es": "## Novedades\n- El helicóptero de ataque KA-52 se une al Este, comprado en el helipuerto.\n- El dron de un solo uso tiene su propia carta para el Este y los Rebeldes.",
- "modelo": "gemma4:12b",
+ "titulo_es": "Parche v0.1.246 · KA-52 para REDFOR",
+ "texto_es": "## Novedades\n- El helicóptero de ataque KA-52 se une a REDFOR. Se compra en el helipad\n- El one-way drone tiene su propia carta para REDFOR y REBELS",
+ "modelo": "claude",
  "publicado": false
 }

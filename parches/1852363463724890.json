@@ -4,8 +4,8 @@
  "fecha": "2026-12-16T14:38:35+00:00",
  "texto": "performance\n- big battles keep up better on slower pcs. soldiers far off your screen now cost the game much less\n- when a big battle drags your frames down the game now lightens its own load so the picture keeps moving\n- this works in single player, in replays and for everyone who joins a multiplayer game",
  "url": "https://store.steampowered.com/news/app/5246700/view/1852363463724890",
- "titulo_es": "Parche v0.1.243: correcciones + Rendimiento en grandes batallas",
- "texto_es": "## Rendimiento\n- Las grandes batallas se mantienen mejor en PCs más lentas. Los soldados que están lejos de tu pantalla ahora consumen mucho menos recursos del juego.\n- Cuando una gran batalla reduzca los fotogramas, el juego ahora aliviará su propia carga para que la imagen siga fluyendo.\n- Esto funciona en el modo de un solo jugador, en las repeticiones y para todos los que se unan a una partida multijugador.",
- "modelo": "gemma4:12b",
+ "titulo_es": "Parche v0.1.243 · Batallas grandes más fluidas",
+ "texto_es": "## Rendimiento\n- Las batallas grandes van mejor en PC lentos: los soldados que están lejos de tu pantalla le cuestan mucho menos al juego\n- Cuando una batalla grande te hunde los FPS, el juego se aligera solo para que la imagen no se pare\n- Funciona en un jugador, en las repeticiones y para todo el que entra en una partida multijugador",
+ "modelo": "claude",
  "publicado": false
 }
