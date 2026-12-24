@@ -12,6 +12,7 @@ APP = 5246700
 DESDE = datetime.date(2026, 12, 15)  # salida del acceso anticipado
 RAIZ = pathlib.Path(__file__).parent
 DIR = RAIZ / "parches"
+AVISAR = "1585669828746813531"  # rol «Parches» del Discord: se lo pone quien quiere que le avisen
 MODELO = os.environ.get("MODELO", "gemma4:12b")
 # Los nombres de las cosas se quedan como salen en pantalla (petición de la comunidad: el juego se juega en inglés).
 NOMBRES = ["squad", "trench", "tunnel", "bunker", "barracks", "factory", "research", "helipad", "medic tent", "outpost",
@@ -156,7 +157,10 @@ def publicar(n, hook):
         if i == len(partes) - 1:
             e |= {"timestamp": n["fecha"],
                   "footer": {"text": "Traducción no oficial · el original, en Steam (pulsa el título)"}}
-        http(hook + "?wait=true", {"username": "Parches de Defilade", "embeds": [e], "allowed_mentions": {"parse": []}})
+        d = {"username": "Parches de Defilade", "embeds": [e], "allowed_mentions": {"parse": []}}
+        if i == 0:
+            d |= {"content": f"<@&{AVISAR}>", "allowed_mentions": {"parse": [], "roles": [AVISAR]}}
+        http(hook + "?wait=true", d)
         time.sleep(1.5)
 
 
