@@ -5,6 +5,7 @@ Sin claves ni servicios de pago: traduce un modelo abierto con Ollama en el prop
   python parches.py traducir            traduce lo pendiente a parches/<gid>.json
   python parches.py publicar            manda a Discord lo traducido y sin publicar
   python parches.py probar <gid>        traduce uno y lo imprime; no guarda ni publica
+  python parches.py indice              rehace parches/README.md con todo lo traducido
 """
 import datetime, json, os, pathlib, re, sys, time, urllib.request
 
@@ -173,8 +174,25 @@ def guardados():
     return sorted((json.loads(f.read_text(encoding="utf-8")) for f in DIR.glob("*.json")), key=lambda n: n["fecha"])
 
 
+def indice():
+    """parches/README.md: todos los parches en una página, el último arriba. Es lo que encuentra Google."""
+    meses = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+    sal = ["# Parches de Defilade en español",
+           "Las notas de cada parche de Defilade desde que salió en Steam, en español. La traducción la hace un programa y no es "
+           "oficial: el original está enlazado en cada uno. Los nombres del juego van en inglés, como salen en pantalla.",
+           "También salen, el mismo día, en el [Discord de Defilade en español](https://discord.gg/DKBKcgEMjv). "
+           "Y si buscas cómo se juega, aquí está la [guía](../README.md)."]
+    for n in reversed(guardados()):
+        f = datetime.datetime.fromisoformat(n["fecha"])
+        sal += [f"## {n['titulo_es']}", f"{f.day} de {meses[f.month - 1]} de {f.year} · [Original en Steam]({n['url']})",
+                re.sub(r"^## ", "### ", n["texto_es"], flags=re.M).strip()]
+    (DIR / "README.md").write_text("\n\n".join(sal) + "\n", encoding="utf-8")
+
+
 def main():
     orden = sys.argv[1]
+    if orden == "indice":
+        return indice()
     if orden == "probar":
         n = traducir(next(x for x in novedades() if x["gid"] == sys.argv[2]))
         print("#", n["titulo_es"], "\n" + n["texto_es"])
@@ -196,6 +214,7 @@ def main():
     elif orden == "traducir":
         for n in pend:
             guardar(traducir(n))
+        indice()
 
 
 if __name__ == "__main__":
