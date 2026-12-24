@@ -7,5 +7,5 @@
  "titulo_es": "Parche v0.1.256 · Partidas guardadas",
  "texto_es": "¡Por fin se puede guardar! (Si algo falla, avisad: ha sido mucho más difícil de lo que parece)\n\n## Novedades\n- SAVED GAMES ya está en el juego. Guarda desde el menú de pausa con SAVE GAME y sigue luego con LOAD GAME, justo donde lo dejaste. Vale en Skirmish, SANDBOX, FRONTLINES y DEFEND\n- Tus partidas están en SAVED GAMES, dentro de SINGLE PLAYER, cada una con su modo. Ahí se cargan o se borran, y al guardar puedes pisar una vieja\n- Solo vale para un jugador: se desactiva si hospedas una partida o entras en una\n- Si la última copia se daña, RECOVER PREVIOUS SAVE recupera la anterior\n- Es nuevo: si una partida no vuelve como la dejaste, decidlo",
  "modelo": "claude",
- "publicado": false
+ "publicado": true
 }

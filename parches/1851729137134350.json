@@ -7,5 +7,5 @@
  "titulo_es": "Parche v0.1.239 · Arreglos",
  "texto_es": "## Arreglos\n- El congelón al empezar la partida. La imagen se quedaba quieta muchos segundos bajo la pantalla de carga y Windows podía decir que el juego no respondía, sobre todo con tarjetas AMD. El visor térmico y las gafas del dron montaban ahí sus shaders de golpe; ahora se preparan antes, con los demás",
  "modelo": "claude",
- "publicado": false
+ "publicado": true
 }

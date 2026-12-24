@@ -7,5 +7,5 @@
  "titulo_es": "Parche v0.1.244 · Puentes en DEFEND",
  "texto_es": "La v0.1.242 se anunció, pero no llegó al juego. Ahora sí está todo dentro.\n\n## DEFEND\n- Las oleadas traen bridge tanks. Si no tienen forma de cruzar el río hasta ti, tienden su propio puente y pasan por él\n- Aunque los puentes sigan en pie, desde la segunda oleada pueden tender uno aparte y entrarte por un lado\n- Si uno de tus hombres ve el bridge tank en el río, te avisan de dónde lo está poniendo: a tu izquierda, a tu derecha, delante o detrás. Si nadie lo ve, te llevas la sorpresa\n- Revienta el bridge tank antes de que tienda el puente y esa oleada se queda sin paso\n- Una oleada que rodea un río para llegar a un puente ya no se para a mitad de camino\n- Ya no sale ninguna oleada por un lado sin paso, salvo que lleve bridge tank\n\n## Arreglos\n- Los hombres ya no se atascan al principio del puente de un bridge tank. Se chocaban con el lateral de la rampa, se amontonaban y los freían. Vale para los tuyos y para la IA\n- Al cruzarlo ya no se caen al río por un lado cuando el squad se abre en la otra orilla",
  "modelo": "claude",
- "publicado": false
+ "publicado": true
 }

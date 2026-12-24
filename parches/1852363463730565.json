@@ -7,5 +7,5 @@
  "titulo_es": "Parche v0.1.248 · Esperar a los que cargan",
  "texto_es": "## Quick Match\n- Cuando todos aceptan, la carta se queda mientras se monta la partida y te cuenta qué pasa, con el tiempo: el host creando el mapa o tú entrando\n- Puedes salirte desde esa carta mientras esperas\n- Ya en la partida, todos ven quién falta por cargar: si está dentro, cargando el mapa, entrando o caído, y desde hace cuánto\n- Ya no se cancela a los dos minutos si alguien sigue cargando. Espera hasta diez, y solo se cancela si un jugador no llega a conectar, se cae y no vuelve, o tarda más que eso\n- Las partidas que hospeda un Windows corren ahora dentro del propio juego. Antes nadie podía entrar mientras el host cargaba, y se cancelaban\n- El chat ya no dice que un jugador se ha ido justo cuando entra en tu siguiente partida",
  "modelo": "claude",
- "publicado": false
+ "publicado": true
 }

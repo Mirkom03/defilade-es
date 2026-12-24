@@ -7,5 +7,5 @@
  "titulo_es": "Parche v0.1.240 · Buscador de lobbies",
  "texto_es": "## Arreglos\n- Cierre del juego en FRONTLINES. Pasaba casi siempre medio minuto después de que un ejército se rompiera y se rindiera: un hombre al que soltaban podía quedarse un momento sin squad, y eso tumbaba el juego\n- Cierre al cargar un mapa de otoño\n\n## Multijugador\n- Hay un buscador debajo de HOST A GAME. Escribe el principio del nombre de Steam del host y salen sus partidas estén donde estén, no solo las 50 más cercanas que manda Steam. Un lobby creado con una versión anterior no sale en la búsqueda, solo en la lista",
  "modelo": "claude",
- "publicado": false
+ "publicado": true
 }

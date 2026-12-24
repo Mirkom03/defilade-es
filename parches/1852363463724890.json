@@ -7,5 +7,5 @@
  "titulo_es": "Parche v0.1.243 · Batallas grandes más fluidas",
  "texto_es": "## Rendimiento\n- Las batallas grandes van mejor en PC lentos: los soldados que están lejos de tu pantalla le cuestan mucho menos al juego\n- Cuando una batalla grande te hunde los FPS, el juego se aligera solo para que la imagen no se pare\n- Funciona en un jugador, en las repeticiones y para todo el que entra en una partida multijugador",
  "modelo": "claude",
- "publicado": false
+ "publicado": true
 }
