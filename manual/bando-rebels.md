@@ -9,7 +9,7 @@ El doble de infantería por el mismo dinero, y el único bando que cava tunnels.
 • La infantería, a mitad de precio: `RIFLE SQUAD` a 138, `AT TEAM` a 73, `MANPADS TEAM` a 200. El `ATGM TEAM` no: 700, como todos.
 • Sales con 45 men, y eres el bando que más recupera.
 • Sin `RESEARCH`: el `T-72` y el `SNIPER PAIR` están desde el principio.
-• `KATYUSHA` a 186. Pierdes una y compras otra.
+• `KATYUSHA` a 186: pierdes una y compras otra. Para lo gordo, `ONE-WAY DRONE` (1.900) y `SCUD` (2.200).
 • Tunnels, `IED` y la orden `AMBUSH`.
 
 **❌ En contra**
