@@ -1,0 +1,188 @@
+{
+ "_": "Orden de publicación: el foro enseña arriba lo último, así que las órdenes van primero y los squads al final.",
+ "entradas": [
+  {
+   "fichero": "08-ordenes.md",
+   "canal": "foro",
+   "etiquetas": [],
+   "imagenes": {
+    "1": [
+     "ordenes.jpg"
+    ],
+    "2": [
+     "smoke.gif"
+    ],
+    "3": [
+     "cover.gif"
+    ]
+   }
+  },
+  {
+   "fichero": "07-vehicles.md",
+   "canal": "foro",
+   "etiquetas": [],
+   "imagenes": {
+    "1": [
+     "vehicles.jpg"
+    ],
+    "3": [
+     "bradley.gif"
+    ],
+    "7": [
+     "fastrope.gif"
+    ]
+   }
+  },
+  {
+   "fichero": "06-supply-y-tickets.md",
+   "canal": "foro",
+   "etiquetas": [],
+   "imagenes": {
+    "1": [
+     "supply.jpg"
+    ],
+    "6": [
+     "ammo.gif"
+    ]
+   }
+  },
+  {
+   "fichero": "05-aire-y-artillery.md",
+   "canal": "foro",
+   "etiquetas": [],
+   "imagenes": {
+    "1": [
+     "aire.jpg"
+    ],
+    "4": [
+     "hind.gif"
+    ],
+    "7": [
+     "grad.gif"
+    ],
+    "8": [
+     "shrapnel.gif"
+    ]
+   }
+  },
+  {
+   "fichero": "04-tanques.md",
+   "canal": "foro",
+   "etiquetas": [],
+   "imagenes": {
+    "1": [
+     "tanque-impactos.jpg"
+    ],
+    "2": [
+     "rpg.gif"
+    ],
+    "6": [
+     "ride.gif"
+    ]
+   }
+  },
+  {
+   "fichero": "03-defences.md",
+   "canal": "foro",
+   "etiquetas": [],
+   "imagenes": {
+    "1": [
+     "portada-defensas.jpg"
+    ]
+   }
+  },
+  {
+   "fichero": "02-trenches.md",
+   "canal": "foro",
+   "etiquetas": [],
+   "imagenes": {
+    "1": [
+     "trenches.jpg"
+    ],
+    "2": [
+     "trench-formas.jpg"
+    ],
+    "4": [
+     "trench-tipos.jpg"
+    ]
+   }
+  },
+  {
+   "fichero": "01-squads.md",
+   "canal": "foro",
+   "etiquetas": [],
+   "imagenes": {
+    "1": [
+     "squads.jpg"
+    ],
+    "2": [
+     "alcances.jpg"
+    ],
+    "6": [
+     "medic.gif"
+    ]
+   }
+  },
+  {
+   "fichero": "bando-blufor.md",
+   "canal": "blufor",
+   "etiquetas": [],
+   "imagenes": {
+    "1": [
+     "blufor.jpg"
+    ]
+   }
+  },
+  {
+   "fichero": "bando-redfor.md",
+   "canal": "redfor",
+   "etiquetas": [],
+   "imagenes": {
+    "1": [
+     "redfor.jpg"
+    ]
+   }
+  },
+  {
+   "fichero": "bando-rebels.md",
+   "canal": "rebels",
+   "etiquetas": [],
+   "imagenes": {
+    "1": [
+     "rebels.jpg"
+    ],
+    "2": [
+     "tunnels.gif"
+    ]
+   }
+  }
+ ],
+ "textos": {
+  "ordenes.jpg": "Soldados cubriéndose entre coches y vehículos ardiendo junto a una casa",
+  "smoke.gif": "Tres botes de humo tapan un jardín en pocos segundos",
+  "cover.gif": "Un squad ve al enemigo y se pone a cubierto detrás de un muro",
+  "vehicles.jpg": "Tanques, un transporte blindado y un technical peleando por un pueblo",
+  "bradley.gif": "Un M2A3 suelta humo, baja a su gente y recibe un cohete",
+  "fastrope.gif": "Un HIND baja soldados por cuerda sobre un pueblo nevado",
+  "supply.jpg": "Dos camiones de supply entrando en un pueblo bajo el fuego",
+  "ammo.gif": "Soldados rellenando cargadores con las cajas de un ammo truck",
+  "aire.jpg": "Dos helicópteros HIND bajo fuego antiaéreo",
+  "hind.gif": "Un HIND alcanzado por un misil cae junto al río",
+  "grad.gif": "Un GRAD dispara su salva entera",
+  "shrapnel.gif": "Un obús cae cerca de un squad y la metralla los tumba",
+  "tanque-impactos.jpg": "Lámina: cuántos cohetes, drones, misiles y obuses aguanta un tanque de frente, de lado y por detrás",
+  "rpg.gif": "Un soldado dispara un cohete junto a un tanque",
+  "ride.gif": "Infantería bajándose de un 2A7V",
+  "portada-defensas.jpg": "Una línea de defensa vista desde arriba: wire, tank traps, trench y bunker",
+  "trenches.jpg": "Soldados corriendo hacia una trench en la nieve",
+  "trench-formas.jpg": "Lámina: las ocho formas de trench",
+  "trench-tipos.jpg": "Lámina: los cinco tipos de trench en corte",
+  "squads.jpg": "Un squad cruzando una calle a la carrera",
+  "alcances.jpg": "Lámina: hasta dónde llega cada squad",
+  "medic.gif": "Camilleros sacando a un herido de una trench",
+  "blufor.jpg": "Una columna de tanques 2A7V en el desierto",
+  "redfor.jpg": "Dos HIND bajando soldados por cuerda",
+  "rebels.jpg": "Rebeldes con lanzacohetes junto a un technical destruido",
+  "tunnels.gif": "Vista por dentro de un tunnel de los rebeldes con su enfermería"
+ }
+}
