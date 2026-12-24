@@ -1,0 +1,27 @@
+name: Reloj
+# GitHub lleva horas sin lanzar la tarea programada de este repositorio, así que el reloj es propio:
+# espera media hora, lanza los parches y se vuelve a poner en marcha.
+# La espera la hace el temporizador del entorno «espera» (Settings > Environments), sin máquina encendida.
+on:
+  workflow_dispatch:
+  # Si la cadena se corta, GitHub la retoma por aquí cuando su tarea programada funcione.
+  schedule:
+    - cron: "23 */3 * * *"
+permissions:
+  actions: write
+# Como mucho uno en marcha y uno en cola: dos cadenas a la vez se funden en una.
+concurrency:
+  group: reloj
+  cancel-in-progress: false
+jobs:
+  tic:
+    runs-on: ubuntu-latest
+    environment: espera
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      # Primero se asegura la siguiente vuelta; si falla lanzar los parches, la cadena sigue viva.
+      - run: gh workflow run reloj.yml
+      - run: gh workflow run parches.yml
