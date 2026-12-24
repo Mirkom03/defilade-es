@@ -85,6 +85,13 @@ def fiable(s, t):
     return bool(t) and cifras(t) == cifras(s) and len(t) <= 2 * len(s) + 40 and " * " not in t
 
 
+def preparar(s):
+    """Las notas vienen en minúsculas y con un «before» suelto que el modelo lee como «antes de que»."""
+    s = re.sub(r"(^|[.!?] )before,? (?=(it|he|she|they|the|a|an|you|this|that|there|nobody)\b)", r"\1previously, ", s)
+    s = re.sub(r"\b(the|down|still) men\b", r"\1 soldiers", s)
+    return re.sub(r"(^|[.!?] )([a-z])", lambda m: m[1] + m[2].upper(), s)
+
+
 def linea_es(linea):
     """Traduce una línea. Si se pierde una cifra, se queda el original: mejor en inglés que mal."""
     if not linea.strip():
@@ -93,6 +100,7 @@ def linea_es(linea):
     s = linea[len(vi):]
     if not vi and s.lower().strip(": ") in SECCIONES:
         return "## " + SECCIONES[s.lower().strip(": ")]
+    s = preparar(s)
     t = preguntar(s)
     if not fiable(s, t):
         t = preguntar(s, contexto=False)
