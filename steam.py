@@ -55,7 +55,8 @@ def bbcode(texto):
             lista = None
 
     for l in texto.split('\n'):
-        if l.startswith('-# ') or '<#' in l:
+        # El título ya lo pone la sección, y la pregunta del final de cada bando es para el canal de Discord.
+        if l.startswith(('-# ', '# ', '**Para arrancar la charla')) or '<#' in l:
             continue
         m = re.match(r'(•|\d+\.) (.+)', l)
         if m:
@@ -104,7 +105,7 @@ def main():
     secciones.append(('De dónde salen los números', FINAL))
     (SALIDA / '00-ficha.txt').write_text(f"{FICHA['titulo']}\n\n{FICHA['descripcion']}\n", encoding='utf-8')
     for i, (titulo, texto) in enumerate(secciones, 1):
-        raro = re.findall(r'\*\*|`|<#|===', texto)
+        raro = re.findall(r'\*\*|`|<#|===|^#+ ', texto, re.M)
         assert not raro, f'{titulo}: ha quedado sin convertir {raro}'
         for e in ('b', 'h2', 'h3', 'list', 'olist', 'url'):
             abre, cierra = len(re.findall(rf'\[{e}[\]=]', texto)), texto.count(f'[/{e}]')

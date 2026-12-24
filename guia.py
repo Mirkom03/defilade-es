@@ -74,7 +74,8 @@ def pagina(texto):
     """Un mensaje de Discord a Markdown de GitHub: allí un salto de línea suelto no se ve."""
     sal = []
     for l in texto.split('\n'):
-        if l.startswith('-# ') or '<#' in l or re.match(r'# ', l):
+        # La pregunta del final de cada bando es para el canal de Discord: aquí no hay quien conteste.
+        if l.startswith(('-# ', '# ', '**Para arrancar la charla')) or '<#' in l:
             continue
         m = re.match(r'(•|✅|❌|\d+\.) ?(.+)', l)
         if m:

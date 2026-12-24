@@ -20,8 +20,6 @@ En las guías en inglés es `West`. El que menos gente tiene y el que más lejos
 
 **Lo que pide:** no cambies soldados por terreno. Aguanta en trench, deja que el `M119` haga el trabajo sucio y entra con blindados y humo.
 
-**Para arrancar la charla:** con el `BARRACKS` ya hecho, ¿qué va primero: `FACTORY` y `RESEARCH` para sacar el `2A7V`, o una `FORWARD BASE` más?
-
 ---
 
 Versión 0.1.261 del juego y precios de Skirmish RTS: en otros modos cambian. Los números salen de [WikiTactics](https://defilade.wikitactics.com), [AllThingsHow](https://allthings.how) y la guía de Afei, cotejados entre sí.

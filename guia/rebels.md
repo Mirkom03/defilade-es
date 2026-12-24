@@ -52,8 +52,6 @@ Una bomba disfrazada de basura. Al ponerla le dibujas el cable trampa, o la revi
 
 ![El interior de un tunnel de REBELS](../manual/img/tunnels.gif)
 
-**Para arrancar la charla:** ¿alguien ha metido un squad entero por un tunnel hasta la base enemiga? Contad cómo acabó.
-
 ---
 
 Versión 0.1.261 del juego y precios de Skirmish RTS: en otros modos cambian. Los números salen de [WikiTactics](https://defilade.wikitactics.com), [AllThingsHow](https://allthings.how) y la guía de Afei, cotejados entre sí.

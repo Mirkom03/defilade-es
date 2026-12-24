@@ -21,8 +21,6 @@ En las guías en inglés es `East`. El que más formas tiene de machacar desde l
 
 **Lo que pide:** localizar primero. Un `RECON TEAM` que vea y un `GRAD` detrás, con alguien al lado: un solo cohete o un dron acaba con él.
 
-**Para arrancar la charla:** ¿`HIND` o `KA-52`? ¿Y a alguien le ha salido rentable un `TOS-1A` de 2.000?
-
 ---
 
 Versión 0.1.261 del juego y precios de Skirmish RTS: en otros modos cambian. Los números salen de [WikiTactics](https://defilade.wikitactics.com), [AllThingsHow](https://allthings.how) y la guía de Afei, cotejados entre sí.
