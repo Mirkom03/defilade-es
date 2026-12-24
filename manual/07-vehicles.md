@@ -37,7 +37,7 @@ Los tanques, el `BRIDGE TANK`, el `M119` y el `TOS-1A` piden `RESEARCH`. Los hel
 ➖ El misil tarda 45 s en recargar, y 1 de cada 4 se va fuera.
 
 ### BMP · 842, solo REDFOR
-➕ Lo mismo, y además un 100 mm a 150 m que dispara cuando ve a dos o más hombres juntos.
+➕ Lo mismo, y además un 100 mm a 150 m que dispara a dos o más hombres juntos, o a uno solo si está quieto y muy suprimido.
 ➕ 16 plazas.
 ➖ Un solo obús de tanque lo destruye, dé donde dé.
 
@@ -66,7 +66,7 @@ A menos de 8 m no pueden disparar a un hombre. Tú tampoco a ellos con el cohete
 **Antiaéreos y artillery de BLUFOR y REDFOR**
 
 ### FLAKPANZER · 400, solo BLUFOR
-➕ De 9 a 230 m. Tira a helicópteros, a aviones, a cohetes y también a drones FPV.
+➕ De 9 a 230 m. Tira a helicópteros, a aviones, a drones FPV y a los cohetes de `GRAD`, `KATYUSHA` y `TOS-1A` en el aire.
 ➕ Si no hay nada en el cielo, dispara a la infantería hasta 120 m.
 ➖ Necesita unas 52 balas para tirar un helicóptero. Al `KUB` le basta un misil.
 
@@ -83,7 +83,7 @@ A menos de 8 m no pueden disparar a un hombre. Tú tampoco a ellos con el cohete
 ➖ 102 de vida: un cohete o un dron y se acabó. Un minuto para recargar.
 
 ### TOS-1A · 2.000, solo REDFOR
-➕ 24 cohetes. A quien esté al raso a menos de 12 m de uno lo deja fuera.
+➕ 24 cohetes. Al que pille de pie y al raso a menos de 12 m de uno lo mata o lo deja con 11 de vida.
 ➖ Llega a 188 m, así que hay que llevarlo cerca del frente. Si lo destruyen cargado, explota con todo lo que tenga al lado.
 ===
 **Lo de REBELS**

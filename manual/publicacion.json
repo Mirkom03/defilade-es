@@ -4,7 +4,10 @@
   {
    "fichero": "08-ordenes.md",
    "canal": "foro",
-   "etiquetas": [],
+   "etiquetas": [
+    "1585645983562342572",
+    "1585645836287746210"
+   ],
    "imagenes": {
     "1": [
      "ordenes.jpg"
@@ -20,7 +23,10 @@
   {
    "fichero": "07-vehicles.md",
    "canal": "foro",
-   "etiquetas": [],
+   "etiquetas": [
+    "1585645983562342572",
+    "1585646036712685680"
+   ],
    "imagenes": {
     "1": [
      "vehicles.jpg"
@@ -36,7 +42,10 @@
   {
    "fichero": "06-supply-y-tickets.md",
    "canal": "foro",
-   "etiquetas": [],
+   "etiquetas": [
+    "1585645983562342572",
+    "1585659058575249448"
+   ],
    "imagenes": {
     "1": [
      "supply.jpg"
@@ -49,7 +58,10 @@
   {
    "fichero": "05-aire-y-artillery.md",
    "canal": "foro",
-   "etiquetas": [],
+   "etiquetas": [
+    "1585645983562342572",
+    "1585659072735215757"
+   ],
    "imagenes": {
     "1": [
      "aire.jpg"
@@ -68,7 +80,10 @@
   {
    "fichero": "04-tanques.md",
    "canal": "foro",
-   "etiquetas": [],
+   "etiquetas": [
+    "1585645983562342572",
+    "1585646036712685680"
+   ],
    "imagenes": {
     "1": [
      "tanque-impactos.jpg"
@@ -84,7 +99,10 @@
   {
    "fichero": "03-defences.md",
    "canal": "foro",
-   "etiquetas": [],
+   "etiquetas": [
+    "1585645983562342572",
+    "1585659044587380886"
+   ],
    "imagenes": {
     "1": [
      "portada-defensas.jpg"
@@ -94,7 +112,10 @@
   {
    "fichero": "02-trenches.md",
    "canal": "foro",
-   "etiquetas": [],
+   "etiquetas": [
+    "1585645983562342572",
+    "1585659044587380886"
+   ],
    "imagenes": {
     "1": [
      "trenches.jpg"
@@ -110,7 +131,10 @@
   {
    "fichero": "01-squads.md",
    "canal": "foro",
-   "etiquetas": [],
+   "etiquetas": [
+    "1585645983562342572",
+    "1585659030876061819"
+   ],
    "imagenes": {
     "1": [
      "squads.jpg"
@@ -181,7 +205,7 @@
   "alcances.jpg": "Lámina: hasta dónde llega cada squad",
   "medic.gif": "Camilleros sacando a un herido de una trench",
   "blufor.jpg": "Una columna de tanques 2A7V en el desierto",
-  "redfor.jpg": "Dos HIND bajando soldados por cuerda",
+  "redfor.jpg": "Dos HIND de REDFOR en vuelo rasante sobre un pueblo del desierto",
   "rebels.jpg": "Rebeldes con lanzacohetes junto a un technical destruido",
   "tunnels.gif": "Vista por dentro de un tunnel de los rebeldes con su enfermería"
  }

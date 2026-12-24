@@ -50,7 +50,7 @@ Una onda larga.
 ### STRAIGHT · forma
 Recta de punta a punta.
 ➕ La más corta de cavar, y el mejor sitio para un `ATGM TEAM`.
-➖ Un obús dentro la recorre entera. No la uses de primera línea.
+➖ Si un obús cae dentro, la explosión corre por toda la recta. No la uses de primera línea.
 
 ### AS DRAWN · forma
 Va por donde pase tu ratón.

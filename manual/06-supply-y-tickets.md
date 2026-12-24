@@ -61,7 +61,7 @@ La infantería. El segundo acelera la producción un 25 %.
 ### FACTORY · 340
 Los vehículos.
 ### RESEARCH · 260, solo BLUFOR y REDFOR
-Tanque, `BRIDGE TANK`, `SNIPER PAIR`, `Marksman`, `M119`, `TOS-1A`, el `HELIPAD` y los ataques aéreos. Si lo destruyen, se cierra todo otra vez.
+Tanque, `BRIDGE TANK`, `SNIPER PAIR`, `Marksman`, `M119`, `TOS-1A`, el `HELIPAD` y los ataques aéreos. Si te destruyen el `RESEARCH`, se cierra todo otra vez, menos los helicópteros: esos siguen mientras el `HELIPAD` esté en pie.
 ### HELIPAD · 300, solo BLUFOR y REDFOR
 Un helicóptero por `HELIPAD`, y los ataques aéreos.
 ### MEDIC TENT · 160
