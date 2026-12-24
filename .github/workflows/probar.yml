@@ -1,0 +1,26 @@
+name: Probar modelos
+on:
+  workflow_dispatch:
+    inputs:
+      gid:
+        description: Novedad de Steam que se traduce
+        default: "1852363463738732"
+  push:
+    paths: [.github/workflows/probar.yml]
+permissions:
+  contents: read
+jobs:
+  probar:
+    strategy:
+      fail-fast: false
+      matrix:
+        modelo: ["translategemma:12b", "gemma4:12b", "gemma4:e4b"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      MODELO: ${{ matrix.modelo }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: nproc && free -g && curl -fsSL https://ollama.com/install.sh | sh
+      - run: ollama pull "$MODELO"
+      - run: python3 parches.py probar "${{ inputs.gid || '1852363463738732' }}"

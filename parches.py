@@ -1,0 +1,169 @@
+"""Novedades de Defilade (Steam) -> español -> webhook de Discord.
+
+Sin claves ni servicios de pago: traduce un modelo abierto con Ollama en el propio runner.
+  python parches.py pendientes          escribe pendientes=N en GITHUB_OUTPUT
+  python parches.py traducir            traduce lo pendiente a parches/<gid>.json
+  python parches.py publicar            manda a Discord lo traducido y sin publicar
+  python parches.py probar <gid>        traduce uno y lo imprime; no guarda ni publica
+"""
+import datetime, json, os, pathlib, re, sys, time, urllib.request
+
+APP = 5246700
+DESDE = datetime.date(2026, 12, 15)  # salida del acceso anticipado
+RAIZ = pathlib.Path(__file__).parent
+DIR = RAIZ / "parches"
+MODELO = os.environ.get("MODELO", "translategemma:4b")
+GLOSARIO = {
+    "FRONTLINES": "Líneas del frente", "SKIRMISH": "Escaramuza", "DEFEND": "Defender",
+    "forward base": "base avanzada", "helipad": "helipuerto", "squad": "escuadra",
+    "trench": "trinchera", "medic tent": "tienda médica", "barracks": "cuartel",
+    "drill": "táctica de escuadra", "wave": "oleada", "the East": "el Este",
+    "the West": "el Oeste", "Rebels": "Rebeldes", "bridge tank": "tanque lanzapuentes",
+    "pop smoke": "lanzar humo", "supply": "suministros", "host": "anfitrión",
+    "quick match": "partida rápida", "lobby": "sala", "hotkeys": "atajos de teclado",
+}
+SECCIONES = {"new": "Novedades", "fixes": "Correcciones", "balance": "Equilibrio",
+             "performance": "Rendimiento", "multiplayer": "Multijugador", "defend": "Modo Defender",
+             "crash fixes": "Cierres inesperados", "quick match": "Partida rápida", "lobby": "Sala",
+             "the ambulance": "La ambulancia", "pop smoke": "Lanzar humo"}
+
+
+def http(url, datos=None, espera=60):
+    cuerpo = json.dumps(datos).encode() if datos is not None else None
+    r = urllib.request.Request(url, cuerpo, {"Content-Type": "application/json", "User-Agent": "defilade-es/1.0"})
+    with urllib.request.urlopen(r, timeout=espera) as f:
+        t = f.read()
+    return json.loads(t) if t else None
+
+
+def novedades():
+    u = ("https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/"
+         f"?appid={APP}&count=30&maxlength=0&feeds=steam_community_announcements")
+    items = http(u)["appnews"]["newsitems"]
+    sal = []
+    for n in items:
+        f = datetime.datetime.fromtimestamp(n["date"], datetime.timezone.utc)
+        if f.date() >= DESDE:
+            sal.append({"gid": n["gid"], "titulo": n["title"], "fecha": f.isoformat(),
+                        "texto": limpiar(n["contents"]),
+                        "url": f"https://store.steampowered.com/news/app/{APP}/view/{n['gid']}"})
+    return sorted(sal, key=lambda x: x["fecha"])
+
+
+def limpiar(t):
+    t = re.sub(r"\[previewyoutube[^\]]*\].*?\[/previewyoutube\]|\[img[^\]]*\].*?\[/img\]", "", t, flags=re.S)
+    t = re.sub(r"\[\*\]\s*(\[p\])?", "\n- ", t)
+    t = re.sub(r"\[h\d\](.*?)\[/h\d\]", r"\n\n\1\n", t, flags=re.S)
+    t = re.sub(r"\[/p\]|\[/list\]|\[list\]", "\n", t)
+    t = re.sub(r"\[/?[a-z0-9]+[^\]]*\]", "", t)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(l.strip() for l in t.splitlines())).strip()
+
+
+def cifras(t):
+    return sorted(re.findall(r"\d+", t))
+
+
+def preguntar(linea):
+    usados = {k: v for k, v in GLOSARIO.items() if re.search(rf"\b{re.escape(k)}", linea, re.I)}
+    glos = "; ".join(f"{k} = {v}" for k, v in usados.items())
+    p = ("You are a professional English (en) to Spanish (es) translator. Translate patch notes of Defilade, a modern "
+         "military real-time strategy video game, into natural, neutral Spanish for players in Spain and Latin America. "
+         "Keep every number, version and vehicle name (KA-52, Bradley, BMP-3, ATGM...). Use normal Spanish "
+         "capitalisation and accents. 'men' and 'guys' are 'soldados'."
+         + (f" Glossary: {glos}." if glos else "")
+         + " Produce only the Spanish translation, without explanations or quotes.\n\n\n" + linea)
+    r = http("http://127.0.0.1:11434/api/generate",
+             {"model": MODELO, "prompt": p, "stream": False, "think": False,
+              "options": {"temperature": 0, "num_ctx": 2048, "num_predict": 700}}, 600)
+    return re.sub(r"\s+", " ", r["response"]).strip().strip('"')
+
+
+def linea_es(linea):
+    """Traduce una línea. Si se pierde una cifra, se queda el original: mejor en inglés que mal."""
+    if not linea.strip():
+        return ""
+    vi = "- " if linea.startswith("- ") else ""
+    s = linea[len(vi):]
+    if not vi and s.lower().strip(": ") in SECCIONES:
+        return "## " + SECCIONES[s.lower().strip(": ")]
+    t = preguntar(s)
+    if not t or cifras(t) != cifras(s) or len(t) > 3 * len(s) + 40:
+        print(f"  ! se deja en inglés: {s[:80]} -> {t[:80]}", file=sys.stderr)
+        t = s
+    return vi + t[0].upper() + t[1:]
+
+
+def titulo_es(t):
+    m = re.match(r"Patch Fixes(?: \+ (.*?))?: (v[\d.]+)$", t)
+    if m:
+        return f"Parche {m[2]}" + (f": {preguntar(m[1])}" if m[1] else "")
+    return preguntar(t)
+
+
+def traducir(n):
+    t0 = time.time()
+    n = dict(n, titulo_es=titulo_es(n["titulo"]), texto_es="\n".join(linea_es(l) for l in n["texto"].splitlines()),
+             modelo=MODELO, publicado=False)
+    print(f"{n['titulo']}: {time.time() - t0:.0f} s", file=sys.stderr)
+    return n
+
+
+def trozos(t, tope=3800):
+    sal, act = [], ""
+    for l in t.splitlines():
+        l = l[:tope]
+        if len(act) + len(l) + 1 > tope:
+            sal.append(act); act = ""
+        act += l + "\n"
+    return sal + [act] if act.strip() else sal
+
+
+def publicar(n, hook):
+    partes = trozos(n["texto_es"])
+    for i, p in enumerate(partes):
+        e = {"description": p, "color": 0xC8A24B}
+        if i == 0:
+            e |= {"title": n["titulo_es"][:250], "url": n["url"]}
+        if i == len(partes) - 1:
+            e |= {"timestamp": n["fecha"],
+                  "footer": {"text": "Traducción automática · original en Steam (pulsa el título)"}}
+        http(hook + "?wait=true", {"username": "Parches de Defilade", "embeds": [e], "allowed_mentions": {"parse": []}})
+        time.sleep(1.5)
+
+
+def guardar(n):
+    DIR.mkdir(exist_ok=True)
+    (DIR / f"{n['gid']}.json").write_text(json.dumps(n, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def guardados():
+    return sorted((json.loads(f.read_text(encoding="utf-8")) for f in DIR.glob("*.json")), key=lambda n: n["fecha"])
+
+
+def main():
+    orden = sys.argv[1]
+    if orden == "probar":
+        n = traducir(next(x for x in novedades() if x["gid"] == sys.argv[2]))
+        print("#", n["titulo_es"], "\n" + n["texto_es"])
+        return
+    if orden == "publicar":
+        hook = os.environ.get("DISCORD_WEBHOOK", "")
+        if not hook:
+            print("sin DISCORD_WEBHOOK: no se publica"); return
+        for n in guardados():
+            if not n["publicado"]:
+                publicar(n, hook); n["publicado"] = True; guardar(n)
+        return
+    pend = [n for n in novedades() if not (DIR / f"{n['gid']}.json").exists()]
+    if orden == "pendientes":
+        print(f"pendientes={len(pend)}")
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write(f"pendientes={len(pend)}\n")
+    elif orden == "traducir":
+        for n in pend:
+            guardar(traducir(n))
+
+
+if __name__ == "__main__":
+    main()
