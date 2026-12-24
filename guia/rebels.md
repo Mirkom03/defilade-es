@@ -1,6 +1,6 @@
 # REBELS en Defilade: a favor, en contra y cómo se juega
 
-![REBELS junto a un coche destrozado](../manual/img/rebels.jpg)
+![Red de tunnels de los REBELS, a medio cavar](../manual/img/rebels.jpg)
 
 El doble de infantería por el mismo dinero, y el único bando que cava tunnels. Solo se juega en `Skirmish RTS` y en `Sandbox`.
 

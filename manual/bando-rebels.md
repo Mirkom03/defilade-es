@@ -2,7 +2,7 @@ titulo: REBELS
 etiqueta: canal
 portada: rebels.jpg
 
-# 🟠 REBELS
+# 🟢 REBELS
 El doble de infantería por el mismo dinero, y el único bando que cava tunnels. Solo se juega en `Skirmish RTS` y en `Sandbox`.
 
 **✅ A favor**

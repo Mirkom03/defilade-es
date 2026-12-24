@@ -64,7 +64,7 @@ FOTOS = {
     'cover.gif': 'Squads a cubierto detrás de los muros',
     'blufor.jpg': 'Tanques de BLUFOR en el desierto',
     'redfor.jpg': 'Dos helicópteros de REDFOR',
-    'rebels.jpg': 'REBELS junto a un coche destrozado',
+    'rebels.jpg': 'Red de tunnels de los REBELS, a medio cavar',
     'tunnels.gif': 'El interior de un tunnel de REBELS',
 }
 FUENTES = ('[WikiTactics](https://defilade.wikitactics.com), [AllThingsHow](https://allthings.how) y la guía de Afei')
