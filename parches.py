@@ -12,7 +12,7 @@ APP = 5246700
 DESDE = datetime.date(2026, 12, 15)  # salida del acceso anticipado
 RAIZ = pathlib.Path(__file__).parent
 DIR = RAIZ / "parches"
-MODELO = os.environ.get("MODELO", "translategemma:4b")
+MODELO = os.environ.get("MODELO", "gemma4:12b")
 GLOSARIO = {
     # Los modos se dejan como salen en pantalla: el juego no está en español.
     "FRONTLINES": "Frontlines", "SKIRMISH": "Skirmish", "SANDBOX": "Sandbox",
