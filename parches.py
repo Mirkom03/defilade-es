@@ -14,7 +14,8 @@ RAIZ = pathlib.Path(__file__).parent
 DIR = RAIZ / "parches"
 MODELO = os.environ.get("MODELO", "translategemma:4b")
 GLOSARIO = {
-    "FRONTLINES": "Líneas del frente", "SKIRMISH": "Escaramuza", "DEFEND": "Defender",
+    # Los modos se dejan como salen en pantalla: el juego no está en español.
+    "FRONTLINES": "Frontlines", "SKIRMISH": "Skirmish", "SANDBOX": "Sandbox",
     "forward base": "base avanzada", "helipad": "helipuerto", "squad": "escuadra",
     "trench": "trinchera", "medic tent": "tienda médica", "barracks": "cuartel",
     "drill": "táctica de escuadra", "wave": "oleada", "the East": "el Este",
@@ -23,7 +24,7 @@ GLOSARIO = {
     "quick match": "partida rápida", "lobby": "sala", "hotkeys": "atajos de teclado",
 }
 SECCIONES = {"new": "Novedades", "fixes": "Correcciones", "balance": "Equilibrio",
-             "performance": "Rendimiento", "multiplayer": "Multijugador", "defend": "Modo Defender",
+             "performance": "Rendimiento", "multiplayer": "Multijugador", "defend": "Modo Defend",
              "crash fixes": "Cierres inesperados", "quick match": "Partida rápida", "lobby": "Sala",
              "the ambulance": "La ambulancia", "pop smoke": "Lanzar humo"}
 
@@ -102,7 +103,7 @@ def linea_es(linea):
 
 
 TITULOS = {"Balance": "equilibrio", "Map Edge": "bordes del mapa", "Performance": "rendimiento",
-           "Multiplayer": "multijugador", "Quick Match": "partida rápida", "Defend": "modo Defender"}
+           "Multiplayer": "multijugador", "Quick Match": "partida rápida", "Defend": "modo Defend"}
 
 
 def titulo_es(t):
