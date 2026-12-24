@@ -76,8 +76,14 @@ def preguntar(linea, contexto=True):
     return re.sub(r"\s+", " ", r["response"]).strip().strip('"')
 
 
+def en_pantalla(t):
+    """Nombres de modo o de bando escritos en mayúsculas: tienen que salir igual en la traducción."""
+    return set(re.findall(r"\b(?:DEFEND|SKIRMISH|FRONTLINES|SANDBOX|CONQUEST|REDFOR|BLUFOR|REBELS)\b", t))
+
+
 def fiable(s, t):
-    return bool(t) and cifras(t) == cifras(s) and len(t) <= 2 * len(s) + 40 and " * " not in t
+    return (bool(t) and cifras(t) == cifras(s) and en_pantalla(s) <= en_pantalla(t)
+            and len(t) <= 2 * len(s) + 40 and " * " not in t)
 
 
 def preparar(s):
@@ -112,7 +118,14 @@ def titulo_es(t):
     m = re.match(r"Patch Fixes(?: \+ (.*?))?: (v[\d.]+)$", t)
     if not m:
         return linea_es(t)
-    partes = [SECCIONES.get(x.strip().lower()) or linea_es(x.strip()) for x in (m[1] or "").split(" + ") if x.strip()]
+    partes = []
+    for x in (m[1] or "").split(" + "):
+        x = x.strip()
+        modo = re.match(r"(DEFEND|SKIRMISH RTS|SKIRMISH|FRONTLINES|SANDBOX|CONQUEST)\s+(.+)", x)
+        if modo:  # «DEFEND Bridgeheads» -> «Cabezas de puente en DEFEND»
+            partes.append(f"{linea_es(modo[2])} en {modo[1]}")
+        elif x:
+            partes.append(SECCIONES.get(x.lower()) or linea_es(x))
     return f"Parche {m[2]} · " + (", ".join(partes) or "Arreglos")
 
 
