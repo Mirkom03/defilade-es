@@ -29,8 +29,8 @@ Los llevan el `RECON TEAM`, las `SPECIAL FORCES` y el `DRONE PILOT` de un `OUTPO
 ===
 ### ONE-WAY DRONE · 1.700 REDFOR / 1.900 REBELS
 Vuela bajo y lento hasta estrellarse. Destroza cualquier vehículo, y a uno fijado le acierta el 85 % de las veces.
-➖ Se cae con 7 balas de `BTR-80`, 11 de `M1130`, `MRAP` o `TECHNICAL`, o 25 de un `Gunner`. También con el `FLAKPANZER` o con un misil que reviente cerca.
-➖ Explota donde cae: hay que tirarlo lejos.
+❌ Se cae con 7 balas de `BTR-80`, 11 de `M1130`, `MRAP` o `TECHNICAL`, o 25 de un `Gunner`. También con el `FLAKPANZER` o con un misil que reviente cerca.
+❌ Explota donde cae: hay que tirarlo lejos.
 A este no lo paran el camión, la red, el C-RAM ni los fusiles.
 
 ### LAND DRONE · 270, solo REBELS

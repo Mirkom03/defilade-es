@@ -24,43 +24,43 @@ portada: trenches.jpg
 
 ### ZIG-ZAG · forma
 Tramos largos con esquinas marcadas.
-➕ La explosión se queda en su tramo. Con artillería encima, empieza por esta.
-➖ Se recorre peor que la `SNAKE`.
+✅ La explosión se queda en su tramo. Con artillería encima, empieza por esta.
+❌ Se recorre peor que la `SNAKE`.
 
 ### SQUARE · forma
 Tramos cortos y esquinas rectas.
-➕ La que más paredes mete entre el obús y tu gente.
-➖ Da más rodeo: para avanzar lo mismo cavas y andas más.
+✅ La que más paredes mete entre el obús y tu gente.
+❌ Da más rodeo: para avanzar lo mismo cavas y andas más.
 
 ### SAWTOOTH · forma
 Dientes de sierra, sin tramos planos.
-➕ Desde cada tramo se ve el siguiente. Si se te cuelan dentro, los fríes desde el de al lado.
-➖ Todos los tramos van en diagonal: ninguno queda de cara al enemigo.
+✅ Desde cada tramo se ve el siguiente. Si se te cuelan dentro, los fríes desde el de al lado.
+❌ Todos los tramos van en diagonal: ninguno queda de cara al enemigo.
 
 ### BAYS · forma
 Recta, con huecos hacia delante para disparar.
-➕ El que dispara está en su hueco y no estorba al que pasa.
-➖ El pasillo es recto, y por ahí corre la explosión.
+✅ El que dispara está en su hueco y no estorba al que pasa.
+❌ El pasillo es recto, y por ahí corre la explosión.
 ===
 ### SNAKE · forma
 Una onda larga.
-➕ La más rápida de recorrer, y no hay dos tramos alineados. Para llevar gente al frente.
-➖ Sin esquinas que corten el golpe como en `SQUARE` o `ZIG-ZAG`.
+✅ La más rápida de recorrer, y no hay dos tramos alineados. Para llevar gente al frente.
+❌ Sin esquinas que corten el golpe como en `SQUARE` o `ZIG-ZAG`.
 
 ### STRAIGHT · forma
 Recta de punta a punta.
-➕ La más corta de cavar, y el mejor sitio para un `ATGM TEAM`.
-➖ Si un obús cae dentro, la explosión corre por toda la recta. No la uses de primera línea.
+✅ La más corta de cavar, y el mejor sitio para un `ATGM TEAM`.
+❌ Si un obús cae dentro, la explosión corre por toda la recta. No la uses de primera línea.
 
 ### AS DRAWN · forma
 Va por donde pase tu ratón.
-➕ Para pegarte a una casa o pasar por un sitio estrecho. A una pared de roca no: ahí se corta a unos 8 m.
-➖ Si te sale recta, tiene el problema de la `STRAIGHT`.
+✅ Para pegarte a una casa o pasar por un sitio estrecho. A una pared de roca no: ahí se corta a unos 8 m.
+❌ Si te sale recta, tiene el problema de la `STRAIGHT`.
 
 ### RING · forma
 Un círculo: pulsa en el centro y arrastra hacia fuera.
-➕ Te cubre por los cuatro lados. Para una bandera o unos morteros.
-➖ Reparte a la gente en redondo, así que hacia el frente disparan menos.
+✅ Te cubre por los cuatro lados. Para una bandera o unos morteros.
+❌ Reparte a la gente en redondo, así que hacia el frente disparan menos.
 La bandera no deja cavar a menos de 10 m, y desde una trench solo capturan los que estén a menos de 14: el círculo, entre 10 y 14 m de radio.
 ===
 **Los 5 tipos**
@@ -79,7 +79,7 @@ Pozo de tirador redondo.
 
 ### DUGOUT · tipo · 3 × 4 m, un clic
 Refugio con techo. El techo frena la metralla que cae de arriba, incluida la del `AIRBURST` del `M119`.
-➖ Bajo techo no se puede montar un `ATGM TEAM` (`ROOFED OVER`).
+❌ Bajo techo no se puede montar un `ATGM TEAM` (`ROOFED OVER`).
 
 **Combinaciones que funcionan**
 • Primera línea con artillería encima: `FIRE` en `ZIG-ZAG` o `SQUARE`.

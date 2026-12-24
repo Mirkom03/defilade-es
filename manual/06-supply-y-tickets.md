@@ -44,16 +44,16 @@ Cada descarga vale más cuanto más cerca de una bandera está la base y cuanto 
 ===
 ### FORWARD BASE · 210
 Cada base que tengas encarece la siguiente en 35: 210, 245, 280… Eso, en campo abierto: encima de un edificio, la primera va de 158 a 420 según el tamaño. El tope, contando el HQ, es de 4 a 6 bases según el mapa.
-➕ Trae su propio camión gratis y puede comprar dos más.
-➕ Recarga munición a los que estén cerca.
-➖ Si te la quitan, son 25 tickets. Una base vacía la toman en 30 s: deja a alguien dentro.
-➖ `ROAD CUT` significa que le han cortado la carretera y no entra nada.
+✅ Trae su propio camión gratis y puede comprar dos más.
+✅ Recarga munición a los que estén cerca.
+❌ Si te la quitan, son 25 tickets. Una base vacía la toman en 30 s: deja a alguien dentro.
+❌ `ROAD CUT` significa que le han cortado la carretera y no entra nada.
 Va a 184 m o más de otra tuya.
 
 ### SUPPLY LORRY · 135
 Uno viene gratis con cada base y puedes sumar dos. No gasta men ni cuenta para el tope de ejército.
-➕ De paso anula los drones FPV a 150 m.
-➖ Un cohete, un dron o una mina, y fuera. Si dejas de cobrar, mira la carretera.
+✅ De paso anula los drones FPV a 150 m.
+❌ Un cohete, un dron o una mina, y fuera. Si dejas de cobrar, mira la carretera.
 ===
 **Edificios: qué abre cada uno**
 ### BARRACKS · 170

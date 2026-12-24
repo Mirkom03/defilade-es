@@ -20,63 +20,63 @@ Ninguna defensa baja de precio por tener más edificios.
 ===
 ### WIRE · 2
 Alambre. Se dibuja arrastrando, como una trench.
-➕ Lo más barato que hay para que no te lleguen corriendo a la trench.
-➖ En cuanto lo ven, lo rodean. Ciérralo de casa a casa o de roca a roca, y deja el único hueco delante de tu `MACHINE GUN`.
+✅ Lo más barato que hay para que no te lleguen corriendo a la trench.
+❌ En cuanto lo ven, lo rodean. Ciérralo de casa a casa o de roca a roca, y deja el único hueco delante de tu `MACHINE GUN`.
 
 ### MINES · 4
-➕ La primera rompe la oruga. Cada una quita 120, y un `M2A3` o un `BMP` tienen 300: a la tercera, fuera.
-➕ No se ven hasta que alguien da con ellas.
-➖ Sueltas en mitad del campo no las pisa nadie. Van en la carretera, en un puente o en el hueco que dejan los `TANK TRAPS`.
+✅ La primera rompe la oruga. Cada una quita 120, y un `M2A3` o un `BMP` tienen 300: a la tercera, fuera.
+✅ No se ven hasta que alguien da con ellas.
+❌ Sueltas en mitad del campo no las pisa nadie. Van en la carretera, en un puente o en el hueco que dejan los `TANK TRAPS`.
 
 ### TANK TRAPS · 7
 Erizos de acero. Con `,` pones una fila y con `.` dos.
-➕ No los cruza ningún vehículo, y la gente a pie tiene que rodearlos.
-➕ Tu infantería dispara por los huecos y por encima.
-➖ Tampoco pasan los tuyos. Antes de cerrar la calle, piensa por dónde va a salir tu tanque.
+✅ No los cruza ningún vehículo, y la gente a pie tiene que rodearlos.
+✅ Tu infantería dispara por los huecos y por encima.
+❌ Tampoco pasan los tuyos. Antes de cerrar la calle, piensa por dónde va a salir tu tanque.
 ===
 ### BLAST WALL · 8
 Los cestos de tierra tipo Hesco. Si buscabas la carta «Hesco», es esta.
-➕ Con una capa, tu gente dispara por encima.
-➕ Dibuja otra vez encima y le pones una segunda: por ahí ya no dispara nadie, ni ellos ni tú.
-➖ Cada bloque revienta con 2 cohetes o con 1 obús de tanque.
+✅ Con una capa, tu gente dispara por encima.
+✅ Dibuja otra vez encima y le pones una segunda: por ahí ya no dispara nadie, ni ellos ni tú.
+❌ Cada bloque revienta con 2 cohetes o con 1 obús de tanque.
 El `DIGGER` levanta una fila corta en unos 20 s.
 
 ### CONCRETE WALL · 11
-➕ Frena las balas.
-➖ Tres impactos antitanque y se acabó.
+✅ Frena las balas.
+❌ Tres impactos antitanque y se acabó.
 
 ### CAMO NET · 15 por tramo de 3,6 m
 Red sobre una trench ya cavada.
-➕ Se traga un dron y se rompe. Luego hay que poner otra.
-➕ Si una bomba revienta arriba, en la red, a los de debajo les llega un 85 % menos.
-➕ También esconde: al que lleva 3 s debajo sin que lo vean no lo localizan hasta los 15 m.
-➖ No para ni una bala.
-➖ Por debajo de la red no se puede trepar fuera de la trench: salen por el siguiente hueco.
+✅ Se traga un dron y se rompe. Luego hay que poner otra.
+✅ Si una bomba revienta arriba, en la red, a los de debajo les llega un 85 % menos.
+✅ También esconde: al que lleva 3 s debajo sin que lo vean no lo localizan hasta los 15 m.
+❌ No para ni una bala.
+❌ Por debajo de la red no se puede trepar fuera de la trench: salen por el siguiente hueco.
 ===
 ### TANK TRENCH · 26
 El hoyo del tanque, con red encima. Arrastra para orientarlo.
-➕ Solo asoma la torreta. También vale para un `M1130`, un `BTR-80` o un cañón.
-➕ Aguanta 3 drones, uno por tramo de red. Cada tramo nuevo son 15.
-➕ Una bomba guiada que caiga al lado le quita 206 de sus 360 puntos. Al raso serían 688.
-➖ Un tanque ahí metido es un blanco fijo. Hazlo donde tenga un campo de tiro largo, lejos de casas y esquinas.
+✅ Solo asoma la torreta. También vale para un `M1130`, un `BTR-80` o un cañón.
+✅ Aguanta 3 drones, uno por tramo de red. Cada tramo nuevo son 15.
+✅ Una bomba guiada que caiga al lado le quita 206 de sus 360 puntos. Al raso serían 688.
+❌ Un tanque ahí metido es un blanco fijo. Hazlo donde tenga un campo de tiro largo, lejos de casas y esquinas.
 
 ### MACHINE GUN · 34
 Ametralladora pesada en trípode. El segundo clic marca hacia dónde cubre.
-➕ Puesta en el borde de una trench, el que la maneja dispara desde dentro.
-➖ Sin un hombre no hace nada: clic en ella y `MAN IT`. Para soltarlo, `LEAVE IT`.
+✅ Puesta en el borde de una trench, el que la maneja dispara desde dentro.
+❌ Sin un hombre no hace nada: clic en ella y `MAN IT`. Para soltarlo, `LEAVE IT`.
 ===
 ### BUNKER · 72
 Un techo sobre una trench que ya esté cavada. Arrastra para orientarlo.
-➕ Ni los morteros ni los drones le hacen nada.
-➕ El tramo de trench pegado a él ya no se hunde.
-➖ Cae con 5 obuses de tanque, 4 de `M119` o `TOS-1A`, o 7 cohetes de `GRAD` o `KATYUSHA`.
-➖ Al caer, los de dentro se llevan unos 95 de daño, y un soldado tiene 100. Si ya le han dado tres veces, sácalos.
+✅ Ni los morteros ni los drones le hacen nada.
+✅ El tramo de trench pegado a él ya no se hunde.
+❌ Cae con 5 obuses de tanque, 4 de `M119` o `TOS-1A`, o 7 cohetes de `GRAD` o `KATYUSHA`.
+❌ Al caer, los de dentro se llevan unos 95 de daño, y un soldado tiene 100. Si ya le han dado tres veces, sácalos.
 
 ### CONCRETE BUNKER · 480
 16 troneras y 4 entradas por trench. No pide `RESEARCH`: lo puedes poner desde el minuto uno.
-➕ Para tirarlo hacen falta 17 cohetes de `GRAD` o `KATYUSHA`, o 5 obuses de `M119`.
-➖ El `TOS-1A` lo tira con 4.
-➖ Ocupa el doble que un `BARRACKS`, no da supply y no cuenta como base.
+✅ Para tirarlo hacen falta 17 cohetes de `GRAD` o `KATYUSHA`, o 5 obuses de `M119`.
+❌ El `TOS-1A` lo tira con 4.
+❌ Ocupa el doble que un `BARRACKS`, no da supply y no cuenta como base.
 Para meter gente: selecciona el squad y clic derecho en el bunker.
 
 **Si sale en rojo**
@@ -84,10 +84,10 @@ Para meter gente: selecciona el squad y clic derecho en el bunker.
 ===
 ### OUTPOST · 100
 Dos ametralladoras, sacos, alambre y munición delante de una `FORWARD BASE`. La trench que los une va incluida.
-➕ Lleva su propia munición: caben 10 cajas y empieza con 2.
-➕ Cualquier soldado suelto a menos de 28 m se pone solo a la ametralladora.
-➖ Se pierde si un enemigo aguanta 8 s en el foso sin nadie tuyo dentro.
-➖ No recarga drones FPV.
+✅ Lleva su propia munición: caben 10 cajas y empieza con 2.
+✅ Cualquier soldado suelto a menos de 28 m se pone solo a la ametralladora.
+❌ Se pierde si un enemigo aguanta 8 s en el foso sin nadie tuyo dentro.
+❌ No recarga drones FPV.
 
 **A quién puedes comprarle**
 • `RUNNER`: 0 de supply y un hombre, hasta 3. Trae la munición de la base; sin él se queda seco.

@@ -5,14 +5,14 @@ portada: rebels.jpg
 # 🟠 REBELS
 El doble de infantería por el mismo dinero, y el único bando que cava tunnels. Solo se juega en `Skirmish RTS` y en `Sandbox`.
 
-**➕ A favor**
+**✅ A favor**
 • La infantería, a mitad de precio: `RIFLE SQUAD` a 138, `AT TEAM` a 73, `MANPADS TEAM` a 200. El `ATGM TEAM` no: 700, como todos.
 • Sales con 45 men, y eres el bando que más recupera.
 • Sin `RESEARCH`: el `T-72` y el `SNIPER PAIR` están desde el principio.
 • `KATYUSHA` a 186. Pierdes una y compras otra.
 • Tunnels, `IED` y la orden `AMBUSH`.
 
-**➖ En contra**
+**❌ En contra**
 • Apuntan peor: los disparos se abren un 50 % más, y el arma se encasquilla una de cada 200 balas en vez de una de cada 500.
 • Ni helicópteros, ni aviones, ni `SPECIAL FORCES`, ni un antiaéreo como el `KUB`, ni nada como el `M2A3` o el `BTR-80`. Contra un helicóptero, `MANPADS TEAM` y `TECHNICAL`.
 • Al `T-72` solo lo acompañan la gente, el `TECHNICAL` y el `4x4`, y esos dos caen con un solo cohete.
