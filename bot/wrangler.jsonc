@@ -1,0 +1,93 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sargento",
+  "main": "src/index.ts",
+  // La del motor con el que están pasadas las pruebas. Al subirla, repetir `npm run pruebas`.
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Mete en el bot lo que haya en ../manual cada vez que se prueba o se despliega.
+  "build": { "command": "node scripts/generar-manual.mjs" },
+  "durable_objects": {
+    "bindings": [{ "name": "SARGENTO", "class_name": "Sargento" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sargento"] }],
+  // Perro guardián: si el objeto se durmiera, esto lo despierta y reconecta.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "ai": { "binding": "AI" },
+  "observability": { "enabled": true },
+  // El único secreto: `wrangler secret put DISCORD_TOKEN`. Nunca va en este fichero.
+  "secrets": { "required": ["DISCORD_TOKEN"] },
+  "vars": {
+    // Los dos salen del portal de Discord y son públicos. `scripts/instalar.mjs` los rellena solo.
+    "APP_ID": "1585801577841827862",
+    "PUBLIC_KEY": "67067a4bbd8ba4ecbc089b8fc77ea1de56f47a4d41f1d6d2e4b13f3c5acdf1bb",
+
+    "GUILD_ID": "1585637395347406961",
+    "CANAL_PARTIDAS": "1585637459960533124",
+    "CATEGORIA_SALAS": "1585637396261634140",
+    "CANAL_FORO": "1585638007615000678",
+    // Donde va el mensaje fijo con «Buscar partida» y «Elegir roles».
+    "CANAL_BIENVENIDA": "1585637565229305987",
+    // Donde se saluda a cada uno que entra: #general.
+    "CANAL_SALUDO": "1585637396261634141",
+    // Este y la invitación solo se nombran en el mensaje fijo de #bienvenida.
+    "CANAL_PARCHES": "1585643879166906378",
+    "INVITACION": "discord.gg/DKBKcgEMjv",
+    // Vacío: lo crea el bot al instalarse y se guarda el id en su base.
+    "CANAL_CREAR_SALA": "",
+    "IMAGEN_PANEL": "https://raw.githubusercontent.com/Mirkom03/defilade-es/master/bot/img/panel.jpg",
+    "IMAGEN_BIENVENIDA": "https://raw.githubusercontent.com/Mirkom03/defilade-es/master/manual/img/bienvenida.jpg",
+    "DISCORD_API": "https://discord.com/api/v10",
+    "MODELO_IA": "@cf/google/gemma-4-26b-a4b-it",
+
+    // Los dos que da a todo el que entra: Soldado a la gente y Bots a los bots. El rol del bot tiene que
+    // estar por encima de los dos.
+    "ROL_SOLDADO": "1585795413338751056",
+    "ROL_BOTS": "1585795779325460590",
+
+    // Los que la gente se pone y se quita sola. «bando» y «avisos» son los menús de «Elige tus
+    // roles». Si a uno le falta el id, o se borra en Discord, su opción deja de salir.
+    "ROLES": {
+      "bando": [
+        { "nombre": "BLUFOR", "id": "1585643453210165278", "emoji": "🔵", "canal": "1585657869251117289" },
+        { "nombre": "REDFOR", "id": "1585643490833076345", "emoji": "🔴", "canal": "1585657953577472072" },
+        { "nombre": "REBELS", "id": "1585643528661246023", "emoji": "🟢", "canal": "1585658022737477713" }
+      ],
+      "avisos": [
+        { "nombre": "Busco partida", "id": "1585643606625099826", "emoji": "🔔", "texto": "Te menciono cuando alguien busca" },
+        { "nombre": "Parches", "id": "1585669828746813531", "emoji": "📦", "texto": "Te menciono cuando sale un parche" }
+      ],
+      // El bot no los toca jamás, aunque alguien los metiera por error en las listas de arriba.
+      // Con `manda` se pueden usar /panel y /ajustes.
+      "intocables": [
+        { "nombre": "Admin", "id": "1585663948047515698", "manda": true },
+        { "nombre": "Moderador", "id": "1585664150401581238", "manda": true },
+        { "nombre": "Creador", "id": "1585664647321751663" }
+      ]
+    },
+
+    // Tiempos, en segundos. Están aquí para poder acortarlos en las pruebas.
+    "SEG_BUSQUEDA": "7200",
+    "SEG_SALA_VACIA": "120",
+    "SEG_SALA_SIN_ESTRENAR": "900",
+    "SEG_ENTRE_AVISOS": "1800",
+    "SEG_PANEL": "2",
+    // Discord limita las ediciones de los mensajes de más de una hora: desde aquí, el siguiente cambio del
+    // panel o del mensaje de una sala sale en uno nuevo, sin sonar, y el viejo se borra.
+    "SEG_MENSAJE_VIEJO": "3300",
+    // Cada cuánto mira si a alguien le falta Soldado o Bots, además de hacerlo cada vez que se conecta.
+    "SEG_REPASO": "3600",
+    "SEG_LATIDO": "30",
+    // Si Discord acepta la conexión y en este rato no la deja lista, se corta y se abre otra.
+    "SEG_CONECTAR": "20",
+    // Sin conexión más de esto, pregunta a Discord persona a persona dónde está cada uno. Hasta que vuelve no
+    // borra ninguna sala: podría haber dentro alguien a quien no ve.
+    "SEG_SIN_GATEWAY": "60",
+    "SEG_REINTENTO": "1",
+
+    // Topes de /duda, para no salirse nunca de la parte gratis de Workers AI.
+    "DUDAS_DIA": "100",
+    "DUDAS_HORA": "5"
+  }
+}

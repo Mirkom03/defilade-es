@@ -1,0 +1,18 @@
+{
+  "name": "sargento",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bot del servidor de Discord «Defilade en Español»",
+  "scripts": {
+    "manual": "node scripts/generar-manual.mjs",
+    "comprobar": "node scripts/generar-manual.mjs && wrangler types && tsc --noEmit",
+    "pruebas": "node --test --test-concurrency=4 \"pruebas/*.test.mjs\"",
+    "desplegar": "wrangler deploy"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "wrangler": "^4.176.1",
+    "ws": "^8.23.4"
+  }
+}

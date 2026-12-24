@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+pruebas/.tmp/
+# Se generan solos
+worker-configuration.d.ts
+src/manual.generado.ts
