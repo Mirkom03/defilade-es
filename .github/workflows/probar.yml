@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        modelo: ["gemma4:e4b", "gemma4:12b", "gemma3:4b"]
+        modelo: ["translategemma:12b", "gemma4:12b", "gemma4:e4b"]
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
@@ -22,6 +22,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: nproc && free -g && curl -fsSL https://ollama.com/install.sh | sh
-      - run: timeout 60 sh -c 'until curl -sf http://127.0.0.1:11434/api/version; do sleep 1; done'
+      - run: |
+          curl -sf http://127.0.0.1:11434/api/version || (nohup ollama serve > ollama.log 2>&1 &)
+          timeout 60 sh -c 'until curl -sf http://127.0.0.1:11434/api/version; do sleep 1; done'
       - run: ollama pull "$MODELO"
       - run: python3 parches.py probar "${{ inputs.gid || '1852363463738732' }}"

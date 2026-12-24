@@ -63,19 +63,25 @@ def cifras(t):
     return sorted(re.findall(r"\d+", t))
 
 
-def preguntar(linea):
+def preguntar(linea, contexto=True):
     usados = {k: v for k, v in GLOSARIO.items() if re.search(rf"\b{re.escape(k)}", linea, re.I)}
     glos = "; ".join(f"{k} = {v}" for k, v in usados.items())
-    p = ("You are a professional English (en) to Spanish (es) translator. Translate patch notes of Defilade, a modern "
-         "military real-time strategy video game, into natural, neutral Spanish for players in Spain and Latin America. "
-         "Keep every number, version and vehicle name (KA-52, Bradley, BMP-3, ATGM...). Use normal Spanish "
-         "capitalisation and accents. 'men' and 'guys' are 'soldados'."
+    p = ("You are a professional English (en) to Spanish (es) translator. "
+         + ("Translate one single sentence taken from the changelog of a modern military real-time strategy video "
+            "game. The reader is a player in Spain or Latin America. " if contexto else "")
+         + "Keep every number and vehicle name (KA-52, Bradley, BMP-3, ATGM...). Use normal Spanish "
+         "capitalisation and accents."
          + (f" Glossary: {glos}." if glos else "")
-         + " Produce only the Spanish translation, without explanations or quotes.\n\n\n" + linea)
+         + " Produce only the Spanish translation of that sentence, with nothing added, no lists and no headings."
+         "\n\n\n" + linea)
     r = http("http://127.0.0.1:11434/api/generate",
              {"model": MODELO, "prompt": p, "stream": False, "think": False,
-              "options": {"temperature": 0, "num_ctx": 2048, "num_predict": 700}}, 600)
+              "options": {"temperature": 0, "num_ctx": 2048, "num_predict": 60 + len(linea)}}, 600)
     return re.sub(r"\s+", " ", r["response"]).strip().strip('"')
+
+
+def fiable(s, t):
+    return bool(t) and cifras(t) == cifras(s) and len(t) <= 2 * len(s) + 40 and " * " not in t
 
 
 def linea_es(linea):
@@ -87,17 +93,24 @@ def linea_es(linea):
     if not vi and s.lower().strip(": ") in SECCIONES:
         return "## " + SECCIONES[s.lower().strip(": ")]
     t = preguntar(s)
-    if not t or cifras(t) != cifras(s) or len(t) > 3 * len(s) + 40:
+    if not fiable(s, t):
+        t = preguntar(s, contexto=False)
+    if not fiable(s, t):
         print(f"  ! se deja en inglés: {s[:80]} -> {t[:80]}", file=sys.stderr)
         t = s
     return vi + t[0].upper() + t[1:]
 
 
+TITULOS = {"Balance": "equilibrio", "Map Edge": "bordes del mapa", "Performance": "rendimiento",
+           "Multiplayer": "multijugador", "Quick Match": "partida rápida", "Defend": "modo Defender"}
+
+
 def titulo_es(t):
     m = re.match(r"Patch Fixes(?: \+ (.*?))?: (v[\d.]+)$", t)
     if m:
-        return f"Parche {m[2]}" + (f": {preguntar(m[1])}" if m[1] else "")
-    return preguntar(t)
+        partes = [TITULOS.get(x.strip()) or linea_es(x.strip()) for x in (m[1] or "").split(" + ") if x.strip()]
+        return f"Parche {m[2]}: " + " + ".join(["correcciones"] + partes)
+    return linea_es(t)
 
 
 def traducir(n):
