@@ -4,6 +4,80 @@ Las notas de cada parche de Defilade desde que salió en Steam, en español. La 
 
 También salen, el mismo día, en el [Discord de Defilade en español](https://discord.gg/DKBKcgEMjv). Y si buscas cómo se juega, aquí está la [guía](../README.md).
 
+## Actualización de Navidad · La mayor mejora de velocidad hasta ahora
+
+25 de diciembre de 2026 · [Original en Steam](https://store.steampowered.com/news/app/5246700/view/1852363463762420)
+
+¡Feliz Navidad a todos! Es la actualización más grande desde que empezó el acceso anticipado.
+
+### Las batallas grandes van más rápido
+- La mayor mejora de velocidad hasta ahora. Las batallas van mucho más rápido, y cuanto más grande es el combate, más se nota, a solas y en línea. ¡Se acabó el cuello de botella!
+- Defend y Frontlines usan ahora un segundo núcleo en Windows, como ya hacía Skirmish. Si haces de host para un amigo, en Quick Match, Frontlines o Defend, la batalla también va en su propio núcleo.
+- Para eso necesitas unos 6 GB de memoria libre al pulsar start, y 8 GB en los mapas más grandes. Un portátil sin tarjeta gráfica propia necesita más: cierra antes los programas pesados.
+- Acercar la cámara a un combate grande te quita muchos menos FPS que antes.
+- Un skirmish ocupa varios GB menos de memoria y empieza mucho antes, y el juego también arranca más rápido.
+- Tus soldados combaten exactamente igual que antes. Solo le piden mucho menos a tu PC.
+- Sandbox y Watch the AI Play también tienen esta mejora. La siguiente grande para ellos llegará más adelante.
+
+### Novedades
+- **Realistic Autumn V2:** un generador de mapas nuevo, con campos de otoño realistas, lagos, colinas, pueblos y una ciudad, y un mapa distinto cada vez. Ahora sale el primero, en un jugador y en multijugador. El que ya conoces está a una flecha y se llama Classic.
+- **Explosiones nuevas:** la artillery y los bombardeos en alfombra levantan grandes nubes oscuras de tierra, fuego y humo, y cada batalla lleva una mezcla distinta.
+- **Selección mejor:** haz clic en un soldado o un vehículo y solo coges ese. Arrastra un recuadro y coges los que estén dentro. Para un squad entero, haz clic en él en la lista de arriba a la izquierda o doble clic en uno de sus soldados.
+- **PULL DOWN:** ya puedes desmontar tus edificios, torres y outposts. Pulsa PULL DOWN dos veces en uno, selecciona unos soldados y haz clic derecho en él. Recuperas la mitad de lo que costó un edificio, una torre devuelve todo lo que quede de ella y los soldados de un outpost vuelven a tu ejército.
+- **Límite de ejército:** ahora viene quitado de serie. Puedes ponerlo en un skirmish o en un lobby, también pequeño, de 35 y de 50 por cabeza.
+- **Menús más rápidos:** cada opción de los menús y del lobby tiene una flecha a la izquierda y otra a la derecha, y responden al momento.
+- **Partidas guardadas:** el juego te dice cuándo ha terminado de guardar o por qué ha fallado, y te pregunta si sales mientras todavía está guardando.
+- **En línea:** la partida va siempre en el PC de quien creó el lobby, así que mejor que lo cree quien tenga el PC más potente. La lista de partidas enseña cuándo el host no está, y el icono de la barra de tareas parpadea cuando alguien se une.
+
+### Soldados y squads
+- Los soldados que mandas a un sitio se quedan cerca de ese punto. Bajo fuego ya no rodean una casa para meterse dentro.
+- Los squads que mandas contra un enemigo lejano avanzan juntos hacia él, y recorren todos sus waypoints, incluso en mitad de un combate.
+- Ya puedes hacer clic en cualquier parte del cuerpo de un soldado.
+- Los médicos ya no se atascan en su propia medic tent, y recogen a más heridos en pueblos y casas. Las ambulancias vuelven a recoger a tus heridos y van adonde las mandas.
+- Los ATGM teams ya no disparan contra la pared que tienen delante.
+- Al bajar de un vehículo, los soldados ya no vuelven de un salto al sitio donde subieron.
+- Los soldados a los que disparan tumbados ya no acaban cabeza abajo con las piernas en el aire.
+
+### Vehículos
+- Los vehículos ya cruzan el puente que coloca un bridge tank.
+- Un tanque al que mandas a una tank trench desde delante la rodea y entra directo.
+- Los vehículos nuevos ya no salen atascados en tu base ni encerrados entre vallas, muros o árboles.
+- Un tanque reparado por tus engineers recupera la oruga y vuelve a ir a toda velocidad.
+- El clic derecho rápido sobre un vehículo ahora siempre es subir.
+- Un helicóptero al que mandas irse gira y se va al momento, aunque le estén disparando.
+
+### Bases, trenches y outposts
+- Un outpost que perdió su base se conecta a la siguiente que tengas o construyas cerca.
+- Los soldados ya no salen de un outpost y vuelven a caer dentro una y otra vez.
+- Puedes construir otro HQ después de perder el tuyo, aunque sigan en pie todas tus forward bases.
+- Puedes volver a cavar la entrada de un tunnel en tus propias trenches.
+- El mapa ya no se pone negro al hacer clic sin querer cerca de un tunnel.
+
+### Multijugador y Frontlines
+- Las partidas en línea esperan a que todos hayan cargado, y al unirte ya no se corta mientras el host sigue cargando la batalla.
+- Los bots de tu bando en Frontlines en línea ya entrenan unidades, construyen bases y atacan desde el principio.
+- Un 2v2v2 o un 1v1v1 ya no se acaba para todos cuando se van los jugadores de un bando derrotado, salvo que el que se vaya sea el host.
+- Un compañero de la IA ya no compra unidades en tus outposts con tu supply.
+- BEGIN, en Frontlines, funciona también después de pulsar espacio en el mapa inicial.
+- New War, en la pantalla final de Frontlines, ya empieza una guerra nueva.
+- Salir de una partida de Defend ya no guarda encima de tu guerra de Frontlines.
+- La pantalla final te dice por qué ha terminado la partida.
+
+### Guardado, cierres y FPS
+- Las partidas grandes se vuelven a guardar bien. Guardar tras una partida larga ya no falla ni te echa, y las guerras muy largas de Frontlines se pueden guardar otra vez.
+- Las trenches que cavaste tú siguen abiertas al cargar una partida. Las que ya tenías guardadas también están bien.
+- Arreglado un cierre que podía pasar en mitad de una batalla grande y otro al salir del juego.
+- Las caídas de FPS al acercar la cámara a un combate grande, o cuando muchos soldados suben de rango a la vez, son mucho menores o duran mucho menos.
+- El menú de la derecha, el del minimapa, ya no les quita tantos FPS a algunas tarjetas gráficas.
+- Los gráficos en Ultra van más rápido al alejar la cámara en mapas grandes, con tarjetas de 10 GB o más y Macs de 20 GB o más.
+- El sonido de las batallas grandes no debería entrecortarse en cascos y altavoces 7.1.
+
+Y muchos arreglos más. La lista completa está en el juego, en PATCH NOTES.
+
+### Conviene saber
+- La primera partida tras actualizar puede tardar más en cargar, solo una vez, porque se preparan los gráficos nuevos. No se ha colgado.
+- El modo Infantry llega pronto para un jugador. Los probadores ya están con él.
+
 ## Parche v0.1.261 · Direct fire y tunnel barracks
 
 21 de diciembre de 2026 · [Original en Steam](https://store.steampowered.com/news/app/5246700/view/1852363463747631)
