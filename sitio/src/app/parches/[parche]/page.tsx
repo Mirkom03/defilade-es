@@ -14,11 +14,11 @@ const busca = async (params: Props['params']) => {
   if (i < 0) notFound();
   return { p: todos[i], nuevo: todos[i - 1], viejo: todos[i + 1] };
 };
-const titular = (p: { version: string | null; nombre: string }) => (p.version ? `Parche ${p.version} de Defilade` : p.nombre);
+const titular = (p: { version: string | null; nombre: string }) => (p.version ? `Parche ${p.version} de Defilade` : p.nombre.split(' · ')[0]);
 
 export async function generateMetadata({ params }: Props) {
   const { p } = await busca(params);
-  const titulo = p.version ? `Parche ${p.version} de Defilade en español: ${p.nombre}` : `${p.nombre} · Defilade en español`;
+  const titulo = p.version ? `Parche ${p.version} de Defilade en español: ${p.nombre}` : `${titular(p)} de Defilade, en español`;
   return meta(`/parches/${p.slug}`, titulo, `Qué cambia en Defilade: ${p.nombre}. Las notas del ${p.fecha}, traducidas al español.`, 'article');
 }
 
@@ -27,12 +27,12 @@ export default async function PaginaParche({ params }: Props) {
   return (
     <Marco>
       <Datos de={[
-        { '@type': 'Article', headline: `${titular(p)}: ${p.nombre}`, inLanguage: 'es', datePublished: p.iso, mainEntityOfPage: `${BASE}/parches/${p.slug}`, isBasedOn: p.original,
+        { '@type': 'Article', headline: p.version ? `${titular(p)}: ${p.nombre}` : p.nombre, inLanguage: 'es', datePublished: p.iso, mainEntityOfPage: `${BASE}/parches/${p.slug}`, isBasedOn: p.original,
           author: ORGANIZACION, publisher: { '@id': ORGANIZACION['@id'] }, about: JUEGO },
         migas([['Parches', '/parches'], [p.version ?? p.nombre, `/parches/${p.slug}`]]),
       ]} />
       <Titular h1={titular(p)}>
-        {p.version && <p>{p.nombre}</p>}
+        {p.version ? <p>{p.nombre}</p> : p.nombre.includes(' · ') && <p>{p.nombre.split(' · ')[1]}</p>}
         <p className="titular-nota"><time dateTime={p.iso}>{p.fecha}</time>. Traducción de la <a href={p.original}>nota original en Steam</a>.</p>
       </Titular>
       <div className="articulo articulo-solo"><article className="articulo-texto"><Bloques de={p.cuerpo} /></article></div>

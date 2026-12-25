@@ -14,7 +14,7 @@ export const metadata = meta('/', 'Defilade en español: guía, parches traducid
   'Guía de Defilade en español con números, los parches traducidos y un Discord para jugar con gente de España y Latinoamérica.');
 
 export default function Inicio() {
-  const [ultimo, ...antes] = parches().filter((p) => p.version);
+  const [ultimo, ...antes] = parches().filter((p) => p.version || /actualización|update/i.test(p.nombre));
   return (
     <Marco>
       <Datos de={[
