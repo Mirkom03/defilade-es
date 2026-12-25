@@ -9,7 +9,7 @@ export function Parche({ ultimo, cambios, antes }: Props) {
     <section className="parche" aria-labelledby="parche-titulo">
       <div className="parche-cabeza">
         <h2 id="parche-titulo">Último parche</h2>
-        <p className="cifra">{ultimo.version}</p>
+        <p className="cifra">{ultimo.version ?? ultimo.corta}</p>
         <p className="parche-que">{ultimo.nombre}</p>
         <p className="parche-fecha">{ultimo.fecha}</p>
         <Link className="enlace" href={`/parches/${ultimo.slug}`}>El parche entero en español</Link>
@@ -23,7 +23,7 @@ export function Parche({ ultimo, cambios, antes }: Props) {
           {antes.map(({ slug, version, corta, nombre }) => (
             <li key={slug}>
               <span className="anteriores-fecha">{corta}</span>
-              <span className="cifra">{version}</span>
+              <span className="cifra">{version ?? ''}</span>
               <Link href={`/parches/${slug}`}>{nombre}</Link>
             </li>
           ))}

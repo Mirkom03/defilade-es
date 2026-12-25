@@ -74,7 +74,9 @@ Un helicóptero por `HELIPAD`, y los ataques aéreos.
 • Después se rellena solo hasta 16, 20 y 26. Si estás ahí arriba y no compras, los que tocaban se pierden.
 • Hasta el minuto 5 entran 3 por minuto (4 en REBELS). Desde el 10, entre 1,6 y 2,7. **A partir de ahí, una sola bandera te da más men que ese relleno.**
 
-**`ARMY FULL`:** 300 por partida a repartir; con dos jugadores, 150 cada uno. Un soldado es 1 y un vehículo, 2.
+**`ARMY FULL`:** solo sale si quien crea la partida pone un tope de ejército; desde la actualización de Navidad viene quitado. Un soldado es 1 y un vehículo, 2.
+
+**`PULL DOWN`:** desmonta lo tuyo. Púlsalo dos veces en el edificio y manda soldados con clic derecho. Un edificio devuelve la mitad de lo que costó; una torre, todo lo que quede de ella; un outpost, sus soldados.
 
 **Se quedan sin munición**
 Una base guarda 12 cajas y cada caja llena a 6 hombres. El que baja del 30 % se va solo a por más, hasta 250 m. Un `AMMO TRUCK` (308) lleva 6 cajas al frente y evita el paseo.

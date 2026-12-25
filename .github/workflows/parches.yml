@@ -1,5 +1,5 @@
 name: Parches en español
-# Mira cada media hora si Steam tiene novedades. Si no hay, termina en segundos sin instalar nada.
+# Mira cada diez minutos si Steam tiene novedades. Si no hay, termina en segundos sin instalar nada.
 on:
   schedule:
     - cron: "11,41 * * * *"

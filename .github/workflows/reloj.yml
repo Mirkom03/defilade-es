@@ -1,6 +1,6 @@
 name: Reloj
 # GitHub lleva horas sin lanzar la tarea programada de este repositorio, así que el reloj es propio:
-# espera media hora, lanza los parches y se vuelve a poner en marcha.
+# espera diez minutos, lanza los parches y se vuelve a poner en marcha.
 # La espera la hace el temporizador del entorno «espera» (Settings > Environments), sin máquina encendida.
 on:
   workflow_dispatch:

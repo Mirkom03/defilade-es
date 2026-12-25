@@ -5,13 +5,15 @@ const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 export const BASE = (process.env.SITIO_URL ?? (vercel ? `https://${vercel}` : 'http://localhost:3000')).replace(/\/$/, '');
 export const INDEXABLE = process.env.INDEXAR === 'si';
 
+const IMAGEN = { url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Defilade en español: guía, parches traducidos y Discord' };
+
 export function meta(ruta: string, title: string, description: string, tipo: 'website' | 'article' = 'website'): Metadata {
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: ruta },
-    openGraph: { title, description, url: ruta, type: tipo, locale: 'es_ES', siteName: SITIO.nombre },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { title, description, url: ruta, type: tipo, locale: 'es_ES', siteName: SITIO.nombre, images: [IMAGEN] },
+    twitter: { card: 'summary_large_image', title, description, images: [IMAGEN.url] },
   };
 }
 

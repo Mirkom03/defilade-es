@@ -57,7 +57,7 @@ Si está montado y no dispara, los motivos están en «Cómo matar un tanque».
 ❌ Un dron en el aire cada vez, con 82 s de batería.
 ❌ Si cae el operador, cae el dron.
 ❌ Un `SUPPLY LORRY` enemigo lo anula a 150 m.
-Cómo se usa: selecciona **solo** al operador (`Shift` + clic) y clic derecho al objetivo. Con `SELECT TARGET AREA` busca él. Con `FLY IT YOURSELF` lo pilotas tú (WASD, `Espacio` sube, `C` baja, `Shift` a tope) y puedes entrarle por detrás a un tanque.
+Cómo se usa: selecciona **solo** al operador (un clic en él) y clic derecho al objetivo. Con `SELECT TARGET AREA` busca él. Con `FLY IT YOURSELF` lo pilotas tú (WASD, `Espacio` sube, `C` baja, `Shift` a tope) y puedes entrarle por detrás a un tanque.
 
 ### MANPADS TEAM · 400 / 200 · 2 hombres
 Dos misiles contra helicópteros.

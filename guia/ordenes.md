@@ -23,7 +23,7 @@ Se cambian en `Options`, `Hotkeys`.
 - `Shift` + clic derecho pone puntos de paso.
 - Clic derecho en una trench o un `BUNKER`: se meten dentro. En una casa, clic derecho y `GARRISON`.
 - Clic derecho en la azotea de un bloque: suben por la escalera. Desde ahí ven y disparan el doble de lejos.
-- Un clic en un hombre selecciona su squad entero; `Shift` + clic, solo a él. `Shift` + `S` hace un squad con los que tengas marcados.
+- Un clic en un hombre lo selecciona solo a él; doble clic, a su squad entero (o un clic en la lista de arriba a la izquierda). `Shift` + `S` hace un squad con los que tengas marcados.
 
 ## `MOVE` o `ATTACK MOVE`
 
@@ -38,7 +38,7 @@ Con `ATTACK MOVE` se paran a disparar a todo lo que ven, hasta 45 s cada vez, y 
 - `HOLDING`, sin haber llegado: lo han intentado dos veces. Mándalos por otro sitio o en tramos cortos.
 - `ATTACK CALLED OFF, TOO FEW MEN`: el asalto ha fallado. No lo repiten si quedan menos de 4 o si no sois al menos el doble que ellos.
 - `NO LINE`, `OUT OF RANGE`, `NO ROCKETS`: desde ahí no puede. Acércalo o manda a otro.
-- `ARMY FULL`: has llegado al tope de gente.
+- `ARMY FULL`: has llegado al tope que puso quien creó la partida.
 - Van en un vehículo y no bajan: `DISMOUNT` primero.
 - No cavan ni construyen: mira si el `DIGGER` tiene encendido `AUTO BUILD`.
 
@@ -83,7 +83,7 @@ Para que el tanque llegue tan alto tiene que alejarse: 35 m el `2A7V`, 50 el `T-
 
 ## Jugar con gente
 
-- `HOST A GAME` crea la partida; los demás la encuentran en la lista. Todos con la misma versión.
+- `HOST A GAME` crea la partida; los demás la encuentran en la lista. Todos con la misma versión. La partida va en el PC del que la crea: que sea el más potente.
 - `QUICK MATCH` busca `1V1` o `2V2`. Tienes 15 s para aceptar.
 - Los huecos libres se quedan vacíos, salvo que quien creó la partida meta bots.
 - Cada uno tiene su supply y sus men, y no se pueden pasar.

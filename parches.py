@@ -36,7 +36,7 @@ def http(url, datos=None, espera=60):
 
 def novedades():
     u = ("https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/"
-         f"?appid={APP}&count=30&maxlength=0&feeds=steam_community_announcements")
+         f"?appid={APP}&count=30&maxlength=0&feeds=steam_community_announcements&t={int(time.time())}")  # «t»: que no conteste una copia vieja
     items = http(u)["appnews"]["newsitems"]
     sal = []
     for n in items:
