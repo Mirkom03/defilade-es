@@ -3,3 +3,7 @@ __pycache__/
 node_modules/
 .vercel/
 steam/
+
+.vercel
+.env*
+web/

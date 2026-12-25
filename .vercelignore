@@ -1,0 +1,10 @@
+web
+bot
+manual
+steam
+__pycache__
+*.py
+.github
+node_modules
+sitio/node_modules
+sitio/.next

@@ -38,29 +38,29 @@ export function nota(contenido: string): Vista {
 
 // --- Panel de #buscar-partida -----------------------------------------------------------------------
 
-const MAXIMO_EN_PANEL = 8;
+const MAXIMO_EN_LISTA = 20;
+const MAXIMO_EN_PARTIDA = 8;
 
-export function panel(cfg: Config, cola: readonly EnCola[], salas: readonly { sala: Sala; dentro: number }[]): Vista {
-  const renglon = (titulo: string, gente: readonly EnCola[]): string => {
-    const visibles = gente.slice(0, MAXIMO_EN_PANEL).map((uno) => `${a(uno.usuario)} ${hace(uno.desde)}`);
-    const resto = gente.length - visibles.length;
-    return `**${titulo}**: ${visibles.join(', ')}${resto > 0 ? ` y ${resto} más` : ''}`;
-  };
-  const cualquiera = cola.filter((uno) => leValeTodo(uno.modos));
-  const buscando = [
-    ...(cualquiera.length ? [renglon('Lo que salga', cualquiera)] : []),
-    ...ORDEN.flatMap((id) => {
-      const { nombre, min } = MODOS[id];
-      const gente = cola.filter((uno) => uno.modos.includes(id));
-      const suyos = gente.filter((uno) => !leValeTodo(uno.modos));
-      if (!suyos.length) return [];
-      // A quien le vale todo también cuenta para completar este modo.
-      const faltan = min - gente.length;
-      return `${renglon(nombre, suyos)}${min > 2 && faltan > 0 ? ` · ${faltan === 1 ? 'falta 1' : `faltan ${faltan}`}` : ''}`;
-    }),
-  ];
+export function panel(
+  cfg: Config,
+  cola: readonly EnCola[],
+  salas: readonly { sala: Sala; dentro: number }[],
+  canalDe: (usuario: string) => string | null,
+): Vista {
+  const lista = cola.slice(0, MAXIMO_EN_LISTA).map((uno) => {
+    const canal = canalDe(uno.usuario);
+    return `${a(uno.usuario)} · **${modosEnTexto(uno.modos)}** · ${canal ? `🔊 ${elCanal(canal)}` : 'sin canal de voz'} · ${hace(uno.desde)}`;
+  });
+  if (cola.length > lista.length) lista.push(`Y ${cola.length - lista.length} más.`);
 
-  const jugando = salas.slice(0, MAXIMO_EN_PANEL).map(({ sala, dentro }) => {
+  // De los modos que alguien ha pedido, cuánta gente falta. A quien le vale todo también cuenta.
+  const faltan = ORDEN.flatMap((id) => {
+    if (!cola.some((uno) => uno.modos.includes(id) && !leValeTodo(uno.modos))) return [];
+    const resto = MODOS[id].min - cola.filter((uno) => uno.modos.includes(id)).length;
+    return resto > 0 ? [`${resto} para ${MODOS[id].nombre}`] : [];
+  });
+
+  const jugando = salas.slice(0, MAXIMO_EN_PARTIDA).map(({ sala, dentro }) => {
     const canal = `<#${sala.canales[0]}>`;
     if (sala.modo === null) return `${canal} · ${dentro} dentro`;
     const caben = sala.abierta ? MODOS[sala.modo].max - sala.jugadores.length : 0;
@@ -68,52 +68,40 @@ export function panel(cfg: Config, cola: readonly EnCola[], salas: readonly { sa
     return `${canal} · ${sala.jugadores.length} jugando${hueco}`;
   });
 
+  const opciones: Opcion[] = [
+    { valor: LO_QUE_SALGA, nombre: 'Me da igual, lo que salga', detalle: 'Es lo que antes encuentra partida' },
+    ...ORDEN.map((id) => ({ valor: id, nombre: MODOS[id].opcion, detalle: `Hacen falta ${MODOS[id].min} para empezar` })),
+  ];
+
   return vista([
     caja(Color.ARENA, [
       foto(cfg.imagenPanel, 'Una batalla de Defilade vista desde arriba'),
       texto(
-        '# Buscar partida\nPulsa **Buscar partida** y marca a qué juegas. Cuando haya gente para empezar os abro una sala de voz y os menciono allí.',
+        [
+          '# Buscar partida',
+          '**1.** Marca abajo a qué quieres jugar. Sales en la lista durante 2 horas.',
+          '**2.** Cuando haya gente para lo mismo, os abro una sala de voz y os menciono dentro.',
+          '**3.** Uno crea la partida en el juego y los demás entran.',
+          '',
+          '¿No quieres esperar? Si alguien de la lista está en un canal de voz, pulsa el canal y entra a hablar con él.',
+        ].join('\n'),
       ),
       raya(),
-      texto(
-        `### Buscando ahora\n${
-          buscando.length
-            ? `${buscando.join('\n')}\n-# Para jugar con uno de ellos, pulsa **Buscar partida** y el botón **Jugar** que sale a su lado.`
-            : 'Ahora mismo no hay nadie. Empieza tú: aviso a los que quieren enterarse.'
-        }`,
-      ),
+      texto(`### Buscando ahora: ${cola.length}\n${lista.length ? `${lista.join('\n')}${faltan.length ? `\n-# Gente que falta: ${faltan.join(', ')}.` : ''}` : 'Nadie todavía. Apúntate y sales aquí.'}`),
       ...(jugando.length ? [texto(`### En partida\n${jugando.join('\n')}`)] : []),
+      fila(desplegable('modos', 'Quiero jugar a…', opciones, 1, opciones.length)),
       fila(
-        boton('buscar', 'Buscar partida', 'principal', '🎯'),
-        boton('sala', 'Abrir sala', 'normal', '🔊'),
-        boton('avisos', 'Avisos', 'normal', '🔔'),
-        boton('soldado', 'Mi soldado', 'normal', '🎖️'),
+        boton('dejar', 'Dejar de buscar', 'normal', '🛑'),
+        boton('sala', 'Abrir sala de voz', 'normal', '🔊'),
+        boton('avisos', 'Avísame cuando busquen', 'normal', '🔔'),
       ),
     ]),
   ]);
 }
 
-/** Mensaje con mención al rol cuando alguien empieza a buscar y no hay con quién. */
+/** El toque a quien pidió avisos. Se borra solo al momento: lo que queda en el canal es la lista. */
 export function avisoDeBusqueda(uno: EnCola, rol: string): Vista {
-  return vista(
-    [
-      caja(Color.ARENA, [
-        texto(`<@&${rol}> ${a(uno.usuario)} busca partida: **${modosEnTexto(uno.modos)}**.`),
-        fila(boton(`jugar:${uno.usuario}`, `Jugar con ${recortar(uno.nombre, 60)}`, 'principal', '🎯')),
-      ]),
-    ],
-    { roles: [rol] },
-  );
-}
-
-/** En lo que se queda ese aviso: quien lo vio en el móvil abre Discord y lee qué ha pasado. */
-export function avisoTerminado(uno: EnCola, juega: boolean): Vista {
-  return vista([
-    caja(Color.ARENA, [
-      texto(`${a(uno.usuario)} ${juega ? 'ya tiene partida' : 'ya no busca'}. ¿Juegas tú?`),
-      fila(boton('buscar', 'Buscar partida', 'normal', '🎯')),
-    ]),
-  ]);
+  return vista([texto(`<@&${rol}> ${a(uno.usuario)} busca partida: **${modosEnTexto(uno.modos)}**.`)], { roles: [rol] });
 }
 
 // --- Buscar partida (solo lo ve quien pregunta) ------------------------------------------------------
@@ -585,7 +573,7 @@ export function puerta(cfg: Config): Vista {
       raya(),
       texto(
         [
-          `🎯 **¿Buscas gente?** Pulsa **Buscar partida** aquí abajo y marca a qué juegas. En cuanto haya gente os abro una sala de voz y os menciono allí. En ${elCanal(cfg.canalPartidas)} se ve quién busca ahora.`,
+          `🎯 **¿Buscas gente?** Entra en ${elCanal(cfg.canalPartidas)}: ahí está la lista de quién busca ahora y en qué canal de voz está. Marca a qué juegas y sales tú también.`,
           `📖 **¿Quieres dejar de perder?** En ${elCanal(cfg.canalForo)} está qué hace cada squad, qué trench cavar y cómo se revienta un tanque. Si falta algo, abre un hilo y pregunta.`,
           `🛠️ **¿Qué ha cambiado?** Cada parche, traducido, en ${elCanal(cfg.canalParches)}.`,
           `⚔️ **¿Con quién vas?** ${bandos.join(' ')}`,
@@ -596,7 +584,8 @@ export function puerta(cfg: Config): Vista {
         `🎖️ **Ponte tus roles** en <id:customize>: tu bando y de qué quieres que te avisemos.\n🤝 **Trae a los tuyos:** \`${cfg.invitacion}\``,
       ),
       fila(
-        boton('buscar', 'Buscar partida', 'principal', '🎯'),
+        enlace(`https://discord.com/channels/${cfg.servidor}/${cfg.canalPartidas}`, 'Buscar partida', '🎯'),
+        boton('soldado', 'Mi soldado', 'normal', '🪖'),
         boton('roles', 'Elegir roles', 'normal', '🎖️'),
         enlace(`https://discord.com/channels/${cfg.servidor}/${cfg.canalForo}`, 'Manual', '📖'),
         enlace(EN_STEAM, 'Defilade en Steam', '🎮'),

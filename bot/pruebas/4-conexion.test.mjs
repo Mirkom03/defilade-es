@@ -2,7 +2,7 @@
 
 import assert from 'node:assert/strict';
 import { after, afterEach, before, test } from 'node:test';
-import { esperar, menciona, montar, pieza, REAL, sigueIgual, textoDe } from './entorno.mjs';
+import { esperar, menciona, montar, pieza, REAL, ROL, sigueIgual, textoDe } from './entorno.mjs';
 
 let e;
 let sim;
@@ -131,7 +131,7 @@ test('se apaga de golpe y vuelve: sigue la cola, siguen las salas y no se duplic
   await esperar(() => !fuera(tarjeta, c), 'sabe que C ha entrado mientras estaba apagado');
   await sigueIgual(() => e.panel.id === panel && e.crear === crear && sim.canales.size === canales, 'nada duplicado', 600);
   assert.equal(sim.mensajesDe(sala.id).length, 1);
-  assert.equal(sim.mensajesDe(REAL.vars.CANAL_PARTIDAS).filter((uno) => pieza(uno, 'soldado')).length, 1);
+  assert.equal(sim.mensajesDe(REAL.vars.CANAL_PARTIDAS).filter((uno) => pieza(uno, 'avisos')).length, 1);
 
   assert.match(textoDe((await e.comando(a, 'buscar')).original), /Buscando: 2v2/, 'A sigue en la cola');
   for (const uno of resto) await e.buscar(uno, '2v2');
@@ -143,6 +143,7 @@ test('sin el permiso de ver quién entra, el bot funciona igual y /salud lo dice
   sim.gateway.sesiones.clear();
   sim.cortarGateway();
   await esperar(() => saludos('identificar').at(-1).intents === 129 && conectado(), 'se presenta sin ese permiso', 10_000);
+  await e.comando(sim.persona('Mod', { roles: [ROL.Moderador] }), 'ajustes', { bienvenida: true });
   const [a, b] = personas('A', 'B');
   for (const uno of [a, b]) await e.buscar(uno, '1v1');
   assert.equal(sim.salas().length, 1);

@@ -76,6 +76,6 @@ export class Paneles {
   }
 
   private vista(): Vista {
-    return vistas.panel(this.n.cfg, this.n.base.cola(), this.salas.enMarcha());
+    return vistas.panel(this.n.cfg, this.n.base.cola(), this.salas.enMarcha(), (usuario) => this.n.presencia.canalDe(usuario));
   }
 }

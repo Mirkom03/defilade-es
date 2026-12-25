@@ -13,7 +13,7 @@ import type { Persona, Rol } from './tipos';
 import { Turnos } from './turnos';
 
 const MENUS: readonly Menu[] = ['bando', 'avisos'];
-const ROL_DE_BUSQUEDA = 'Busco partida';
+const ROL_DE_BUSQUEDA = 'Avisos de partida';
 const ADMINISTRADOR = 1n << 3n;
 const GESTIONAR_SERVIDOR = 1n << 5n;
 /** Lo que tarda en no hacer falta recordar un cambio: para entonces Discord ya lo manda en cada toque. */

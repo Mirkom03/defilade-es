@@ -29,7 +29,7 @@
     "CANAL_FORO": "1585638007615000678",
     // Donde va el mensaje fijo con «Buscar partida» y «Elegir roles».
     "CANAL_BIENVENIDA": "1585637565229305987",
-    // Donde se saluda a cada uno que entra: #general.
+    // Donde se saluda a cada uno que entra, si se enciende con /ajustes: #general.
     "CANAL_SALUDO": "1585637396261634141",
     // Este y la invitación solo se nombran en el mensaje fijo de #bienvenida.
     "CANAL_PARCHES": "1585643879166906378",
@@ -55,7 +55,7 @@
         { "nombre": "REBELS", "id": "1585643528661246023", "emoji": "🟢", "canal": "1585658022737477713" }
       ],
       "avisos": [
-        { "nombre": "Busco partida", "id": "1585643606625099826", "emoji": "🔔", "texto": "Te menciono cuando alguien busca" },
+        { "nombre": "Avisos de partida", "id": "1585643606625099826", "emoji": "🔔", "texto": "Te menciono cuando alguien busca" },
         { "nombre": "Parches", "id": "1585669828746813531", "emoji": "📦", "texto": "Te menciono cuando sale un parche" }
       ],
       // El bot no los toca jamás, aunque alguien los metiera por error en las listas de arriba.
@@ -72,6 +72,8 @@
     "SEG_SALA_VACIA": "120",
     "SEG_SALA_SIN_ESTRENAR": "900",
     "SEG_ENTRE_AVISOS": "1800",
+    // Lo que dura en el canal la mención a quien pidió avisos: suena en el móvil y se borra.
+    "SEG_AVISO": "60",
     "SEG_PANEL": "2",
     // Discord limita las ediciones de los mensajes de más de una hora: desde aquí, el siguiente cambio del
     // panel o del mensaje de una sala sale en uno nuevo, sin sonar, y el viejo se borra.

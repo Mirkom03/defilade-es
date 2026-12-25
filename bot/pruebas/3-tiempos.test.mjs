@@ -81,7 +81,7 @@ test('la búsqueda caduca sola: sale de la cola, del panel, y se borra el aviso'
   await e.buscar(ana, '2v2');
   await esperar(() => menciona(e.panel, ana), 'está en el panel');
   await esperar(() => !menciona(e.panel, ana), 'caduca');
-  await esperar(() => e.avisos.length === 0, 'el aviso ya no ofrece jugar con ella');
+  await esperar(() => e.avisos.length === 0, 'el aviso se borra');
   assert.match(textoDe((await e.comando(ana, 'buscar')).original), /¿A qué juegas\?/);
   await esperar(() => !sim.mensajesDe(REAL.vars.CANAL_PARTIDAS).some((uno) => menciona(uno, ana)), 'y al cabo de un rato se borra');
 });
@@ -98,12 +98,12 @@ test('un 429 se respeta: espera lo que pide Discord y lo repite', async () => {
   assert.ok(intentos[1].cuando - intentos[0].cuando >= 390 && intentos[2].cuando - intentos[1].cuando >= 390);
 
   // Cuando corta la red de Discord no hay JSON: la espera va en la cabecera.
-  const [aviso] = e.avisos;
-  sim.averiar({ metodo: 'PATCH', ruta: new RegExp(`/messages/${aviso.id}$`), estado: 429, cuerpo: 'error code: 1015', cabeceras: { 'Retry-After': '1' } });
+  sim.averiar({ metodo: 'PATCH', ruta: new RegExp(`/messages/${e.panel.id}$`), estado: 429, cuerpo: 'error code: 1015', cabeceras: { 'Retry-After': '1' } });
+  const desde = sim.peticiones.length;
   await e.tocar(ana, (await e.comando(ana, 'buscar')).original, 'dejar');
-  await esperar(() => e.avisos.length === 0, 'acaba cambiando el aviso');
-  const cambios = sim.peticiones.filter(({ metodo, ruta }) => metodo === 'PATCH' && ruta.endsWith(aviso.id));
-  assert.deepEqual(cambios.map((uno) => uno.estado), [429, 200]);
+  await esperar(() => !menciona(e.panel, ana), 'acaba cambiando el panel');
+  const cambios = sim.peticiones.slice(desde).filter(({ metodo, ruta }) => metodo === 'PATCH' && ruta.endsWith(e.panel.id));
+  assert.deepEqual(cambios.slice(0, 2).map((uno) => uno.estado), [429, 200]);
   assert.ok(cambios[1].cuando - cambios[0].cuando >= 990);
 
   // También al abrir una sala, que no se repite a ciegas pero con un 429 sí.
@@ -126,7 +126,7 @@ test('con el gateway caído no se borra una sala en la que puede haber alguien a
   sim.salir(visita);
   sim.gateway.admite = true;
   await esperar(() => !sim.canales.has(sala.id), 'al volver y ver que está vacía, la borra', 10_000);
-  assert.ok(pieza(e.panel, 'buscar'));
+  assert.ok(pieza(e.panel, 'modos'));
 });
 
 test('con el gateway caído, que Discord no diga dónde está uno no deja a los demás sin preguntar', async () => {

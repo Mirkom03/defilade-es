@@ -121,6 +121,6 @@ test('quien busca justo después de otro aviso también sale, cuando toca y si s
   await e.tocar(caro, original, 'dejar');
   await sigueIgual(() => !avisoDe(beto), 'todavía no: a la gente le acaba de sonar el de Ana', 900);
   const suyo = await esperar(() => avisoDe(beto), 'aviso de Beto');
-  assert.deepEqual(suyo.suena, { usuarios: [], roles: [ROL['Busco partida']] });
+  assert.deepEqual(suyo.suena, { usuarios: [], roles: [ROL['Avisos de partida']] });
   await sigueIgual(() => !avisoDe(caro), 'por Caro, que lo ha dejado, no se avisa', 2300);
 });

@@ -127,7 +127,7 @@ export class Sargento extends DurableObject<Env> {
     this.fijos = new Fijos(this.nucleo);
     this.roles = new Roles(this.nucleo);
     this.salas = new Salas(this.nucleo, this.fijos);
-    this.partidas = new Partidas(this.nucleo, this.fijos, this.salas, this.roles);
+    this.partidas = new Partidas(this.nucleo, this.salas, this.roles);
     this.resultados = new Resultados(this.nucleo, this.salas);
     this.paneles = new Paneles(this.nucleo, this.fijos, this.salas, () => this.partidas.alDia());
     this.bienvenida = new Bienvenida(this.nucleo);
@@ -187,7 +187,7 @@ export class Sargento extends DurableObject<Env> {
     try {
       this.arrancar();
       const buscando = this.base.cola().length;
-      this.gateway.ponerTexto(buscando ? `${buscando} buscando partida` : 'Pulsa Buscar partida');
+      this.gateway.ponerTexto(buscando ? `${buscando} buscando partida` : '#buscar-partida');
       this.gateway.latir(ahora);
       if (this.gateway.salud().recibeAltas) this.altas.alLatir();
       this.partidas.caducar(ahora);
@@ -244,7 +244,9 @@ export class Sargento extends DurableObject<Env> {
         }
         if (this.presencia.version(uno.usuario) !== version) continue;
         const antes = this.presencia.poner(uno.usuario, uno.nombre, canal);
-        if (antes !== canal) this.salas.alMoverse(uno, antes, canal);
+        if (antes === canal) continue;
+        if (this.base.enCola(uno.usuario)) this.nucleo.panelCambia();
+        this.salas.alMoverse(uno, antes, canal);
       }
     } finally {
       this.preguntando = false;
@@ -272,6 +274,7 @@ export class Sargento extends DurableObject<Env> {
         const antes = this.presencia.poner(user_id, nombre, channel_id);
         // Silenciarse o compartir pantalla también llega por aquí, pero no es moverse. Y lo que Discord
         // repite al reanudar puede ser viejo: se espera a que termine y se mira cómo ha quedado.
+        if (antes !== channel_id && this.base.enCola(user_id)) this.nucleo.panelCambia();
         if (antes !== channel_id && !repetido) this.salas.alMoverse({ usuario: user_id, nombre }, antes, channel_id);
         return;
       }
@@ -319,6 +322,7 @@ export class Sargento extends DurableObject<Env> {
         return [{ usuario: user_id, nombre: miembro?.user ? nombreDe(miembro.user, miembro) : 'Soldado', canal: channel_id }];
       }),
     );
+    this.nucleo.panelCambia();
     this.salas.alPonerseAlDia(new Set(servidor.channels.map((canal) => canal.id)));
     this.altas.pronto();
   }
@@ -449,7 +453,17 @@ export class Sargento extends DurableObject<Env> {
           },
         };
       case 'dejar':
-        return { forma, recordar: true, hacer: () => this.partidas.dejar(quien) };
+        return {
+          forma,
+          recordar: enPrivado,
+          hacer: () => {
+            const buscaba = this.base.enCola(quien.id) !== null;
+            const vista = this.partidas.dejar(quien);
+            // Desde el panel, con decirlo basta. Si ya juega, lo que toca es enseñarle su partida.
+            if (enPrivado || this.base.partidaDe(quien.id)) return vista;
+            return vistas.nota(buscaba ? 'Hecho: ya no sales en la lista.' : 'No estabas en la lista.');
+          },
+        };
       case 'jugar':
       case 'jugar-otro':
         return { forma, recordar: true, hacer: () => this.partidas.retar(quien, uno || (elegidos[0] ?? '')) };

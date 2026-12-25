@@ -72,17 +72,17 @@ test('/salud informa y no enseña secretos', async () => {
   assert.ok(!texto.includes(e.token) && !texto.includes(e.publica));
 });
 
-test('el panel sale una sola vez, con imagen y sus cuatro botones', () => {
+test('el panel sale una sola vez, con imagen el desplegable y sus tres botones', () => {
   const paneles = sim.mensajesDe(REAL.vars.CANAL_PARTIDAS).filter((mensaje) => pieza(mensaje, 'avisos'));
   assert.equal(paneles.length, 1);
-  for (const boton of ['buscar', 'sala', 'avisos', 'soldado']) assert.ok(pieza(paneles[0], boton), boton);
-  assert.match(textoDe(paneles[0]), /no hay nadie/);
+  for (const boton of ['modos', 'dejar', 'sala', 'avisos']) assert.ok(pieza(paneles[0], boton), boton);
+  assert.match(textoDe(paneles[0]), /Nadie todavía/);
   assert.deepEqual(paneles[0].suena, { usuarios: [], roles: [] });
 });
 
 test('buscar sin nadie: entra en la cola, sale en el panel y avisa al rol', async () => {
   const ana = sim.persona('Ana');
-  const { original } = await e.tocar(ana, e.panel, 'buscar');
+  const { original } = await e.comando(ana, 'buscar');
   assert.match(textoDe(original), /¿A qué juegas\?/);
   assert.equal(original.flags & 64, 64, 'solo lo ve ella');
   const [menu] = menusDe(original);
@@ -101,11 +101,12 @@ test('buscar sin nadie: entra en la cola, sale en el panel y avisa al rol', asyn
   await e.tocar(ana, original, 'modos', ['1v1', '3v3']);
   assert.match(textoDe(original), /Buscando: 1v1, 3v3/);
   await esperar(() => conMencion(textoDe(e.panel), ana), 'sale en el panel');
-  assert.match(textoDe(e.panel), /\*\*3v3\*\*.*faltan 5/);
+  assert.match(textoDe(e.panel), /Buscando ahora: 1/);
+  assert.match(textoDe(e.panel), /Gente que falta: 1 para 1v1, 5 para 3v3\./);
+  assert.ok(textoDe(e.panel).includes(`<@${ana.id}> · **1v1, 3v3** · sin canal de voz`));
 
   const aviso = await esperar(() => e.avisos[0], 'aviso al rol');
-  assert.deepEqual(aviso.suena, { usuarios: [], roles: [ROL['Busco partida']] });
-  assert.equal(pieza(aviso, 'jugar').label, 'Jugar con Ana');
+  assert.deepEqual(aviso.suena, { usuarios: [], roles: [ROL['Avisos de partida']] });
   assert.equal(sim.salas().length, 0);
 });
 
@@ -116,7 +117,7 @@ test('el segundo que encaja abre UNA sala, y los dos salen de la cola', async ()
   await esperar(() => e.avisos.length === 1, 'aviso');
   const publicados = structuredClone(e.avisos);
 
-  const { original: vista } = await e.tocar(beto, e.panel, 'buscar');
+  const { original: vista } = await e.comando(beto, 'buscar');
   const antes = structuredClone(vista);
   assert.match(opcion(vista, '1v1').description, /Ana está buscando: empezáis ya/);
   await e.tocar(beto, vista, 'modos', ['1v1']);
@@ -139,25 +140,33 @@ test('el segundo que encaja abre UNA sala, y los dos salen de la cola', async ()
   }
 
   await esperar(() => /¡Tienes partida!/.test(textoDe(suyo.original)), 'el mensaje de Ana cambia solo');
-  await esperar(() => e.avisos.length === 0, 'el aviso deja de ofrecer una partida');
-  await esperar(() => /no hay nadie/.test(textoDe(e.panel)) && textoDe(e.panel).includes(`<#${sala.id}> · 2 jugando`), 'panel al día');
+  await esperar(() => e.avisos.length === 0, 'el aviso se borra');
+  await esperar(() => /Nadie todavía/.test(textoDe(e.panel)) && textoDe(e.panel).includes(`<#${sala.id}> · 2 jugando`), 'panel al día');
 });
 
-test('el aviso no desaparece: se queda contando que ya tiene partida, o que ya no busca, y deja apuntarse', async () => {
-  const [ana, beto, caro] = ['Ana', 'Beto', 'Caro'].map((nombre) => sim.persona(nombre));
-  await e.buscar(ana, '1v1');
-  const deAna = await esperar(() => e.avisos[0], 'aviso de Ana');
-  await e.buscar(beto, '1v1');
-  await esperar(() => /ya tiene partida\. ¿Juegas tú\?/.test(textoDe(deAna)), 'cuenta que ya tiene partida');
-  assert.ok(sim.mensajes.has(deAna.id) && conMencion(textoDe(deAna), ana));
-  assert.equal(pieza(deAna, 'jugar'), undefined, 'ya no se puede jugar con ella');
+test('la lista dice en qué canal de voz está cada uno, y cambia cuando se mueve', async () => {
+  const [ana, beto] = ['Ana', 'Beto'].map((nombre) => sim.persona(nombre));
+  await e.buscar(ana, '2v2');
+  const linea = (quien) => textoDe(e.panel).split('\n').find((una) => una.startsWith(`<@${quien.id}>`)) ?? '';
+  await esperar(() => /sin canal de voz/.test(linea(ana)), 'aún no está en voz');
+  sim.entrar(ana, e.crear);
+  const [sala] = await esperar(() => (sim.salas().length ? sim.salas() : null), 'su sala');
+  await esperar(() => linea(ana).includes(`🔊 <#${sala.id}>`), 'sale su canal');
+  await e.buscar(beto, '3v3');
+  await esperar(() => /sin canal de voz/.test(linea(beto)) && /Buscando ahora: 2/.test(textoDe(e.panel)), 'cada uno con lo suyo');
+  sim.salir(ana);
+  await esperar(() => /sin canal de voz/.test(linea(ana)), 'al salir, se quita');
+});
 
-  const { original } = await e.tocar(caro, deAna, 'buscar');
-  e.buscando.add(caro);
-  await e.tocar(caro, original, 'modos', ['2v2']);
-  const deCaro = await esperar(() => e.avisos[0], 'aviso de Caro');
-  await e.tocar(caro, original, 'dejar');
-  await esperar(() => conMencion(textoDe(deCaro), caro) && /ya no busca/.test(textoDe(deCaro)), 'cuenta que lo ha dejado');
+test('en el canal solo queda el panel: el aviso suena y se borra, y se puede dejar la lista desde el propio panel', async () => {
+  const ana = sim.persona('Ana');
+  await e.buscar(ana, '2v2');
+  await esperar(() => e.avisos.length === 1, 'aviso');
+  await esperar(() => sim.mensajesDe(REAL.vars.CANAL_PARTIDAS).length === 1, 'solo el panel');
+  assert.ok(conMencion(textoDe(e.panel), ana), 'sigue en la lista');
+  assert.match(textoDe((await e.tocar(ana, e.panel, 'dejar')).original), /ya no sales en la lista/);
+  await esperar(() => !conMencion(textoDe(e.panel), ana), 'sale de la lista');
+  assert.match(textoDe((await e.tocar(ana, e.panel, 'dejar')).original), /No estabas en la lista/);
 });
 
 test('quien se va del servidor deja de buscar: nadie juega contra alguien que no está', async () => {
@@ -187,13 +196,13 @@ test('quien se va del servidor con plaza en una partida deja su sitio, en su mis
 
 test('«Me da igual» manda sobre lo demás que se marque, y sale como «lo que salga»', async () => {
   const ana = sim.persona('Ana');
-  const { original } = await e.tocar(ana, e.panel, 'buscar');
+  const { original } = await e.comando(ana, 'buscar');
   assert.match(opcion(original, 'todo').description, /Te apunto a todos los modos/);
   e.buscando.add(ana);
   await e.tocar(ana, original, 'modos', ['3v3', 'todo']);
   assert.match(textoDe(original), /## Buscando: lo que salga/);
   assert.deepEqual(menusDe(original)[0].options.filter((una) => una.default).map((una) => una.value), ['todo']);
-  await esperar(() => textoDe(e.panel).includes(`**Lo que salga**: <@${ana.id}>`), 'sale en el panel');
+  await esperar(() => textoDe(e.panel).includes(`<@${ana.id}> · **lo que salga**`), 'sale en el panel');
   assert.doesNotMatch(textoDe(e.panel), /\*\*(1v1|2v2|3v3|CO-OP|Frontlines|Sandbox)\*\*/, 'sin la lista de los seis modos');
   assert.match(textoDe(await esperar(() => e.avisos[0], 'aviso al rol')), /busca partida: \*\*lo que salga\*\*/);
 
@@ -206,7 +215,7 @@ test('«Me da igual» manda sobre lo demás que se marque, y sale como «lo que 
 test('a dos que les da igual les abre sala ya, y el siguiente ocupa el hueco que haya', async () => {
   const [a, b, c, d, f] = ['A', 'B', 'C', 'D', 'F'].map((uno) => sim.persona(uno));
   await e.buscar(a, 'todo');
-  const { original: deB } = await e.tocar(b, e.panel, 'buscar');
+  const { original: deB } = await e.comando(b, 'buscar');
   assert.match(opcion(deB, 'todo').description, /^A está buscando: empezáis ya$/);
   e.buscando.add(b);
   await e.tocar(b, deB, 'modos', ['todo']);
@@ -215,7 +224,7 @@ test('a dos que les da igual les abre sala ya, y el siguiente ocupa el hueco que
 
   await e.buscar(c, 'ia');
   await e.buscar(d, 'ia');
-  const { original: deF } = await e.tocar(f, e.panel, 'buscar');
+  const { original: deF } = await e.comando(f, 'buscar');
   assert.match(opcion(deF, 'todo').description, /^Hay sitio en Bravo: entras ya$/);
   e.buscando.add(f);
   await e.tocar(f, deF, 'modos', ['todo']);
@@ -234,9 +243,7 @@ test('uno al que le da igual y otro que solo quiere 3v3 se ven los dos, y un bot
   // A Ana, que llegó antes, le aparece Beto sin tocar nada. Y en el panel están los dos.
   await esperar(() => pieza(deAna, `jugar:${beto.id}`), 'el mensaje de Ana se pone al día');
   assert.doesNotMatch(textoDe(deAna), /No busca nadie más/);
-  await esperar(() => textoDe(e.panel).includes(`**Lo que salga**: <@${ana.id}>`), 'Ana, en el panel');
-  assert.match(textoDe(e.panel), new RegExp(`\\*\\*3v3\\*\\*: <@${beto.id}> .* · faltan 4`));
-  assert.match(textoDe(e.panel), /pulsa \*\*Buscar partida\*\* y el botón \*\*Jugar\*\*/);
+  await esperar(() => textoDe(e.panel).includes(`<@${ana.id}> · **lo que salga**`), 'Ana, en el panel');
   assert.equal(sim.salas().length, 0, 'un 3v3 no empieza solo con dos');
 
   await e.tocar(ana, deAna, `jugar:${beto.id}`);
@@ -244,7 +251,7 @@ test('uno al que le da igual y otro que solo quiere 3v3 se ven los dos, y un bot
   const tarjeta = await esperar(() => e.tarjeta(sim.salas()[0].id), 'mensaje en la sala');
   assert.deepEqual([...tarjeta.suena.usuarios].sort(), [ana.id, beto.id].sort());
   await esperar(() => /¡Tienes partida!/.test(textoDe(deBeto)), 'el mensaje de Beto cambia solo');
-  await esperar(() => /no hay nadie/.test(textoDe(e.panel)), 'los dos, fuera de la cola');
+  await esperar(() => /Nadie todavía/.test(textoDe(e.panel)), 'los dos, fuera de la cola');
 
   await e.buscar(caro, 'todo');
   assert.equal(sim.salas().length, 1);
@@ -281,7 +288,7 @@ test('2v2: con tres no empieza y con el cuarto sí, dos contra dos', async () =>
   const gente = ['A', 'B', 'C', 'D'].map((uno) => sim.persona(uno));
   for (const uno of gente.slice(0, 3)) await e.buscar(uno, '2v2');
   assert.equal(sim.salas().length, 0);
-  await esperar(() => / · falta 1$/m.test(textoDe(e.panel)), 'el panel dice que falta uno');
+  await esperar(() => /Gente que falta: 1 para 2v2\./.test(textoDe(e.panel)), 'el panel dice que falta uno');
   await e.buscar(gente[3], '2v2');
   assert.deepEqual(sim.salas().map((sala) => sala.name), ['🔊┃Alfa · 2v2']);
   const texto = textoDe(await esperar(() => e.tarjeta(sim.salas()[0].id), 'mensaje en la sala'));
@@ -316,7 +323,7 @@ test('dentro de un modo juega quien más espera, y cambiar de modos no hace perd
 
 test('dos que entran a la vez: una sala; tres: una sala y uno esperando', async () => {
   const gente = ['A', 'B', 'C'].map((uno) => sim.persona(uno));
-  const vistas = await Promise.all(gente.map(async (uno) => (await e.tocar(uno, e.panel, 'buscar')).original));
+  const vistas = await Promise.all(gente.map(async (uno) => (await e.comando(uno, 'buscar')).original));
   for (const uno of gente) e.buscando.add(uno);
   await Promise.all(gente.map((uno, i) => e.tocar(uno, vistas[i], 'modos', ['1v1'])));
   await esperar(() => vistas.filter((vista) => /¡Tienes partida!/.test(textoDe(vista))).length === 2, 'dos con partida');
@@ -324,12 +331,13 @@ test('dos que entran a la vez: una sala; tres: una sala y uno esperando', async 
   await sigueIgual(() => sim.salas().length === 1, 'una sola sala');
 });
 
-test('doble clic en «Jugar» desde el aviso: una sala, y las dos respuestas llevan a ella', async () => {
+test('doble clic en «Jugar» desde la lista privada: una sala, y las dos respuestas llevan a ella', async () => {
   const ana = sim.persona('Ana');
   const beto = sim.persona('Beto');
   await e.buscar(ana, '1v1');
-  const aviso = await esperar(() => e.avisos[0], 'aviso');
-  const [uno, dos] = await Promise.all([e.tocar(beto, aviso, 'jugar'), e.tocar(beto, aviso, 'jugar')]);
+  const vista = (await e.comando(beto, 'buscar')).original;
+  const boton = `jugar:${ana.id}`;
+  const [uno, dos] = await Promise.all([e.forzar(beto, structuredClone(vista), boton), e.forzar(beto, structuredClone(vista), boton)]);
   await sigueIgual(() => sim.salas().length === 1, 'una sola sala');
   for (const toque of [uno, dos]) {
     assert.equal(toque.original.flags & 64, 64);
@@ -340,8 +348,7 @@ test('doble clic en «Jugar» desde el aviso: una sala, y las dos respuestas lle
 test('reto directo: modo común si lo hay; si no, el del otro; y si ya no busca, se dice', async () => {
   const [ana, beto, caro, dani] = ['Ana', 'Beto', 'Caro', 'Dani'].map((uno) => sim.persona(uno));
   await e.buscar(ana, 'ia', '3v3');
-  const aviso = await esperar(() => e.avisos[0], 'aviso');
-  const copia = structuredClone(aviso);
+  const copia = structuredClone((await e.comando(caro, 'buscar')).original);
   await e.buscar(beto, '3v3');
   const vista = (await e.comando(beto, 'buscar')).original;
   await e.forzar(beto, vista, `jugar:${ana.id}`);
@@ -363,7 +370,7 @@ test('co-op: empieza con dos, el tercero entra en la misma y el cuarto espera', 
   const [sala] = sim.salas();
   assert.equal(sala.name, '🔊┃Alfa · CO-OP');
   await esperar(() => /Queda sitio para 1 más/.test(textoDe(e.tarjeta(sala.id))), 'queda abierta');
-  const { original } = await e.tocar(c, e.panel, 'buscar');
+  const { original } = await e.comando(c, 'buscar');
   assert.match(opcion(original, 'ia').description, /Hay sitio en Alfa: entras ya/);
   e.buscando.add(c);
   await e.tocar(c, original, 'modos', ['ia']);

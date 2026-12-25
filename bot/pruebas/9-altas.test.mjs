@@ -10,16 +10,20 @@ const REPASO = 1500;
 
 let e;
 let sim;
+let mod;
 before(async () => {
   e = await montar('altas', {
     vars: { SEG_LATIDO: String(LATIDO / 1000), SEG_REPASO: String(REPASO / 1000) },
     preparar: (nuevo) => {
       for (let i = 1; i <= 12; i++) nuevo.persona(`De antes ${i}`);
       nuevo.persona('DISBOARD', { bot: true });
+      mod = nuevo.persona('Mod', { roles: [ROL.Moderador, ROL.Soldado] });
     },
   });
   sim = e.sim;
   await e.preparado();
+  // Aquí se prueba también el saludo, que de serie va apagado.
+  await e.comando(mod, 'ajustes', { bienvenida: true });
 });
 after(() => e?.cerrar());
 afterEach(async () => {

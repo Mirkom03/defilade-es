@@ -32,7 +32,7 @@ const PERMISOS = [
   [20, 'Conectar', 'Discord lo pide para poder crear salas de voz y meter gente en ellas'],
   [24, 'Mover miembros', 'llevar a cada equipo a su sala y devolverlos'],
   [28, 'Gestionar roles', 'dar Soldado o Bots a quien entra, y los bandos y los avisos a quien los elige'],
-  [17, 'Mencionar a todos los roles', 'avisar a Busco partida; nunca usa @everyone'],
+  [17, 'Mencionar a todos los roles', 'avisar a Avisos de partida; nunca usa @everyone'],
 ].map(([bit, nombre, para]) => ({ bit: 1n << BigInt(bit), nombre, para }));
 
 const ADMINISTRADOR = 1n << 3n;

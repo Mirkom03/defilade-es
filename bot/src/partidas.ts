@@ -1,8 +1,7 @@
 /** La cola de búsqueda: apuntarse, retar, emparejar y buscar sustituto cuando falta alguien. */
 
 import type { Jugador, Sala } from './base';
-import { Codigo, ErrorDiscord, VIDA_DEL_TOKEN } from './discord';
-import type { Fijos } from './fijos';
+import { ErrorDiscord, VIDA_DEL_TOKEN } from './discord';
 import { elegirEmparejado, MODOS, modoParaDos, type EnCola, type IdModo } from './modos';
 import { Aviso, type Nucleo } from './nucleo';
 import type { Roles } from './roles';
@@ -34,7 +33,6 @@ export class Partidas {
 
   constructor(
     private readonly n: Nucleo,
-    private readonly fijos: Fijos,
     private readonly salas: Salas,
     private readonly roles: Roles,
   ) {
@@ -76,7 +74,7 @@ export class Partidas {
   }
 
   async buscar(quien: Persona, modos: IdModo[]): Promise<Vista> {
-    const { base, cfg, api } = this.n;
+    const { base, cfg } = this.n;
     if (await this.yaJuega(quien.id)) return this.vista(quien.id);
 
     const ahora = Date.now();
@@ -90,15 +88,7 @@ export class Partidas {
     });
 
     const jugando = await this.emparejar(quien.id);
-    if (!jugando) {
-      const uno = base.enCola(quien.id);
-      const rol = this.roles.busqueda;
-      if (uno?.aviso && rol) {
-        const { aviso } = uno;
-        const cambiar = (): Promise<void> => api.editar(cfg.canalPartidas, aviso, vistas.avisoDeBusqueda(uno, rol.id));
-        this.n.despues('cambiar aviso', this.turnos.en(`aviso:${aviso}`, cambiar));
-      } else this.n.despues('avisar', this.avisar());
-    }
+    if (!jugando) this.n.despues('avisar', this.avisar());
     return this.vista(quien.id, jugando);
   }
 
@@ -110,8 +100,7 @@ export class Partidas {
   }
 
   dejar(quien: Persona): Vista {
-    const fuera = this.n.base.sacarDeCola(quien.id);
-    if (fuera) this.terminarBusqueda(fuera, false);
+    this.n.base.sacarDeCola(quien.id);
     this.n.panelCambia();
     return this.vista(quien.id);
   }
@@ -121,7 +110,6 @@ export class Partidas {
     const { base } = this.n;
     this.olvidarPrivado(usuario);
     const fuera = base.sacarDeCola(usuario);
-    if (fuera) this.terminarBusqueda(fuera, false);
     const salas = base.salasCon(usuario);
     for (const id of salas) this.salas.liberar(id, usuario);
     if (!fuera && !salas.length) return;
@@ -223,9 +211,7 @@ export class Partidas {
   }
 
   caducar(ahora: number): void {
-    const caducados = this.n.base.sacarCaducados(ahora);
-    for (const uno of caducados) this.terminarBusqueda(uno, false);
-    if (caducados.length) this.n.panelCambia();
+    if (this.n.base.sacarCaducados(ahora).length) this.n.panelCambia();
   }
 
   // --- Emparejar ----------------------------------------------------------------------------------------------
@@ -269,7 +255,6 @@ export class Partidas {
 
   /** Lleva a Discord lo decidido: abre la sala, avisa dentro y cambia los mensajes privados. */
   private async montar({ sala: id, estrena, nuevos }: Novedad, quien: string | null): Promise<void> {
-    for (const uno of nuevos) this.terminarBusqueda(uno, true);
     try {
       if (estrena) await this.salas.abrir(id);
       else {
@@ -345,28 +330,8 @@ export class Partidas {
       if (error instanceof ErrorDiscord && error.pasajero) base.guardarAjuste('ultimo_aviso', String(ultimo));
       throw error;
     }
-    // Puede haber encontrado partida mientras se publicaba.
-    if (base.enCola(uno.usuario)) base.guardarAviso(uno.usuario, mensaje);
-    else this.terminarBusqueda({ ...uno, aviso: mensaje }, base.partidaDe(uno.usuario) !== null);
-  }
-
-  /** Su aviso cuenta cómo ha acabado y se borra al cabo de un rato: si desapareciera, quien lo vio no entendería nada. */
-  private terminarBusqueda(uno: EnCola, juega: boolean): void {
-    const { aviso } = uno;
-    if (aviso) this.n.despues('cerrar aviso', this.turnos.en(`aviso:${aviso}`, () => this.cerrarAviso(uno, aviso, juega)));
-  }
-
-  private async cerrarAviso(uno: EnCola, mensaje: string, juega: boolean): Promise<void> {
-    const { api, base, cfg } = this.n;
-    const ahora = Date.now();
-    base.apuntarSobra(mensaje, cfg.canalPartidas, ahora + cfg.ms.busqueda);
-    try {
-      await api.editar(cfg.canalPartidas, mensaje, vistas.avisoTerminado(uno, juega));
-    } catch (error) {
-      // No se puede cambiar: mejor ninguno que uno que dice que sigue buscando.
-      base.apuntarSobra(mensaje, cfg.canalPartidas, ahora);
-      await this.fijos.barrer();
-      if (!(error instanceof ErrorDiscord) || error.codigo !== Codigo.DEMASIADAS_EDICIONES) throw error;
-    }
+    base.guardarAviso(uno.usuario, mensaje);
+    // Lo borra la alarma, aunque el bot se reinicie en medio.
+    base.apuntarSobra(mensaje, cfg.canalPartidas, ahora + cfg.ms.aviso);
   }
 }

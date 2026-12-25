@@ -33,7 +33,7 @@ test('«Elige tus roles»: dos menús, con lo que ya llevas marcado y nada más 
   const ana = sim.persona('Ana', { roles: con('REDFOR', 'Parches', 'Creador') });
   const { original } = await e.comando(ana, 'roles');
   assert.equal(original.flags & 64, 64, 'solo lo ve ella');
-  assert.deepEqual(menusDe(original).map((menu) => menu.options.map((una) => una.label)), [['BLUFOR', 'REDFOR', 'REBELS'], ['Busco partida', 'Parches']]);
+  assert.deepEqual(menusDe(original).map((menu) => menu.options.map((una) => una.label)), [['BLUFOR', 'REDFOR', 'REBELS'], ['Avisos de partida', 'Parches']]);
   assert.deepEqual(menusDe(original).map((menu) => menu.min_values), [0, 0]);
   assert.deepEqual(marcados(original, 'bando'), ['REDFOR']);
   assert.deepEqual(marcados(original, 'avisos'), ['Parches']);
@@ -52,8 +52,8 @@ test('dos bandos a la vez, quitarlos todos, y solo se tocan los roles de ese men
   assert.equal(cambiosDeRol().length, antes, 'si no cambia nada, no se llama a Discord');
   await e.tocar(ana, original, 'rol:bando', []);
   assert.deepEqual(lleva(ana), con('Parches', 'Moderador'));
-  await e.tocar(ana, original, 'rol:avisos', [ROL['Busco partida']]);
-  assert.deepEqual(lleva(ana), con('Busco partida', 'Moderador'));
+  await e.tocar(ana, original, 'rol:avisos', [ROL['Avisos de partida']]);
+  assert.deepEqual(lleva(ana), con('Avisos de partida', 'Moderador'));
 });
 
 test('no se puede colar un rol que no esté en la lista, ni el de otro menú', async () => {
@@ -85,7 +85,7 @@ test('si el rol del bot está por debajo, lo explica sin romper nada', async () 
 test('botón Avisos: pone y quita, también con dos toques seguidos', async () => {
   const ana = sim.persona('Ana');
   assert.match(textoDe((await e.tocar(ana, e.panel, 'avisos')).original), /Avisos puestos/);
-  assert.deepEqual(lleva(ana), con('Busco partida'));
+  assert.deepEqual(lleva(ana), con('Avisos de partida'));
   assert.match(textoDe((await e.tocar(ana, e.panel, 'avisos')).original), /Avisos quitados/);
   await Promise.all([e.tocar(ana, e.panel, 'avisos'), e.tocar(ana, e.panel, 'avisos')]);
   assert.ok(lleva(ana).length <= 1);
@@ -105,7 +105,13 @@ test('si Discord tarda en poner el rol, se contesta a tiempo y el mensaje cambia
 
 const saludoDe = (quien) => sim.mensajesDe(CANAL_SALUDO).find((mensaje) => menciona(mensaje, quien));
 
-test('al que entra se le saluda en #general una vez, con los bandos y Buscar partida; a los bots no', async () => {
+test('de serie no se saluda a nadie en #general', async () => {
+  const nuevo = sim.alta('Discreto');
+  await sigueIgual(() => !saludoDe(nuevo) && !sim.mensajesDe(CANAL_SALUDO).length, 'ni un mensaje', 700);
+});
+
+test('con el saludo encendido, uno por persona en #general, con los bandos y Buscar partida; a los bots no', async () => {
+  await e.comando(sim.persona('Mod', { roles: con('Moderador') }), 'ajustes', { bienvenida: true });
   const robot = sim.alta('Otro bot', { bot: true });
   const nuevo = sim.alta('Nuevo');
   const saludo = await esperar(() => saludoDe(nuevo), 'saludo');
@@ -149,7 +155,8 @@ test('/panel pone el mensaje de #bienvenida, lo edita si ya está y no lo duplic
   assert.deepEqual(
     botonesDe(puerta).map((uno) => `${uno.emoji.name} ${uno.label}${uno.url ? ` → ${uno.url}` : ''}`),
     [
-      '🎯 Buscar partida',
+      `🎯 Buscar partida → https://discord.com/channels/${GUILD_ID}/${CANAL_PARTIDAS}`,
+      '🪖 Mi soldado',
       '🎖️ Elegir roles',
       `📖 Manual → https://discord.com/channels/${GUILD_ID}/${CANAL_FORO}`,
       '🎮 Defilade en Steam → https://store.steampowered.com/app/5246700/',
@@ -160,8 +167,7 @@ test('/panel pone el mensaje de #bienvenida, lo edita si ya está y no lo duplic
   const nombrados = [...textoDe(puerta).matchAll(/<#([^>]*)>/g)].map((hallado) => hallado[1]);
   assert.deepEqual(nombrados, [CANAL_PARTIDAS, CANAL_FORO, CANAL_PARCHES, ...ROLES.bando.map((rol) => rol.canal)]);
   assert.doesNotMatch(textoDe(puerta), /undefined|skirmish|cantina|squad 1/i);
-  // Es lo primero que lee quien entra: tiene que contar lo que hace el botón, no cómo se quedaba antes de haber bot.
-  assert.match(textoDe(puerta), /Pulsa \*\*Buscar partida\*\* aquí abajo y marca a qué juegas\. En cuanto haya gente os abro una sala de voz y os menciono allí/);
+  assert.match(textoDe(puerta), /ahí está la lista de quién busca ahora y en qué canal de voz está/);
   await e.comando(admin, 'panel', { donde: 'bienvenida' });
   assert.deepEqual(puertas().map((uno) => uno.id), [puerta.id]);
   assert.equal(puerta.ediciones, 1);
@@ -169,7 +175,7 @@ test('/panel pone el mensaje de #bienvenida, lo edita si ya está y no lo duplic
   const viejo = e.panel.id;
   await e.comando(admin, 'panel');
   assert.notEqual(e.panel.id, viejo, 'el de buscar partida baja al final del canal');
-  assert.equal(sim.mensajesDe(CANAL_PARTIDAS).filter((uno) => pieza(uno, 'soldado')).length, 1);
+  assert.equal(sim.mensajesDe(CANAL_PARTIDAS).filter((uno) => pieza(uno, 'avisos')).length, 1);
   assert.equal(puertas().length, 1);
 
   sim.mensajes.delete(puerta.id);
@@ -187,7 +193,8 @@ test('/panel pone el mensaje de #bienvenida, lo edita si ya está y no lo duplic
 test('Mi soldado: sin bando ofrece elegirlo; el de otra persona se puede ver y el de un bot no', async () => {
   const ana = sim.persona('Ana');
   const beto = sim.persona('Beto', { roles: con('REDFOR') });
-  const { original } = await e.tocar(ana, e.panel, 'soldado');
+  // Es el botón de #bienvenida, que contesta en privado.
+  const { original } = await e.forzar(ana, e.panel, 'soldado');
   assert.match(textoDe(original), /Elige bando para tener rango/);
   await e.tocar(ana, original, 'bando:REDFOR');
   assert.match(textoDe(original), /🔴 \*\*Ryadovoy\*\* de REDFOR · 0 puntos/, 'el mismo mensaje cambia');

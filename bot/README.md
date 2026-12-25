@@ -8,11 +8,11 @@ Es un Worker de Cloudflare con un Durable Object. Corre en una cuenta con Worker
 
 | Dónde | Qué |
 | --- | --- |
-| #buscar-partida | Panel que se actualiza solo: quién busca, a qué, y qué partidas hay. Se puede buscar un modo concreto o «Me da igual, lo que salga», y jugar con cualquiera que esté buscando aunque no coincidáis. Botones **Buscar partida**, **Abrir sala**, **Avisos** y **Mi soldado** |
+| #buscar-partida | Un solo mensaje que se actualiza solo: cómo funciona, el desplegable para apuntarse, la lista de quién busca (a qué, y en qué canal de voz está) y las partidas en marcha. Botones **Dejar de buscar**, **Abrir sala de voz** y **Avísame cuando busquen**. Cuando alguien se apunta se menciona a quien tiene el rol Avisos de partida; ese aviso se borra al minuto |
 | «En combate» | Crea una sala por partida y la borra a los 2 min de quedarse vacía. **Separar equipos** abre una sala para cada equipo y lleva a cada uno a la suya; **Juntar a todos** los devuelve |
 | «🆕┃Crear sala» | Al entrar te abre una sala propia y te lleva a ella |
-| #bienvenida | Mensaje fijo con **Buscar partida** y **Elegir roles** (bando y avisos) |
-| #general | Un saludo corto a cada persona que entra, con los botones de bando y **Buscar partida** |
+| #bienvenida | Mensaje fijo con enlace a #buscar-partida, **Elegir roles** (bando y avisos) y **Mi soldado** |
+| #general | Nada. El saludo a cada persona que entra está apagado; se enciende con `/ajustes` |
 | Al entrar | Da **Soldado** a las personas y **Bots** a los bots. Al conectarse y cada hora repasa la lista, por si alguien entró con el bot caído; a quien ya lo tiene no lo toca |
 | Cualquier canal | `/buscar` `/sala` `/roles` `/soldado` `/ranking` `/ficha` `/duda` |
 | Admin y Moderador | `/panel` vuelve a poner los mensajes fijos; `/ajustes` enciende o apaga el saludo |
@@ -37,7 +37,7 @@ Con la aplicación creada en el portal de Discord y su token en un fichero **fue
    - La cuenta de Cloudflare no tiene otro Durable Object siempre encendido: este gasta unos 343.000 GB-s al mes de los 400.000 incluidos, y dos no caben. En **Workers Paid**, pon un límite de gasto en Workers y otro en Durable Objects, porque las rutas son públicas. En **Workers Free** no hace falta: al llegar al tope se para hasta las 00:00 UTC.
    - La carpeta `bot/img/` está en la rama `master` de GitHub. Discord coge de ahí las imágenes de los mensajes fijos; el instalador avisa si no se ven.
 1. `node scripts/instalar.mjs --token C:\ruta\token.txt`. Rellena `APP_ID` y `PUBLIC_KEY` en `wrangler.jsonc` y da el enlace de invitación.
-2. Abre la invitación, mete el bot en el servidor y sube su rol hasta dejarlo justo debajo de Creador. De arriba abajo tiene que quedar: Admin, Moderador, Creador, **Sargento**, BLUFOR, REDFOR, REBELS, Busco partida, Parches, DISBOARD.org, Soldado, Bots, @everyone. Un bot solo puede dar roles que estén por debajo del suyo.
+2. Abre la invitación, mete el bot en el servidor y sube su rol hasta dejarlo justo debajo de Creador. De arriba abajo tiene que quedar: Admin, Moderador, Creador, **Sargento**, BLUFOR, REDFOR, REBELS, Avisos de partida, Parches, DISBOARD.org, Soldado, Bots, @everyone. Un bot solo puede dar roles que estén por debajo del suyo.
 3. Repite el paso 1. Ahora registra los comandos y avisa si le falta algún permiso.
 4. `npx wrangler login` y después `Get-Content C:\ruta\token.txt | npx wrangler secret put DISCORD_TOKEN`. Si el Worker aún no existe, lo crea.
 5. `npm run desplegar`. En una cuenta de Cloudflare nueva pide elegir antes el subdominio `workers.dev`, una sola vez.

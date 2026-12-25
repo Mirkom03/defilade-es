@@ -43,6 +43,7 @@ export interface Config {
     salaVacia: number;
     salaSinEstrenar: number;
     entreAvisos: number;
+    aviso: number;
     panel: number;
     mensajeViejo: number;
     repaso: number;
@@ -84,6 +85,7 @@ export function leerConfig(env: Env): Config {
       salaVacia: ms(env.SEG_SALA_VACIA, 120),
       salaSinEstrenar: ms(env.SEG_SALA_SIN_ESTRENAR, 900),
       entreAvisos: ms(env.SEG_ENTRE_AVISOS, 1800),
+      aviso: ms(env.SEG_AVISO, 60),
       panel: ms(env.SEG_PANEL, 2),
       mensajeViejo: ms(env.SEG_MENSAJE_VIEJO, 3300),
       repaso: ms(env.SEG_REPASO, 3600),

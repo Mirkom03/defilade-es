@@ -101,7 +101,7 @@ class Entorno {
     sim.ponerCanal(CANTINA, '🍺┃Cantina', 2, vars.CATEGORIA_SALAS);
     sim.ponerCanal(SQUAD_1, '🪖┃Squad 1', 2, vars.CATEGORIA_SALAS);
     // En el orden del servidor, de abajo arriba: el rol del bot, por debajo de los que mandan y por encima de los que reparte.
-    ['Bots', 'Soldado', 'Parches', 'Busco partida', 'REBELS', 'REDFOR', 'BLUFOR'].forEach((rol, i) => sim.ponerRol(ROL[rol], rol, i + 1));
+    ['Bots', 'Soldado', 'Parches', 'Avisos de partida', 'REBELS', 'REDFOR', 'BLUFOR'].forEach((rol, i) => sim.ponerRol(ROL[rol], rol, i + 1));
     sim.deSerie = (bot) => [bot ? ROL.Bots : ROL.Soldado];
     sim.ponerBot(10);
     ['Creador', 'Moderador', 'Admin'].forEach((rol, i) => sim.ponerRol(ROL[rol], rol, 11 + i));
@@ -129,6 +129,7 @@ class Entorno {
         PUBLIC_KEY: this.publica,
         DISCORD_API: sim.url,
         SEG_PANEL: '0.08',
+        SEG_AVISO: '1',
         SEG_LATIDO: '0.3',
         SEG_REINTENTO: '0.05',
         SEG_SALA_VACIA: '60',
@@ -265,7 +266,7 @@ class Entorno {
 
   /** Los mensajes con mención al rol. */
   get avisos() {
-    return this.sim.mensajesDe(REAL.vars.CANAL_PARTIDAS).filter((mensaje) => pieza(mensaje, 'jugar'));
+    return this.sim.mensajesDe(REAL.vars.CANAL_PARTIDAS).filter((mensaje) => !pieza(mensaje, 'avisos') && textoDe(mensaje).includes('busca partida'));
   }
 
   get crear() {
@@ -390,11 +391,10 @@ class Entorno {
     return (await this.#interactuar(quien, 4, datos)).opciones;
   }
 
-  /** Pulsa «Buscar partida» y marca los modos. */
+  /** Marca los modos en el desplegable del panel. */
   async buscar(quien, ...modos) {
-    const { original } = await this.tocar(quien, this.panel, 'buscar');
     this.buscando.add(quien);
-    return this.tocar(quien, original, 'modos', modos);
+    return this.tocar(quien, this.panel, 'modos', modos);
   }
 
   /** Deja el servidor como al principio: nadie en voz, nadie buscando y ninguna sala. */
@@ -410,9 +410,9 @@ class Entorno {
     this.buscando.clear();
     await esperar(() => {
       const texto = textoDe(this.panel);
-      return texto.includes('no hay nadie') && !texto.includes('En partida');
+      return texto.includes('Nadie todavía') && !texto.includes('En partida');
     }, 'el panel queda vacío');
-    await esperar(() => !this.avisos.length, 'no queda ningún aviso de alguien que ya no busca');
+    await esperar(() => !this.avisos.length, 'no queda ningún aviso suelto en el canal');
   }
 }
 

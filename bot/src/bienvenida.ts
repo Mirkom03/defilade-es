@@ -1,4 +1,4 @@
-/** El saludo a cada uno que entra en el servidor. */
+/** El saludo a cada uno que entra en el servidor. Apagado: uno por persona llenaba #general. Se enciende con `/ajustes`. */
 
 import type { Nucleo } from './nucleo';
 import type { Miembro } from './tipos';
@@ -16,11 +16,11 @@ export class Bienvenida {
   constructor(private readonly n: Nucleo) {}
 
   get encendida(): boolean {
-    return this.n.base.ajuste('bienvenida') !== 'no';
+    return this.n.base.ajuste('bienvenida') === 'si';
   }
 
   encender(si: boolean): void {
-    this.n.base.guardarAjuste('bienvenida', si ? null : 'no');
+    this.n.base.guardarAjuste('bienvenida', si ? 'si' : null);
   }
 
   async atender(miembro: Miembro): Promise<void> {
