@@ -29,7 +29,7 @@ type Titular = { h1: string; children?: ReactNode; foto?: { src: string; alt: st
 /** Cabecera de las páginas de dentro: el título sobre la nieve y la captura deshaciéndose por la derecha. */
 export function Titular({ h1, children, foto, de }: Titular) {
   return (
-    <header className="titular" data-foto={foto ? '' : undefined} data-de={de}>
+    <header data-hero className="titular" data-foto={foto ? '' : undefined} data-de={de}>
       {foto && (
         <div className={de ? 'titular-foto' : 'titular-foto fundida'}>
           <Image src={foto.src} alt={foto.alt} fill sizes="(max-width: 860px) 130vw, 75vw" quality={85} preload fetchPriority="high" />
