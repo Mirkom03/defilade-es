@@ -1,0 +1,11 @@
+{
+ "gid": "1852363463762918",
+ "titulo": "GAMBIT AI Update: v0.1.275",
+ "fecha": "2026-12-25T15:18:22+00:00",
+ "texto": "New\n- GAMBIT, the new AI commander, is now in the game for everyone. He is the first bot in SKIRMISH, from 1v1 to 3v3 and in matches with three sides, in single player and in a lobby.\n- He gathers his army before he attacks, comes around the side and raids your bases.\n- All the other bots are still on the list. Press the arrows on the bot's seat to pick one.\n- Tell me how he plays.",
+ "url": "https://store.steampowered.com/news/app/5246700/view/1852363463762918",
+ "titulo_es": "Actualización de la IA de GAMBIT: v0.1.275",
+ "texto_es": "## Novedades\n- GAMBIT, el nuevo comandante de IA, ya está disponible para todos. Es el primer bot en SKIRMISH, desde 1v1 hasta 3v3 y en partidas de tres bandos, tanto en el modo de un solo jugador como en un lobby.\n- Reúne a su ejército antes de atacar, rodea por el flanco y asalta tus bases.\n- Todos los demás bots siguen en la lista. Pulsa las flechas en el asiento del bot para elegir uno.\n- Dime cómo juega.",
+ "modelo": "gemma4:12b",
+ "publicado": true
+}

@@ -4,6 +4,16 @@ Las notas de cada parche de Defilade desde que salió en Steam, en español. La 
 
 También salen, el mismo día, en el [Discord de Defilade en español](https://discord.gg/DKBKcgEMjv). Y si buscas cómo se juega, aquí está la [guía](../README.md).
 
+## Actualización de la IA de GAMBIT: v0.1.275
+
+25 de diciembre de 2026 · [Original en Steam](https://store.steampowered.com/news/app/5246700/view/1852363463762918)
+
+### Novedades
+- GAMBIT, el nuevo comandante de IA, ya está disponible para todos. Es el primer bot en SKIRMISH, desde 1v1 hasta 3v3 y en partidas de tres bandos, tanto en el modo de un solo jugador como en un lobby.
+- Reúne a su ejército antes de atacar, rodea por el flanco y asalta tus bases.
+- Todos los demás bots siguen en la lista. Pulsa las flechas en el asiento del bot para elegir uno.
+- Dime cómo juega.
+
 ## Actualización de Navidad · La mayor mejora de velocidad hasta ahora
 
 25 de diciembre de 2026 · [Original en Steam](https://store.steampowered.com/news/app/5246700/view/1852363463762420)
