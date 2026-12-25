@@ -6,6 +6,8 @@
 
 Aquí hay una guía en español con números, los parches traducidos y un Discord para encontrar con quién jugar.
 
+**Se lee mejor en la web: [defilade-es.vercel.app](https://defilade-es.vercel.app)**
+
 ## Discord de Defilade en español
 
 **[Entrar en el Discord](https://discord.gg/DKBKcgEMjv)**. España y Latinoamérica. Acaba de abrir y somos pocos, así que es fácil conocerse.

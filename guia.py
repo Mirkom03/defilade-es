@@ -3,7 +3,7 @@
     python -X utf8 guia.py
 
 El manual (manual/*.md) es la única fuente: si cambia, se vuelve a ejecutar. Es lo que Google encuentra
-mientras no hay web; cuando la haya, estas páginas se quitan y el README enlaza a ella.
+en GitHub. La web (sitio/) se construye con estas mismas páginas: no se borran.
 """
 import pathlib
 import re
@@ -131,6 +131,8 @@ def main():
 **Defilade** es un juego de estrategia en tiempo real (RTS) de guerra moderna para PC. Lo hace RBGames y está en acceso anticipado en [Steam](https://store.steampowered.com/app/5246700/Defilade/) desde el 15 de diciembre de 2026.
 
 Aquí hay una guía en español con números, los parches traducidos y un Discord para encontrar con quién jugar.
+
+**Se lee mejor en la web: [defilade-es.vercel.app](https://defilade-es.vercel.app)**
 
 ## Discord de Defilade en español
 
