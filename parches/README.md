@@ -4,6 +4,138 @@ Las notas de cada parche de Defilade desde que salió en Steam, en español. La 
 
 También salen, el mismo día, en el [Discord de Defilade en español](https://discord.gg/DKBKcgEMjv). Y si buscas cómo se juega, aquí está la [guía](../README.md).
 
+## Parche v0.1.277 · Arreglos
+
+26 de diciembre de 2026 · [Original en Steam](https://store.steampowered.com/news/app/5246700/view/1852363463765512)
+
+- Esta actualización se centra principalmente en correcciones. La mayoría de ellas provienen directamente de sus informes. ¡Gracias por enviarlos!
+
+### Novedades
+- Ahora puedes hacer zoom con las teclas + y -.
+- Como REBELS, ahora puedes hacer clic en un barracks en la vista de tunnel para seleccionarlo y así elegir dónde se entrena un squad.
+- Apunta a la base o edificio de un compañero para ver a quién pertenece.
+- Un informe de errores ahora permite hasta 1.500 caracteres de texto propio.
+- Un informe de errores ahora también me indica qué habías seleccionado, qué tan buena era tu conexión y si tu juego tiene mods.
+
+Guardar partidas
+- Se corrigió un error que impedía que se guardara la partida en las partidas largas y congelaba la batalla.
+- Si una partida guardada se queda bloqueada de nuevo, ahora se detendrá por sí sola después de unos minutos y la batalla continuará.
+- Los soldados vuelven a entrar en los vehículos y helicópteros después de cargar una partida guardada.
+- CARRY ON en FRONTLINES ahora conserva las paredes de hormigón, helipads, medic tents, bunkers y outposts que hayas construido.
+- Los soldados ya no se convierten en siluetas después de cargar una partida guardada.
+- La tierra excavada alrededor de tus trench vuelve a aparecer después de cargar una partida guardada.
+- Tus grupos de Ctrl+número ahora se guardan con el juego.
+
+Soldados
+- Los soldados ahora encuentran la salida de las casas con patio vallado. Ya no dan la vuelta en la puerta una y otra vez.
+- Los soldados que están encerrados en un patio sin salida ahora trepan por su muro.
+- Los soldados y diggers ya no se encierran a sí mismos cuando construyen un anillo de muros de hormigón.
+- Los soldados de un nuevo barracks ahora salen por donde pueden alejarse, incluso entre casas y muros.
+- En los mapas de desierto, los barriles y las cajas en un patio ya no bloquean la puerta de una casa y atrapan a tus soldados en su interior.
+- Los squads ahora caminan alrededor de una montaña. Ya no se detienen en su base.
+- Los soldados que descienden con cuerdas sobre una montaña ahora aterrizan en terreno abierto junto a ella.
+- La tripulación de un helicóptero accidentado ya no termina dentro de una montaña o en un lago.
+- Ahora también puedes hacer clic en las cabezas y los brazos de los soldados.
+- Un squad que envíes contra un enemigo ahora sigue avanzando cuando recibe fuego. Ya no se tumba demasiado lejos para devolver el disparo.
+- Los soldados ya no corren hacia un objetivo que ya está destruido y un equipo de reconocimiento permanece en su lugar mientras su dron vuela.
+- Los soldados ahora cavan una trench hacia adelante desde su interior cuando el enemigo está cerca. Ya no salen hacia el fuego.
+- Los soldados en un tunnel ya no cavan en un trench sobre sus cabezas. Ahora suben primero a través de la hatch.
+- Un clic justo al lado de una trench ahora envía a tu squad dentro de ella, y varios squads comparten la trench.
+- Haz clic derecho en un tunnel planificado para que tus soldados lo excaven. Ahora esto también funciona con uno que haya quedado a medio terminar.
+- Cuando cancelas una hatch, el tunnel planificado desde ella también se cancela y recuperas su supply.
+- Los soldados que envíes a un tunnel ahora tomarán la trampilla más cercana. Ya no atacarán a través del terreno abierto sobre ella.
+- Cuando el enemigo dispara a los supply runners de un outpost, ahora los runners llevan sus crates agachados por debajo del borde del trench.
+- Cuando vuelvas a hacer clic en una casa, los soldados que ya estén en sus ventanas permanecerán allí.
+- Un soldado herido dentro de una casa ahora es atendido allí. Ya nadie lo arrastra hacia el exterior.
+- Los soldados heridos ahora se arrastran hasta una cobertura y se tumban en la camilla cuando los médicos los transportan. Ya no se deslizan por el suelo.
+- Mantén pulsado el botón derecho sobre un vehículo dañado para repararlo. Tus engineers ya no suben al vehículo cuando haces esto.
+- Los engineer ya no persiguen a un supply truck dañado e ignoran tus órdenes.
+- Haz clic derecho en tu propia forward base dañada para introducir soldados en ella. Mantén pulsado el clic derecho para repararla.
+- Ahora se indica que un squad retrocede porque su moral se ha roto.
+- Los equipos ATGM ahora disparan por su cuenta a los objetivos que pueden ver.
+- Los equipos de ATGM ahora pueden recoger misiles en una base mientras un tanque espera allí su munición.
+- Un nuevo artillero de ATGM ahora se empareja con el soldado que lo acompaña, para que ambos puedan instalar su lanzador.
+- Los equipos de mortar ya no esperan en una base cuya munición ya está destinada a otra unidad.
+- Los equipos de francotiradores ahora caminan hacia el punto de reunión de sus barracks.
+- En las partidas con 3 o más bandos, las bases y los ammo trucks ahora reabastecen a los soldados de todos los bandos.
+- El médico de un outpost ya no corre en círculos.
+- Un francotirador en una azotea ahora ve la vista real a través de su mira. El edificio debajo de él permanece intacto.
+- Las órdenes a grupos muy grandes ahora se distribuyen a lo largo de varios fotogramas, por lo que el clic en sí ya no provoca tirones en el juego.
+- Tener cientos de soldados seleccionados ahora consume muchos menos FPS.
+
+Vehículos
+- Un vehículo que envíes a un punto justo al lado de él ahora se estacionará allí. Ya no dará vueltas en círculos.
+- Los vehículos ya no se dirigen hacia un río cuando su puente está destruido.
+- Los diggers ahora pueden cruzar un puente que un bridge tank haya desplegado.
+- Tus camiones de supply ahora utilizan el puente que tu propio bridge tank ha desplegado para acortar o hacer más seguros sus trayectos.
+- Los lanzadores de rocket ahora disparan a objetivos cercanos. Ya no muestran el mensaje A WALL IN THE WAY en terreno abierto.
+- El artillero en el techo de un MAXXPRO o un KOZAK ahora regresa a su arma unos segundos después de que el enemigo deje de dispararle.
+- Los soldados con rocket launchers que viajan en un vehículo ahora también disparan a los supply trucks cuando no hay nada más peligroso cerca.
+- Un IFV que bombardea un punto ahora recarga y consume su munición.
+- SHELL ahora te indica cuando un punto está fuera de alcance. Un APC o IFV con dicha orden ahora seguirá disparando a los enemigos que tenga alrededor.
+- Un ammo truck que envíes a una de tus bases ahora se llenará allí.
+- Un vehículo que espera en una base sin suficiente munición ahora la toma de un ammo truck situado a su lado.
+- Un tanque que sale de su trench para recoger munición ahora vuelve a entrar en él.
+- Ahora se puede reparar un tanque en su trench y asignarle un nuevo conductor.
+- Cuando el conductor muere, un soldado que viaja en el interior toma el control.
+- Un vehículo que envíes ya no esperará a los soldados que todavía estén lejos de él.
+- Los soldados ya no se vuelven invisibles después de salir de un vehículo o de sobrevivir a la caída de un helicóptero.
+- Un helicóptero que solo transporta soldados ahora lo indica.
+- Un digger ya no sale de su factory a un patio vallado del que no puede salir.
+- Un digger ya no selecciona trabajos a los que no puede llegar.
+- Los aviones ya no sufren tirones al volar por el mapa.
+
+Construcción y supply
+- Un outpost, bunker o ametralladora que coloques con un clic rápido ahora se orientará hacia el enemigo.
+- Un bunker que coloques en un trench ahora mira en la misma dirección que el trench.
+- Ahora el juego te avisa cuando no se puede construir un outpost en un lugar determinado. Ya no muestra el color verde y luego no hace nada.
+- Un outpost ahora siempre mira hacia la dirección que muestra su blueprint.
+- La trench entre un outpost y su base ya no puede ser eliminada por accidente.
+- Ahora hay espacio para edificios alrededor de una forward base dentro de una casa larga.
+- Un digger que envíes para colocar minas, excavar un tunnel o reparar algo ahora te indicará que este es un trabajo para soldados.
+- Cuando cancelas un helipad, su círculo y su H ahora desaparecen del suelo.
+- En los mapas con río, los camiones de supply ya no dan un rodeo largo pasando por otra base.
+- En los mapas con río, tu nueva base ahora se conecta a tu propia ruta de supply y no a la de un compañero.
+- El nombre y el temporizador de captura de una ciudad ahora aparecen sobre la bandera que debes defender.
+- En SKIRMISH, un enemigo derrotado ahora se reagrupa si puede y se rinde si no puede. Una partida ya no continúa cuando no queda nadie para luchar.
+
+DEFEND y FRONTLINES
+- Se corrigió el error por el cual los primeros diggers de FRONTLINES y los primeros squads de DEFEND aparecían situados en un lago o dentro de una montaña.
+- Tu primera base en DEFEND ya no se encuentra en un río ni sobre un puente.
+- Una base que derribes en FRONTLINES o DEFEND ya no volverá a aparecer.
+- En DEFEND, la barra ahora muestra la oleada que te está atacando, y esa oleada ahora trae también sus aeronaves.
+- En DEFEND, una oleada ya no se detiene ni permanece inmóvil en el borde del mapa.
+- En DEFEND, ya no puedes construir en el terreno de los atacantes, donde no se permite el paso de tus soldados.
+- En DEFEND, el ajuste FOB FAR ahora sitúa tu forward base delante de tu propio HQ.
+- Cuando tus soldados lleguen a la base principal del enemigo en FRONTLINES, el juego ahora te indicará qué falta para capturarla.
+- La pantalla de derrota ya no indica que el HQ enemigo ha caído cuando en realidad era el tuyo.
+
+En línea y compañeros de equipo
+- Si pierdes la conexión y vuelves a entrar inmediatamente, ahora recuperarás tus propias unidades.
+- Si vuelves a una partida larga, el mapa ya no estará vacío.
+- En las partidas en línea muy grandes, los jugadores que se unan deberían experimentar menos retraso.
+- En FRONTLINES y DEFEND, un ammo truck ahora pertenece al jugador que lo compró.
+- Un ataque aéreo, ya sea un avión o una bomba que compres, ahora es solo tuyo. Un compañero de IA ya no lo utilizará.
+- Un compañero de IA ya no coloca su propia ambulancia en tu medic tent.
+- Contra los REBELS, tus vehículos y tus soldados ahora llevan el mismo color.
+- El mapa ahora colorea el terreno de cada bando en las partidas con 3 o más bandos.
+
+Pantallas y menús
+- Se corrigió el menú de construcción que parpadeaba constantemente entre dos páginas, lo que impedía comprar cualquier unidad.
+- Se corrigieron las explosiones, granadas de humo, incendios y estelas de rocket que no se mostraban cuando el juego se ejecuta en OPENGL.
+- Se corrigieron los cuadrados rojos que faltaban alrededor de los drones FPV enemigos.
+- Con la NIEBLA DE GUERRA activada, ahora puedes volver a ver a los enemigos a los que disparan tus vehículos.
+- Los mercados del desierto ya no deberían parpadear en blanco cuando te alejas.
+- Hacer zoom mientras el juego está en pausa ya no consume muchos FPS ni deja a las unidades invisibles.
+- Ahora puedes cambiar entre las plantas de una casa mientras el juego está en pausa.
+- El número del piso que estás viendo ahora tiene un marco dorado.
+- El temporizador del próximo supply truck ahora se detiene mientras el juego está en pausa.
+- Cuando ocultas los marcadores de unidades con F4, el juego ahora te indica cómo volver a mostrarlos.
+- Un ataque aéreo o una trench que estabas a punto de colocar ya no sigue al ratón después de que termina la partida.
+- La barra de trench ya no cubre la barra de START en SANDBOX.
+- Las alertas ya no aparecen debajo del LABORATORIO DE RENDIMIENTO abierto.
+- Los subtítulos del tutorial ahora están en chino cuando juegas en chino.
+
 ## Actualización de la IA de GAMBIT: v0.1.275
 
 25 de diciembre de 2026 · [Original en Steam](https://store.steampowered.com/news/app/5246700/view/1852363463762918)
