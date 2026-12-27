@@ -8,7 +8,8 @@
 
 - Salen de la `FACTORY` (340) cada 31 s. Otra `FACTORY` acelera un 25 %.
 - Un soldado tiene 100 puntos de vida; un tanque, 360. Cuántos impactos aguanta cada vehículo está en «Cómo matar un tanque».
-- Se rompen por donde les dan: orugas, ruedas y tripulación. Los `ENGINEERS` y el `SUPPORT SQUAD` los arreglan.
+- Se rompen por donde les dan: orugas, ruedas y tripulación. Los `ENGINEERS` y el `SUPPORT SQUAD` los arreglan: mantén clic derecho en el vehículo.
+- Si matan al conductor, a los 3 s coge el volante un soldado de los que van dentro.
 - Clic derecho en un enemigo: si llega, dispara desde donde está; si no, se acerca lo justo.
 - Clic derecho arrastrando en el suelo: eliges hacia dónde mira.
 
@@ -130,15 +131,15 @@ A menos de 8 m no pueden disparar a un hombre. Tú tampoco a ellos con el cohete
 
 ### DIGGER · 320
 
-Levanta edificios y cava trenches mucho más rápido que la gente. Uno viene gratis con el HQ. Enciéndele `AUTO BUILD` para que vaya solo, o mándalo tú con clic derecho en la obra.
+Levanta edificios y cava trenches mucho más rápido que la gente. Uno viene gratis con el HQ. Enciéndele `AUTO BUILD` para que vaya solo, o mándalo tú con clic derecho en la obra. No pone minas, ni cava tunnels, ni repara: eso es de tus hombres.
 
 ### AMMO TRUCK · 308
 
-Lleva 6 cajas y las reparte a 35 m cuando está aparcado. Uno por base. Con munición dentro, si lo destruyen explota.
+Lleva 6 cajas y las reparte a 35 m cuando está aparcado. Uno por base. Si la base está sin munición, carga a los vehículos que esperan a menos de 16 m. Con munición dentro, si lo destruyen explota.
 
 ### BRIDGE TANK · 240
 
-Solo en mapas con río. Tiende un puente de 32 a 37,5 m en unos 20 s. BLUFOR y REDFOR necesitan `RESEARCH`.
+Solo en mapas con río. Tiende un puente de 32 a 37,5 m en unos 20 s, y por él pasan también el `DIGGER` y tus camiones de supply. BLUFOR y REDFOR necesitan `RESEARCH`.
 
 **Helicópteros.** Uno por `HELIPAD` (300). Cualquiera cae con 1 misil de `KUB` o 2 de `MANPADS`.
 
@@ -155,7 +156,7 @@ Solo en mapas con río. Tiende un puente de 32 a 37,5 m en unos 20 s. BLUFOR y R
 ### HIND · 1.552, solo REDFOR
 
 - ✅ 375 de vida, 16 cohetes y sitio para 12 soldados.
-- ❌ Es el que peor frena: 53 m hasta que da la vuelta.
+- ❌ 16 cohetes por el mismo precio que los 40 del `KA-52`.
 
 ### KA-52 · 1.552, solo REDFOR
 
@@ -168,7 +169,7 @@ Cómo usarlos sin perderlos está en «Drones, helicópteros, aviones y artiller
 
 ---
 
-Versión 0.1.261 del juego y precios de Skirmish RTS: en otros modos cambian. Los números salen de [WikiTactics](https://defilade.wikitactics.com), [AllThingsHow](https://allthings.how) y la guía de Afei, cotejados entre sí.
+Versión 0.1.277 del juego y precios de Skirmish RTS: en otros modos cambian. Los números salen de [WikiTactics](https://defilade.wikitactics.com), [AllThingsHow](https://allthings.how) y la guía de Afei, cotejados entre sí.
 
 ¿Falta algo o ves un fallo? Dilo en el [Discord de Defilade en español](https://discord.gg/DKBKcgEMjv).
 

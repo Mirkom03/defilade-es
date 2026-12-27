@@ -72,7 +72,7 @@ La de combatir. Los puestos de tiro van en el lado que elijas con `FACING`. Si l
 Para mover gente a cubierto de la base al frente. Es estrecha y se cava antes que una `FIRE`.
 
 ### SAP · tipo · 1,25 m
-La más estrecha. Es el corte que empujas hacia el enemigo para llegar cerca sin salir al raso.
+La más estrecha. Es el corte que empujas hacia el enemigo para llegar cerca sin salir al raso. Con el enemigo cerca, la siguen cavando desde dentro.
 
 ### PIT · tipo · 2,9 m, un clic
 Pozo de tirador redondo.
@@ -93,7 +93,7 @@ Es donde más se falla, y va por clics:
 2. Espera a que estén **todos** dentro.
 3. Clic derecho en el extremo **lejano**, dentro de la trench.
 
-Si queda uno solo fuera, el squad entero va en línea recta por el raso. Y si haces el clic fuera de la trench, salen de ella.
+Si queda uno solo fuera, el squad entero va en línea recta por el raso. Y si haces el clic a más de 3 m de la trench, salen de ella.
 
 De pie van a 4,5 m/s. Si les disparan o hay un enemigo a menos de 110 m, se agachan y bajan a 2.
 
@@ -124,4 +124,4 @@ Tu squad se planta a 50–70 m y no entra hasta que los de dentro estén suprimi
 
 Si en la ficha pone `OUTGUNNED: HOLDING`, falta supresión. Si pone `CALLED OFF`, han caído demasiados: lleva otro squad.
 
--# Versión 0.1.261. Precios de Skirmish RTS: en otros modos cambian. Datos de [AllThingsHow](<https://allthings.how>) y [WikiTactics](<https://defilade.wikitactics.com>). ¿Usas otra combinación que te va mejor? Ponla abajo con captura.
+-# Versión 0.1.277. Precios de Skirmish RTS: en otros modos cambian. Datos de [AllThingsHow](<https://allthings.how>) y [WikiTactics](<https://defilade.wikitactics.com>). ¿Usas otra combinación que te va mejor? Ponla abajo con captura.

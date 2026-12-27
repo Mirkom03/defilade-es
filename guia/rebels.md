@@ -40,13 +40,13 @@ Tres camas, un médico y dos camilleros. Solo atienden a los que caen bajo tierr
 
 ### TUNNEL BARRACKS · 130, solo REBELS
 
-Recluta gente ahí abajo, cuatro veces más despacio que un `BARRACKS`.  
+Recluta gente ahí abajo, cuatro veces más despacio que un `BARRACKS`. En la vista de tunnels, haz clic en él para elegir dónde sale cada squad.  
 
 ### IED · 70, solo REBELS
 
 Una bomba disfrazada de basura. Al ponerla le dibujas el cable trampa, o la revientas tú con `DETONATE`.
 
-**Cómo se cava:** pestaña `DEFENCES`, un `TUNNEL HATCH`, y desde él arrastras el `TUNNEL` en línea recta. Al final, otro `TUNNEL HATCH` para salir.  
+**Cómo se cava:** pestaña `DEFENCES`, un `TUNNEL HATCH`, y desde él arrastras el `TUNNEL` en línea recta. Al final, otro `TUNNEL HATCH` para salir. Si se queda a medias, selecciona a tus hombres y clic derecho en el tunnel dibujado.  
 **Verlos por dentro:** la tecla a la izquierda del `1`. Los de abajo solo se seleccionan desde esa vista, y para sacarlos, `BRING UP`.  
 **`AMBUSH`:** quietos en una trench o entre árboles, a los 4 s solo los ven a menos de 15 m. No abren fuego hasta tenerlos a 22 m, o hasta que el enemigo descubra a uno: entonces disparan todos.
 
@@ -54,7 +54,7 @@ Una bomba disfrazada de basura. Al ponerla le dibujas el cable trampa, o la revi
 
 ---
 
-Versión 0.1.261 del juego y precios de Skirmish RTS: en otros modos cambian. Los números salen de [WikiTactics](https://defilade.wikitactics.com), [AllThingsHow](https://allthings.how) y la guía de Afei, cotejados entre sí.
+Versión 0.1.277 del juego y precios de Skirmish RTS: en otros modos cambian. Los números salen de [WikiTactics](https://defilade.wikitactics.com), [AllThingsHow](https://allthings.how) y la guía de Afei, cotejados entre sí.
 
 ¿Falta algo o ves un fallo? Dilo en el [Discord de Defilade en español](https://discord.gg/DKBKcgEMjv).
 

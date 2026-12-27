@@ -24,13 +24,13 @@ FICHA = {
     'descripcion': 'Guía escrita en español, con números: precios, alcances, impactos por lado, tipos de trench y lo '
                    'bueno y lo malo de cada bando. Los nombres del juego van en inglés, como salen en pantalla.',
 }
-INTRO = f'''Los nombres del juego van en inglés para que los encuentres tal como salen en pantalla. Está hecha con la versión 0.1.261 y los precios son los de Skirmish RTS: en otros modos cambian. Cuando un parche toque algo, la corrijo.
+INTRO = f'''Los nombres del juego van en inglés para que los encuentres tal como salen en pantalla. Está hecha con la versión 0.1.277 y los precios son los de Skirmish RTS: en otros modos cambian. Cuando un parche toque algo, la corrijo.
 
 [b]¿Acabas de empezar?[/b] Lee por este orden: supply, squads, trenches y cómo matar un tanque.
 
 Si ves un fallo o te falta algo, dímelo en los comentarios.
 
-También he abierto un Discord en español, para España y Latinoamérica. Somos pocos todavía. Hay gente para echar partidas y los parches traducidos: {INVITACION}'''
+También llevo un Discord en español, para España y Latinoamérica, con gente para echar partidas y los parches traducidos: {INVITACION}'''
 FINAL = '''Los números salen de [url=https://defilade.wikitactics.com]WikiTactics[/url], [url=https://allthings.how]AllThingsHow[/url] y la guía de Afei, cotejados entre sí. Imágenes del kit de prensa de RBGames y láminas propias.
 
 Guía de jugadores, sin relación con RBGames.'''

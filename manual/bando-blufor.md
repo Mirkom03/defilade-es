@@ -22,4 +22,4 @@ En las guías en inglés es `West`. El que menos gente tiene y el que más lejos
 **Para arrancar la charla:** con el `BARRACKS` ya hecho, ¿qué va primero: `FACTORY` y `RESEARCH` para sacar el `2A7V`, o una `FORWARD BASE` más?
 
 Cada unidad, una por una, en <#1585638007615000678>.
--# Versión 0.1.261. Precios de Skirmish RTS: en otros modos cambian.
+-# Versión 0.1.277. Precios de Skirmish RTS: en otros modos cambian.

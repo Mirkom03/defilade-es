@@ -57,7 +57,8 @@ Cada base que tengas encarece la siguiente en 35: 210, 245, 280… Eso, en campo
 
 - ✅ Trae su propio camión gratis y puede comprar dos más.
 - ✅ Recarga munición a los que estén cerca.
-- ❌ Si te la quitan, son 25 tickets. Una base vacía la toman en 30 s: deja a alguien dentro.
+- ✅ Si has perdido el HQ, esta misma carta te deja poner otro aunque estés en el tope.
+- ❌ Si te la quitan, son 25 tickets. Una base vacía la toman en 30 s: mete a alguien con clic derecho. Si lo mantienes, la reparan.
 - ❌ `ROAD CUT` significa que le han cortado la carretera y no entra nada.
 
 Va a 184 m o más de otra tuya.
@@ -118,7 +119,7 @@ Una base guarda 12 cajas y cada caja llena a 6 hombres. El que baja del 30 % se 
 
 ---
 
-Versión 0.1.261 del juego y precios de Skirmish RTS: en otros modos cambian. Los números salen de [WikiTactics](https://defilade.wikitactics.com), [AllThingsHow](https://allthings.how) y la guía de Afei, cotejados entre sí.
+Versión 0.1.277 del juego y precios de Skirmish RTS: en otros modos cambian. Los números salen de [WikiTactics](https://defilade.wikitactics.com), [AllThingsHow](https://allthings.how) y la guía de Afei, cotejados entre sí.
 
 ¿Falta algo o ves un fallo? Dilo en el [Discord de Defilade en español](https://discord.gg/DKBKcgEMjv).
 

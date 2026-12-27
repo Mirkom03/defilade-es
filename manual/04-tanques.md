@@ -75,4 +75,4 @@ Lo mejor contra ellos es un `ATGM TEAM` o un tanque. Con cohetes, de lado: casi 
 
 **Si lo pierdes:** la tripulación que salta sigue contigo como soldados, y los `ENGINEERS` sacan entre 305 y 540 de supply de los restos.
 
--# Versión 0.1.261. Precios de Skirmish RTS: en otros modos cambian. Datos de [WikiTactics](<https://defilade.wikitactics.com>) y de la [guía de Afei](<https://dear-passengers.com>). ¿Has cazado alguno de otra forma? Cuéntalo o sube el clip.
+-# Versión 0.1.277. Precios de Skirmish RTS: en otros modos cambian. Datos de [WikiTactics](<https://defilade.wikitactics.com>) y de la [guía de Afei](<https://dear-passengers.com>). ¿Has cazado alguno de otra forma? Cuéntalo o sube el clip.

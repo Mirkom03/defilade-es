@@ -54,7 +54,7 @@ Lo que hace falta para tirar cualquiera de los cuatro:
 **Si el helicóptero es tuyo**
 • Con una orden de ataque **no se retira**: sigue hasta matar al blanco o quedarse sin nada que tirar.
 • Si pierde 120 puntos o se queda por debajo del 55 % de vida, se vuelve solo, salvo que tenga esa orden.
-• Pídele volver mientras está parado o girando. Si se lo dices de camino, todavía avanza unos 50 m.
+• Pídele volver mientras está parado o girando. Si se lo dices de camino, todavía avanza unos 35 m.
 • Lo más rápido: clic derecho en su `HELIPAD`. Se cura entero en 90 s, y rearmar son 60 s y 400 de supply.
 • Cada `HELIPAD` lleva un solo aparato.
 ===
@@ -108,4 +108,4 @@ Por debajo de eso no te disparan por su cuenta. Repartir un squad por la trench 
 
 **El C-RAM** solo cubre lo que vaya a caer a menos de 85 m del HQ. Dispara 21 s y se pasa 24 recargando, así que una salva larga lo desborda.
 
--# Versión 0.1.261. Precios de Skirmish RTS: en otros modos cambian. Datos de [WikiTactics](<https://defilade.wikitactics.com>) y de la [guía de Afei](<https://dear-passengers.com>). ¿Te ha derribado algo que no está aquí? Dilo abajo.
+-# Versión 0.1.277. Precios de Skirmish RTS: en otros modos cambian. Datos de [WikiTactics](<https://defilade.wikitactics.com>) y de la [guía de Afei](<https://dear-passengers.com>). ¿Te ha derribado algo que no está aquí? Dilo abajo.

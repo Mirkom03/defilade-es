@@ -86,13 +86,13 @@ Dos misiles contra helicópteros.
 ===
 ### ENGINEERS · 440 / 220 · 6 hombres
 4 `Engineer` y 2 `Rifleman`.
-✅ Reparan solos lo que tengan a 60 m si no hay enemigos cerca, tres veces más rápido que otro soldado. También ponen orugas y ruedas.
+✅ Reparan solos lo que tengan a 60 m si no hay enemigos cerca, tres veces más rápido que otro soldado. También ponen orugas y ruedas. Para mandárselo tú, **mantén** clic derecho en el vehículo: con un clic rápido se suben.
 ✅ Clic derecho a un vehículo destruido y recuperas del 25 al 40 % de su precio. De un tanque salen entre 305 y 540.
 ❌ Al empezar son más de la mitad de tu supply; con REBELS, una cuarta parte.
 
 ### SUPPORT SQUAD · 60 / 30 · 3 hombres
 1 `Engineer` y 2 `Rifleman`. El mejor precio del `BARRACKS` si solo quieres a alguien que arregle.
-✅ Repara, pone orugas y saca supply de los restos como los `ENGINEERS`, pero no busca averías por su cuenta: mándalo tú.
+✅ Repara, pone orugas y saca supply de los restos como los `ENGINEERS`, pero no busca averías por su cuenta: mándalo tú, manteniendo clic derecho.
 ✅ Levanta defensas y cava tunnels un 10 % más rápido.
 ❌ Se asusta y tarda en volver en sí: se recupera un 25 % más despacio que los demás.
 ❌ Un solo `Engineer`. Llévalo detrás de los tanques, nunca delante.
@@ -118,4 +118,4 @@ Cada bala que pasa cerca le sube la barra a un soldado. Al llegar al 57–70 %, 
 
 De ahí sale la jugada que más vas a repetir: el `MG TEAM` tira sin parar y el `RIFLE SQUAD` entra por un lado.
 
--# Versión 0.1.261. Precios de Skirmish RTS: en otros modos cambian. Datos de [WikiTactics](<https://defilade.wikitactics.com>) y de la [guía de Afei](<https://dear-passengers.com>). ¿Algo no te cuadra en tu partida? Dilo aquí abajo y se corrige.
+-# Versión 0.1.277. Precios de Skirmish RTS: en otros modos cambian. Datos de [WikiTactics](<https://defilade.wikitactics.com>) y de la [guía de Afei](<https://dear-passengers.com>). ¿Algo no te cuadra en tu partida? Dilo aquí abajo y se corrige.

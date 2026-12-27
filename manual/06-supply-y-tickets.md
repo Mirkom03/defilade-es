@@ -46,7 +46,8 @@ Cada descarga vale más cuanto más cerca de una bandera está la base y cuanto 
 Cada base que tengas encarece la siguiente en 35: 210, 245, 280… Eso, en campo abierto: encima de un edificio, la primera va de 158 a 420 según el tamaño. El tope, contando el HQ, es de 4 a 6 bases según el mapa.
 ✅ Trae su propio camión gratis y puede comprar dos más.
 ✅ Recarga munición a los que estén cerca.
-❌ Si te la quitan, son 25 tickets. Una base vacía la toman en 30 s: deja a alguien dentro.
+✅ Si has perdido el HQ, esta misma carta te deja poner otro aunque estés en el tope.
+❌ Si te la quitan, son 25 tickets. Una base vacía la toman en 30 s: mete a alguien con clic derecho. Si lo mantienes, la reparan.
 ❌ `ROAD CUT` significa que le han cortado la carretera y no entra nada.
 Va a 184 m o más de otra tuya.
 
@@ -87,4 +88,4 @@ Una base guarda 12 cajas y cada caja llena a 6 hombres. El que baja del 30 % se 
 3. Mandar los `RIFLE SQUAD` de uno en uno: cada uno que pierdes son 9 tickets.
 4. Bases vacías detrás.
 
--# Versión 0.1.261. Precios de Skirmish RTS: en otros modos cambian. Datos de [WikiTactics](<https://defilade.wikitactics.com>). ¿Tienes una apertura que gane más rápido? Ponla abajo con los minutos.
+-# Versión 0.1.277. Precios de Skirmish RTS: en otros modos cambian. Datos de [WikiTactics](<https://defilade.wikitactics.com>). ¿Tienes una apertura que gane más rápido? Ponla abajo con los minutos.

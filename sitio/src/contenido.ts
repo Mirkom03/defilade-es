@@ -8,7 +8,7 @@ export const SITIO = {
   steam: 'https://store.steampowered.com/app/5246700/Defilade/',
   discordOficial: 'https://discord.gg/ZnqM9fcaAp',
   webOficial: 'https://defiladerts.com/',
-  version: '0.1.261',
+  version: '0.1.277',
 };
 
 export const PORTADA = {

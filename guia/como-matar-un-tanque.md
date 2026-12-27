@@ -88,7 +88,7 @@ Lo mejor contra ellos es un `ATGM TEAM` o un tanque. Con cohetes, de lado: casi 
 
 ---
 
-Versión 0.1.261 del juego y precios de Skirmish RTS: en otros modos cambian. Los números salen de [WikiTactics](https://defilade.wikitactics.com), [AllThingsHow](https://allthings.how) y la guía de Afei, cotejados entre sí.
+Versión 0.1.277 del juego y precios de Skirmish RTS: en otros modos cambian. Los números salen de [WikiTactics](https://defilade.wikitactics.com), [AllThingsHow](https://allthings.how) y la guía de Afei, cotejados entre sí.
 
 ¿Falta algo o ves un fallo? Dilo en el [Discord de Defilade en español](https://discord.gg/DKBKcgEMjv).
 

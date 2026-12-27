@@ -13,7 +13,7 @@ import manual
 RAIZ = pathlib.Path(__file__).parent
 SALIDA = RAIZ / 'guia'
 DISCORD = 'https://discord.gg/DKBKcgEMjv'
-VERSION = '0.1.261'
+VERSION = '0.1.277'
 # fichero del manual, página, título y lo que se lleva quien solo lea la lista
 PAGINAS = [
     ('04-tanques', 'como-matar-un-tanque', 'Cómo matar un tanque en Defilade (y que no te maten el tuyo)', 'Cómo matar un tanque',

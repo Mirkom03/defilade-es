@@ -16,7 +16,7 @@ Trench gratis, `WIRE` 2, `MINES` 4, `TANK TRAPS` 7, una `MACHINE GUN` 34 y un `B
 ## Cómo se ponen
 
 1. Pestaña `DEFENCES`, eliges carta y arrastras: así le das largo y dirección.
-2. Lo levantan los hombres que tengas cerca o el `DIGGER`, si tiene `AUTO BUILD` encendido.
+2. Lo levantan los hombres que tengas cerca o el `DIGGER`, si tiene `AUTO BUILD` encendido. Las `MINES`, solo tus hombres.
 
 Ninguna defensa baja de precio por tener más edificios.
 
@@ -73,6 +73,7 @@ El hoyo del tanque, con red encima. Arrastra para orientarlo.
 - ✅ Solo asoma la torreta. También vale para un `M1130`, un `BTR-80` o un cañón.
 - ✅ Aguanta 3 drones, uno por tramo de red. Cada tramo nuevo son 15.
 - ✅ Una bomba guiada que caiga al lado le quita 206 de sus 360 puntos. Al raso serían 688.
+- ✅ Sin sacarlo de ahí lo puedes reparar y darle otro conductor.
 - ❌ Un tanque ahí metido es un blanco fijo. Hazlo donde tenga un campo de tiro largo, lejos de casas y esquinas.
 
 ### MACHINE GUN · 34
@@ -84,7 +85,7 @@ Ametralladora pesada en trípode. El segundo clic marca hacia dónde cubre.
 
 ### BUNKER · 72
 
-Un techo sobre una trench que ya esté cavada. Arrastra para orientarlo.
+Un techo sobre una trench que ya esté cavada. Con un clic rápido mira hacia donde mira la trench; si arrastras, lo giras tú.
 
 - ✅ Ni los morteros ni los drones le hacen nada.
 - ✅ El tramo de trench pegado a él ya no se hunde.
@@ -107,16 +108,17 @@ Para meter gente: selecciona el squad y clic derecho en el bunker.
 
 ### OUTPOST · 100
 
-Dos ametralladoras, sacos, alambre y munición delante de una `FORWARD BASE`. La trench que los une va incluida.
+Dos ametralladoras, sacos, alambre y munición delante de una `FORWARD BASE`. La trench que los une va incluida. Con un clic rápido mira al enemigo; si arrastras, lo giras tú.
 
 - ✅ Lleva su propia munición: caben 10 cajas y empieza con 2.
 - ✅ Cualquier soldado suelto a menos de 28 m se pone solo a la ametralladora.
+- ✅ Si pierde su base, se engancha solo a otra tuya que esté a menos de 120 m.
 - ❌ Se pierde si un enemigo aguanta 8 s en el foso sin nadie tuyo dentro.
 - ❌ No recarga drones FPV.
 
 ## A quién puedes comprarle
 
-- `RUNNER`: 0 de supply y un hombre, hasta 3. Trae la munición de la base; sin él se queda seco.
+- `RUNNER`: 0 de supply y un hombre, hasta 3. Trae la munición de la base; sin él se queda seco. El primero viene solo, y si no queda nadie vivo vienen hasta 3 más, uno cada 20 s.
 - `GUNNER`: 68, hasta 2.
 - `OBSERVER`: 68. Ve a 150 m.
 - `MORTAR CREW`: 250, y tira con las cajas del propio `OUTPOST`.
@@ -141,7 +143,7 @@ Dos ametralladoras, sacos, alambre y munición delante de una `FORWARD BASE`. La
 
 ---
 
-Versión 0.1.261 del juego y precios de Skirmish RTS: en otros modos cambian. Los números salen de [WikiTactics](https://defilade.wikitactics.com), [AllThingsHow](https://allthings.how) y la guía de Afei, cotejados entre sí.
+Versión 0.1.277 del juego y precios de Skirmish RTS: en otros modos cambian. Los números salen de [WikiTactics](https://defilade.wikitactics.com), [AllThingsHow](https://allthings.how) y la guía de Afei, cotejados entre sí.
 
 ¿Falta algo o ves un fallo? Dilo en el [Discord de Defilade en español](https://discord.gg/DKBKcgEMjv).
 

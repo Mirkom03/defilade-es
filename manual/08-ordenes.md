@@ -11,6 +11,7 @@ portada: ordenes.jpg
 • `H`: quietos ahí. `Z`: cambia entre `AUTO`, `CROUCH` (agachados) y `PRONE` (cuerpo a tierra).
 • `Y`: marca un punto para tu equipo.
 • `B`: rueda de construir.
+• `+` y `-`: acercar y alejar la cámara.
 • `Ctrl` + número guarda un grupo; el número lo selecciona, y dos veces te lleva hasta él.
 • `F4` esconde lo que va encima de tus unidades, y `\` el panel de la derecha. Para capturas.
 
@@ -34,6 +35,7 @@ Con `ATTACK MOVE` se paran a disparar a todo lo que ven, hasta 45 s cada vez, y 
 • `NO LINE`, `OUT OF RANGE`, `NO ROCKETS`: desde ahí no puede. Acércalo o manda a otro.
 • `ARMY FULL`: has llegado al tope que puso quien creó la partida.
 • Van en un vehículo y no bajan: `DISMOUNT` primero.
+• Se suben al vehículo roto en vez de arreglarlo: mantén pulsado el clic derecho.
 • No cavan ni construyen: mira si el `DIGGER` tiene encendido `AUTO BUILD`.
 
 **La bandera no cae**
@@ -68,11 +70,11 @@ Para que el tanque llegue tan alto tiene que alejarse: 35 m el `2A7V`, 50 el `T-
 **Jugar con gente**
 • `HOST A GAME` crea la partida; los demás la encuentran en la lista. Todos con la misma versión. La partida va en el PC del que la crea: que sea el más potente.
 • `QUICK MATCH` busca `1V1` o `2V2`. Tienes 15 s para aceptar.
-• Los huecos libres se quedan vacíos, salvo que quien creó la partida meta bots.
+• Los huecos libres se quedan vacíos, salvo que quien creó la partida meta bots. El primero de la lista es `GAMBIT`, la IA nueva: junta a su ejército antes de atacar y te entra por un lado.
 • Cada uno tiene su supply y sus men, y no se pueden pasar.
-• Si se te cae la conexión, `REJOIN` te devuelve al mismo sitio.
+• Si se te cae la conexión, `REJOIN` te devuelve al mismo sitio, con tus unidades.
 • Si se va el que la creó, se cierra para todos.
 
 ¿No tienes con quién? <#1585637459960533124>.
 
--# Versión 0.1.261. Precios de Skirmish RTS: en otros modos cambian. Datos de [WikiTactics](<https://defilade.wikitactics.com>). ¿Te hacen algo raro que no está aquí? Cuéntalo con captura y lo miramos.
+-# Versión 0.1.277. Precios de Skirmish RTS: en otros modos cambian. Datos de [WikiTactics](<https://defilade.wikitactics.com>). ¿Te hacen algo raro que no está aquí? Cuéntalo con captura y lo miramos.

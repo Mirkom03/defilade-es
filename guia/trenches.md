@@ -96,7 +96,7 @@ Para mover gente a cubierto de la base al frente. Es estrecha y se cava antes qu
 
 ### SAP · tipo · 1,25 m
 
-La más estrecha. Es el corte que empujas hacia el enemigo para llegar cerca sin salir al raso.
+La más estrecha. Es el corte que empujas hacia el enemigo para llegar cerca sin salir al raso. Con el enemigo cerca, la siguen cavando desde dentro.
 
 ### PIT · tipo · 2,9 m, un clic
 
@@ -125,7 +125,7 @@ Es donde más se falla, y va por clics:
 2. Espera a que estén **todos** dentro.
 3. Clic derecho en el extremo **lejano**, dentro de la trench.
 
-Si queda uno solo fuera, el squad entero va en línea recta por el raso. Y si haces el clic fuera de la trench, salen de ella.
+Si queda uno solo fuera, el squad entero va en línea recta por el raso. Y si haces el clic a más de 3 m de la trench, salen de ella.
 
 De pie van a 4,5 m/s. Si les disparan o hay un enemigo a menos de 110 m, se agachan y bajan a 2.
 
@@ -163,7 +163,7 @@ Si en la ficha pone `OUTGUNNED: HOLDING`, falta supresión. Si pone `CALLED OFF`
 
 ---
 
-Versión 0.1.261 del juego y precios de Skirmish RTS: en otros modos cambian. Los números salen de [WikiTactics](https://defilade.wikitactics.com), [AllThingsHow](https://allthings.how) y la guía de Afei, cotejados entre sí.
+Versión 0.1.277 del juego y precios de Skirmish RTS: en otros modos cambian. Los números salen de [WikiTactics](https://defilade.wikitactics.com), [AllThingsHow](https://allthings.how) y la guía de Afei, cotejados entre sí.
 
 ¿Falta algo o ves un fallo? Dilo en el [Discord de Defilade en español](https://discord.gg/DKBKcgEMjv).
 

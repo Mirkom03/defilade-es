@@ -67,7 +67,7 @@ Lo que hace falta para tirar cualquiera de los cuatro:
 
 - Con una orden de ataque **no se retira**: sigue hasta matar al blanco o quedarse sin nada que tirar.
 - Si pierde 120 puntos o se queda por debajo del 55 % de vida, se vuelve solo, salvo que tenga esa orden.
-- Pídele volver mientras está parado o girando. Si se lo dices de camino, todavía avanza unos 50 m.
+- Pídele volver mientras está parado o girando. Si se lo dices de camino, todavía avanza unos 35 m.
 - Lo más rápido: clic derecho en su `HELIPAD`. Se cura entero en 90 s, y rearmar son 60 s y 400 de supply.
 - Cada `HELIPAD` lleva un solo aparato.
 
@@ -138,7 +138,7 @@ Por debajo de eso no te disparan por su cuenta. Repartir un squad por la trench 
 
 ---
 
-Versión 0.1.261 del juego y precios de Skirmish RTS: en otros modos cambian. Los números salen de [WikiTactics](https://defilade.wikitactics.com), [AllThingsHow](https://allthings.how) y la guía de Afei, cotejados entre sí.
+Versión 0.1.277 del juego y precios de Skirmish RTS: en otros modos cambian. Los números salen de [WikiTactics](https://defilade.wikitactics.com), [AllThingsHow](https://allthings.how) y la guía de Afei, cotejados entre sí.
 
 ¿Falta algo o ves un fallo? Dilo en el [Discord de Defilade en español](https://discord.gg/DKBKcgEMjv).
 

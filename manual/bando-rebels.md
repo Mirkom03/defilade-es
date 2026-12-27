@@ -30,15 +30,15 @@ Lo único que tira un tunnel abajo. Ponla en el tuyo y púlsale `BLOW` cuando ba
 ### TUNNEL AID POST · 120, solo REBELS
 Tres camas, un médico y dos camilleros. Solo atienden a los que caen bajo tierra; a los de arriba los recoge la `MEDIC TENT`.
 ### TUNNEL BARRACKS · 130, solo REBELS
-Recluta gente ahí abajo, cuatro veces más despacio que un `BARRACKS`.
+Recluta gente ahí abajo, cuatro veces más despacio que un `BARRACKS`. En la vista de tunnels, haz clic en él para elegir dónde sale cada squad.
 ### IED · 70, solo REBELS
 Una bomba disfrazada de basura. Al ponerla le dibujas el cable trampa, o la revientas tú con `DETONATE`.
 
-**Cómo se cava:** pestaña `DEFENCES`, un `TUNNEL HATCH`, y desde él arrastras el `TUNNEL` en línea recta. Al final, otro `TUNNEL HATCH` para salir.
+**Cómo se cava:** pestaña `DEFENCES`, un `TUNNEL HATCH`, y desde él arrastras el `TUNNEL` en línea recta. Al final, otro `TUNNEL HATCH` para salir. Si se queda a medias, selecciona a tus hombres y clic derecho en el tunnel dibujado.
 **Verlos por dentro:** la tecla a la izquierda del `1`. Los de abajo solo se seleccionan desde esa vista, y para sacarlos, `BRING UP`.
 **`AMBUSH`:** quietos en una trench o entre árboles, a los 4 s solo los ven a menos de 15 m. No abren fuego hasta tenerlos a 22 m, o hasta que el enemigo descubra a uno: entonces disparan todos.
 ===
 **Para arrancar la charla:** ¿alguien ha metido un squad entero por un tunnel hasta la base enemiga? Contad cómo acabó.
 
 Cada unidad, una por una, en <#1585638007615000678>.
--# Versión 0.1.261. Precios de Skirmish RTS: en otros modos cambian.
+-# Versión 0.1.277. Precios de Skirmish RTS: en otros modos cambian.

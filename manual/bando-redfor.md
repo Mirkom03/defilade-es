@@ -23,4 +23,4 @@ En las guías en inglés es `East`. El que más formas tiene de machacar desde l
 **Para arrancar la charla:** ¿`HIND` o `KA-52`? ¿Y a alguien le ha salido rentable un `TOS-1A` de 2.000?
 
 Cada unidad, una por una, en <#1585638007615000678>.
--# Versión 0.1.261. Precios de Skirmish RTS: en otros modos cambian.
+-# Versión 0.1.277. Precios de Skirmish RTS: en otros modos cambian.
