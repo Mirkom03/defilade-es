@@ -4,6 +4,38 @@ Las notas de cada parche de Defilade desde que salió en Steam, en español. La 
 
 También salen, el mismo día, en el [Discord de Defilade en español](https://discord.gg/DKBKcgEMjv). Y si buscas cómo se juega, aquí está la [guía](../README.md).
 
+## Mapa Defilade Ancient Desert Ruins
+
+28 de diciembre de 2026 · [Original en Steam](https://store.steampowered.com/news/app/5246700/view/1852363463772791)
+
+- Esta actualización añade el nuevo desierto al juego principal. ¡Gracias a todos los que participaron en la prueba y enviaron sus informes!
+El nuevo desierto
+- El desierto es ahora un mapa completamente nuevo, en SKIRMISH y en FRONTLINES, tanto en el modo de un solo jugador como en el multijugador. En SKIRMISH, esto incluye el mapa DESERT y todos los desiertos del generador de mapas.
+- Ahora hay montañas, valles, pasos y ríos secos reales. Se acabó la arena plana.
+- La mayoría de estos mapas tienen dos montañas con antiguos salones en su interior. Los soldados y los tanques pueden luchar a través de ellos. Las bombas, los misiles y los proyectiles no atraviesan la roca, pero los drones FPV pueden entrar.
+- En un skirmish, una de las banderas está dentro de una montaña.
+- Puedes construir bases, barracks y factories en la cima de las colinas.
+- Hay casas de barro antiguas, castillos y una muralla de ciudad rota. Puedes entrar en ellas y subir a los tejados, y estas se rompen.
+- Hay oasis, un río y norias.
+- DESERT RIVER y el desierto en los demás modos de juego permanecen igual que antes.
+La tormenta de arena
+- De vez en cuando, una tormenta de arena se desplaza sobre el nuevo desierto como una pared de polvo. Choca contra casas, acantilados y vehículos, y se puede escuchar su estruendo.
+- Nadie puede ver dentro de la tormenta. Los soldados, vehículos, aeronaves y drones de ambos bandos están a ciegas hasta que lo peor ha pasado.
+- La tormenta también cubre los ríos y se traga el humo, el fuego y las explosiones a medida que avanza sobre ellos.
+- En el modo multijugador, todos reciben la misma tormenta al mismo tiempo.
+Es bueno saberlo
+- Tus partidas de desierto guardadas y las guerras de FRONTLINES permanecerán en el antiguo desierto. Inicia una nueva para ver el nuevo mapa.
+- En línea, todos obtienen el desierto del host.
+- Las tarjetas gráficas con 4 GB de memoria o menos mantienen el desierto antiguo. También ocurre con las Macs con 8 GB y tarjetas gráficas muy antiguas.
+- El nuevo desierto requiere más memoria de vídeo que el anterior. Si funciona mal en tu PC, pulsa L y envíame un informe.
+### Arreglos
+- Cuando envíes a un squad en ATTACK MOVE o SECURE AREA hacia un tejado, los soldados ahora subirán. Antes, se quedaban en el suelo alrededor del edificio.
+- Cuando una casa alta o una torre se derrumba por partes, sus escombros ya no quedan suspendidos en el aire. Esto ocurría en todos los mapas.
+- Los soldados que murieron en un edificio ahora caen con él. Sus cuerpos ya no permanecen en el aire.
+- La onda de choque blanca de una bomba guiada ya no se corta a la mitad cuando estás en zoom.
+- Las rutas de supply hacia tus bases ahora rodean las casas. Antes, una ruta podía pasar directamente a través de una. Esto ocurría en todos los mapas.
+- Ya no puedes cavar un trench en el agua.
+
 ## Parche v0.1.277 · Arreglos
 
 26 de diciembre de 2026 · [Original en Steam](https://store.steampowered.com/news/app/5246700/view/1852363463765512)
