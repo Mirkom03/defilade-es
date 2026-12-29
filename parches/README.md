@@ -4,6 +4,40 @@ Las notas de cada parche de Defilade desde que salió en Steam, en español. La 
 
 También salen, el mismo día, en el [Discord de Defilade en español](https://discord.gg/DKBKcgEMjv). Y si buscas cómo se juega, aquí está la [guía](../README.md).
 
+## ¡Actualización de lógica y equilibrio de los soldados de la IA!
+
+29 de diciembre de 2026 · [Original en Steam](https://store.steampowered.com/news/app/5246700/view/1852363463775421)
+
+Lógica de la IA de los soldados
+- Este es el cambio más importante en los soldados desde que comenzó el acceso anticipado. Se han realizado más de cien pequeñas correcciones en la forma en que buscan cobertura, se mueven y permanecen en posición. Tanto tus soldados como los enemigos se rigen por estas reglas.
+- Los soldados en una trench, en una casa o en un tejado permanecen allí cuando les ordenas disparar a alguien a quien ya pueden alcanzar. Antes, salían y corrían hacia él.
+- Hacer clic de nuevo en el mismo enemigo ya no reinicia todo el ataque.
+- Cuando un ataque falla y vuelves a ordenarlo, el squad realmente lo vuelve a ejecutar.
+- Cuando un squad se detiene, los soldados miran en todas direcciones, también cuando arrastras la orden.
+- Los soldados heridos que están bajo fuego son rescatados con una cuerda desde la cobertura. Antes, salían uno tras otro hacia ellos y morían.
+
+Edificios
+- Los soldados que envíes a un edificio ahora lo atravesarán por completo, piso por piso, hasta el techo, hasta que no quede nadie. El squad completo entra. Antes, la mitad se quedaba fuera y los squads subían y bajaban las escaleras o seguían dando vueltas por un solo piso.
+- Un squad que recibe disparos a campo abierto frente al edificio corre hacia la pared, todos a la vez. Antes, se tumbaban en la calle y morían allí.
+- Atraviesan directamente los pisos donde no hay nadie.
+- CLEAR BUILDING, el botón, limpia todo el edificio también. Antes, el squad se detenía en la planta baja.
+- Los soldados que salen a un tejado ahora se agrupan bajo su puerta, salen juntos y lanzan sus granadas primero. Antes, salían uno por uno y morían. Un tejado retenido sigue costando hombres.
+- En el sandbox, los edificios ahora se abren y muestran el interior para el bando al que estás dando órdenes. Antes, solo se abrían para tu propio bando.
+- Cuando los primeros soldados de un HOUSE ASSAULT son alcanzados, el resto del squad entra. Antes, el ataque se canceló y todos esperaron en la calle.
+- Sigue siendo una lucha difícil. Un squad contra un edificio lleno de enemigos suele perder, así que trae más.
+
+Dificultad
+- AI SUPPLY ahora se llama DIFFICULTY. Va desde extremadamente fácil al 25 por ciento hasta extremadamente difícil al 400 por ciento. El 100 por ciento es el juego tal como era. GAMBIT V2 sigue siendo el oponente con el que comienzas.
+Vehículos
+- La artillería, las defensas aéreas y los tanques ya no se dirigen al mismo punto cuando recargan en una base. Ahora cada unidad tiene su propio lugar.
+- Los vehículos utilizan el puente que colocó su bridge tank en lugar de conducir hacia uno que esté lejos.
+- Un vehículo en un carril demasiado estrecho para girar retrocede para salir de él.
+### Balance
+- La defensa aérea es un 10 por ciento más fuerte.
+- El Grad alcanza un 20 por ciento más de distancia y sus rockets se dispersan un 15 por ciento más.
+- El obús alcanza un 15 por ciento menos de distancia.
+- El obús deja de disparar a una unidad que ha salido de su alcance. Antes, seguía disparándole en cualquier parte del mapa.
+
 ## Parche v0.1.281 · Arreglos
 
 29 de diciembre de 2026 · [Original en Steam](https://store.steampowered.com/news/app/5246700/view/1852363463773104)
