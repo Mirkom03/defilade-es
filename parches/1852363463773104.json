@@ -1,0 +1,11 @@
+{
+ "gid": "1852363463773104",
+ "titulo": "Patch Fixes: v0.1.281",
+ "fecha": "2026-12-29T00:43:47+00:00",
+ "texto": "Changes\n- FPV drones come back slower at a base. A base now gives its drone pilots one new drone every 15 seconds, and all the pilots there share it. Before, every pilot got a new one each second, so a few pilots parked at a base could send drones without end.\n- A base keeps up to 4 drones ready, so a pilot who comes home empty still fills up. The enemy plays by the same rule. Ammo, grenades and rockets come back as fast as before.",
+ "url": "https://store.steampowered.com/news/app/5246700/view/1852363463773104",
+ "titulo_es": "Parche v0.1.281 · Arreglos",
+ "texto_es": "Cambios\n- Los drones FPV regresan más lentamente a la base. Ahora, una base otorga a sus pilotos de drones un dron nuevo cada 15 segundos, y todos los pilotos allí presentes comparten el mismo. Antes, cada piloto recibía uno nuevo cada segundo, por lo que unos pocos pilotos estacionados en una base podían enviar drones sin fin.\n- Una base mantiene hasta 4 drones listos, por lo que un piloto que regresa vacío se vuelve a reabastecer. El enemigo juega bajo la misma regla. Las municiones, granadas y rockets regresan tan rápido como antes.",
+ "modelo": "gemma4:12b",
+ "publicado": true
+}

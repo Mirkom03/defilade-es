@@ -4,6 +4,14 @@ Las notas de cada parche de Defilade desde que salió en Steam, en español. La 
 
 También salen, el mismo día, en el [Discord de Defilade en español](https://discord.gg/DKBKcgEMjv). Y si buscas cómo se juega, aquí está la [guía](../README.md).
 
+## Parche v0.1.281 · Arreglos
+
+29 de diciembre de 2026 · [Original en Steam](https://store.steampowered.com/news/app/5246700/view/1852363463773104)
+
+Cambios
+- Los drones FPV regresan más lentamente a la base. Ahora, una base otorga a sus pilotos de drones un dron nuevo cada 15 segundos, y todos los pilotos allí presentes comparten el mismo. Antes, cada piloto recibía uno nuevo cada segundo, por lo que unos pocos pilotos estacionados en una base podían enviar drones sin fin.
+- Una base mantiene hasta 4 drones listos, por lo que un piloto que regresa vacío se vuelve a reabastecer. El enemigo juega bajo la misma regla. Las municiones, granadas y rockets regresan tan rápido como antes.
+
 ## Mapa Defilade Ancient Desert Ruins
 
 28 de diciembre de 2026 · [Original en Steam](https://store.steampowered.com/news/app/5246700/view/1852363463772791)
