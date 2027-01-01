@@ -4,6 +4,92 @@ Las notas de cada parche de Defilade desde que salió en Steam, en español. La 
 
 También salen, el mismo día, en el [Discord de Defilade en español](https://discord.gg/DKBKcgEMjv). Y si buscas cómo se juega, aquí está la [guía](../README.md).
 
+## Menos Drones + Rebel Tunnels: v0.1.287
+
+1 de enero de 2027 · [Original en Steam](https://store.steampowered.com/news/app/5246700/view/1852363463786319)
+
+Túneles de REBELS (juega como REBELS en SKIRMISH, solo o con otros)
+- Los tunnel parecen completamente nuevos, con tierra, tablones, ladrillos y azulejos en las paredes, lámparas y agua. Tus soldados se cubren tras las cajas, sacos de arena y estanterías en su interior.
+- Un arrastre cava un tunnel. Pulsa donde comienza y suelta donde termina, incluso bajo un río o un lago. Verás el trayecto y el precio antes de pagar.
+- Está húmedo bajo un río. El agua corre por las paredes, gotea del techo y se estanca en el suelo.
+- Un tunnel fuera de un trench obtiene una puerta con escalones en la pared del trench. En terreno abierto hay un hatch, en una casa una trapdoor.
+- En la vista de tunnel, la lista comienza con TUNNEL EXIT, una escalera hacia arriba fuera de tu tunnel. Verás dónde se ubicará antes de hacer clic y tus soldados la excavarán desde abajo.
+- Una línea en el suelo muestra dónde están tus propios tunnels. Nadie más puede verla.
+- Tres proyectiles pesados en el mismo lugar derrumban el techo de un tunnel, cuatro en un mapa con un río. Los soldados que están debajo quedan enterrados y los demás pueden desenterrarlos. Dos soldados abajo reparan un techo agrietado por sí mismos.
+
+Vehículos
+- Los vehículos ya no se salen del mapa. Al hacer clic fuera del borde, se detienen en la frontera, ya sea solos, en grupo o con puntos de ruta.
+- Los helicópteros que envíes más allá del límite también se detienen allí, y una tripulación que retroceda ante un misil permanece en el mapa.
+
+Correcciones de tunnel
+- Los soldados que envías a excavar ahora lo hacen. Antes, los primeros cuatro que enviabas a cualquier lugar cubrían cada punto de todo el tunnel, y los que enviabas después se quedaban allí parados. Ahora, cada extremo recibe sus propios cuatro, y quedan libres para el siguiente trabajo cuando terminan.
+- En su camino hacia donde los enviaste, ya no se desvían hacia otros edificios que pasan.
+- Los soldados más cercanos cavan, contados por el camino a través del tunnel y no directamente a través de la tierra. Si ya hay cuatro cavando donde haces clic, el juego te lo indicará.
+- Ya no puedes ver dónde está la trampilla de un tunnel enemigo desde lejos. Aparecerá cuando uno de tus soldados o vehículos esté a menos de 12 m de ella con visión clara, o si ve a alguien usarla. Uno en una casa solo se mostrará desde el interior de esa casa.
+- Los nuevos soldados de un barracks de tunnel permanecen en el tunnel cuando su rally point está allí abajo.
+- Una casa que se derrumba ya no mata a los soldados en el tunnel debajo de ella.
+- Haz clic en un enemigo sobre el terreno y todos tus soldados en el tunnel saldrán. Antes, algunos de ellos se quedaban abajo permanentemente.
+- Un grupo grande sale por dos escotillas cuando eso les permite salir más rápido.
+- Un squad con un soldado herido en el tunnel sale intacto. Antes, a veces se detenía a mitad de camino y se quedaba allí abajo.
+- Los soldados que cavan tienen una shovel en sus manos de nuevo, en tunnels y en trenches.
+
+Drones
+- Ahora vuelan muchos menos drones. Un operador de drones transporta 2 en lugar de 4 y debe esperar 30 segundos entre un dron y el siguiente. Un dron que impacta inflige el mismo daño que antes.
+- Los drones alcanzan los 350 m de su operador. Antes, GAMBIT podía enviarlos desde 800 m de distancia. Da una orden a mayor distancia y tu operador se acercará primero.
+- Cada jugador puede tener 4 drone operators a la vez, y los de los outposts y recon teams también cuentan. Solo el del special forces team se suma al total. Mover a un operador de un outpost a un squad para entrenar a otro ya no te permite tener más de 4. En FRONTLINES, los de los outposts se cuentan por separado.
+- Una base, ammo truck o ammo box entrega un dron nuevo cada 40 segundos. Los operadores en un outpost obtienen el suyo de un ammo truck o ammo box situado junto a él.
+- Los comandantes de la IA tienen los mismos límites que tú. En DEFEND, una oleada aporta como máximo 4 drone operators.
+- Las ametralladoras de los gun trucks, MRAPs, BTRs y Strykers ahora disparan a los drones, y puedes ver qué tan lejos los bloquea un supply truck cuando seleccionas a tu drone operator.
+
+Órdenes
+- Una orden significa lo que estás viendo. En la vista tunnel, tus soldados permanecen en los túneles. Mira al suelo y haz clic, y ellos tomarán el camino más cercano hacia arriba por su cuenta.
+- Haz clic derecho en cualquier lugar de una escalera para enviar soldados hacia arriba. Las palabras en el puntero indican cuántos subirán.
+- Haz clic derecho en un tunnel derribado con soldados seleccionados y ellos lo excavarán. Verás cómo lo palanquean y la etiqueta indicará a qué distancia se encuentran.
+- TODOS ABAJO y ARRIBA, en la parte superior de la pantalla. Un clic envía a todos los que estén cerca de un camino bajo tierra, y el siguiente los trae de vuelta a donde estaban.
+- EMBOSCADA, junto a una escotilla. Los soldados esperan bajo la tapa y salen por detrás de quien pase por allí.
+- BOMBA DE TUNNEL, 300 supply. Haz clic en lo que quieras eliminar. Tus soldados cavan allí, rellenan el extremo con explosivos y pulsas BLOW. Muestra cuántos de tus propios soldados están demasiado cerca y pregunta una segunda vez antes de eliminarlos. Las bombas colocadas muy juntas se detonan entre sí. Bajo un puente, derriba el puente.
+- Los soldados en un tunnel bajo una base que se encuentra en una casa permanecen en el tunnel. Antes, salían por su sótano.
+
+Puesto de auxilio y escondite
+- El puesto de auxilio en el tunnel es para los soldados caídos. Un doctor los trata y los MEDEVAC transportan hacia adentro. Haz clic en él para entrenar otro MEDEVAC o un nuevo doctor.
+- La mayoría de los soldados que caen junto a una escotilla son bajados con una cuerda. El resto es atendido donde se encuentra. EL PUESTO DE AUXILIO, en la parte superior de la pantalla, baja a aquellos que están gravemente heridos pero que aún pueden caminar.
+- HIDEOUT, 100 supply, es para el descanso y la munición. Los soldados que no tengan nada que hacer irán allí por su cuenta.
+
+Es bueno saberlo
+- Los REBELS de la computadora cavan túneles que se ven y se rompen como los tuyos. Aún no utilizan las nuevas órdenes.
+- FRONTLINES no tiene REBELS, por lo que no tiene tunnels.
+- Tus partidas guardadas antiguas todavía se pueden cargar. Los tunnel en ellas tienen el nuevo aspecto, y las escotillas que construiste antes conservan su tapa antigua.
+
+Soldados en reposo
+- La antigua animación de inactividad ha desaparecido definitivamente. Los soldados que están de pie, agachados, arrodillados o tumbados ahora respiran, cambian de peso y miran a su alrededor mientras esperan.
+- Los soldados en reposo ya no se mueven más rápido cuando juegas a una velocidad de juego superior.
+
+Soldados heridos
+- Los soldados heridos ahora se ruedan, patean y se sujetan las heridas de 17 formas diferentes, y nunca realizan la misma dos veces seguidas.
+- Pasan de la caída directamente a la acción, y los soldados que están tumbados muy juntos realizan diferentes tareas.
+- En una trench o en un lugar estrecho, se retuercen en el espacio que tienen.
+- Sin cobertura cercana, un soldado herido ahora se arrastra para alejarse después de unos 20 segundos. Antes, ocurría después de 5 a 10. Con cobertura cercana, todavía lo hacen de inmediato.
+- Ya no dan un pequeño salto cuando empiezan a avanzar en posición de gateo.
+- Un soldado herido que muere se desploma exactamente desde esa posición y luego permanece inmóvil.
+- Un compañero puede sujetar a un soldado herido en medio del combate y arrastrarlo o transportarlo fuera con fluidez.
+- Un compañero que acude a un soldado herido ya no corre de un lado a otro a pocos metros de distancia cuando hay una pared o sacos de arena cerca.
+- Las grandes batallas con muchos soldados heridos fluyen un poco mejor.
+
+Cierres inesperados y bloqueos
+- El juego ya no se bloquea permanentemente al hacer zoom en la batalla. Esto ocurría en sesiones largas en pantallas que funcionan a 50, 75 o 100 Hz.
+- Se han corregido dos fallos en FRONTLINES. Uno podía ocurrir en cualquier momento y el otro unos segundos después de que un vehículo con soldados en su interior fuera destruido.
+- Los niveles ULTRA, ULTRA MAX y EXTREME sufrían cierres inesperados con mucha más frecuencia que el nivel HIGH en las tarjetas NVIDIA RTX 30, 40 y 50. El sombreado suave en las esquinas que solo tienen esos niveles ahora está desactivado en estas tarjetas. Solo lo notarás de cerca.
+- Si tienes una tarjeta RTX 50 con un controlador antiguo que hace que el juego se cierre con frecuencia, la primera página ahora te indica que lo actualices.
+- Si el juego se cerró inesperadamente en un PC con uno de los procesadores Intel en los que la propia Intel detectó un fallo, la primera página ahora indica que actualice su BIOS.
+- Si el juego se cierra por sí solo, el siguiente inicio mostrará una línea corta sobre cómo finalizó para que pueda ser localizado y solucionado. No incluye nombres ni ninguno de tus archivos.
+
+### Arreglos
+- Los soldados ya no salen de un tunnel y vuelven a bajar inmediatamente, una y otra vez.
+- Un vehículo estacionado sobre un tunnel ya no bloquea a los soldados que están debajo de él.
+- El juego ya no se detiene por un momento cuando el primer supply truck entra en juego o se termina la primera trench.
+- Cuando miras los tunnel y te alejas mucho, o pausas la batalla, sigues viendo los tunnel.
+- La computadora ya no construye un FOB dentro de las rocas grandes y las ruinas en los mapas del desierto.
+
 ## ¡Actualización de lógica y equilibrio de los soldados de la IA!
 
 29 de diciembre de 2026 · [Original en Steam](https://store.steampowered.com/news/app/5246700/view/1852363463775421)
